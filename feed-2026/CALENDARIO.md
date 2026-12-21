@@ -1,0 +1,52 @@
+# Calendario LCI — reacomodado 21-dic-2026
+
+Cadencia: 1 publicación cada 2 días desde el 26-dic. Horas sugeridas (mejor respuesta según Metricool): ES 19:00 · EN 17:00 (Bogotá).
+
+## Ya cubierto en Metricool / publicado
+
+| Fecha | Pieza | Estado |
+|---|---|---|
+| 28-oct | NA-perimenopausia | Publicada |
+| 21-dic | Presión arterial (otro diseño) | Programada |
+| 22-dic | G01-glemway (carrusel 5, EN+ES) | Programada |
+| 23-dic | P24-lpa | Programada |
+| 24-dic | Navidad | Programada |
+
+## Pendientes por programar
+
+| # | Fecha | Pieza | ES |
+|---|---|---|---|
+| 01 | 12-26 | E01-vo2max | sí |
+| 02 | 12-28 | PAOLA-thousand-supplements | falta versión ES (Paola) |
+| 03 | 12-30 | P28-just-tired | sí |
+| 04 | 01-01 | PAOLA-exosomes | sí |
+| 05 | 01-03 | NB-recuperacion | sí |
+| 06 | 01-05 | P30-social-jetlag | sí |
+| 07 | 01-07 | E02-antioxidants | sí |
+| 08 | 01-09 | P31-quote | sí |
+| 09 | 01-11 | NC-wearables | sí |
+| 10 | 01-13 | P34-grip-strength | sí |
+| 11 | 01-15 | P36-apob | sí |
+| 12 | 01-17 | PAOLA-muscle-cells-timeline | sí |
+| 13 | 01-19 | N05-patient-journey | sí |
+| 14 | 01-21 | P29-4p | sí |
+| 15 | 01-23 | PAOLA-schedule-assessment | sí |
+| 16 | 01-25 | E03-sleep-regularity | sí |
+| 17 | 01-27 | P41-testosterone | sí |
+| 18 | 01-29 | P27-measured | sí |
+| 19 | 01-31 | P37-one-measurement | sí |
+| 20 | 02-02 | N06-functional-rigor | sí |
+| 21 | 02-04 | N07-visit-medellin | sí |
+| 22 | 02-06 | PAOLA-your-body-knows | sí |
+| 23 | 02-08 | P33-word-sarcopenia | sí |
+| 24 | 02-10 | P38-word-inflammaging | sí |
+| 25 | 02-12 | P39-daily-steps | sí |
+| 26 | 02-14 | N11-brainspan | sí |
+| 27 | 02-16 | P40-inside-lci-2 | sí |
+| 28 | 02-18 | P35-microbiota | sí |
+| 29 | 02-20 | N13-person-not-value | sí |
+| 30 | 02-22 | P42-insulin-1921 | sí |
+| 31 | 02-24 | N09-healthspan | sí |
+| 32 | 02-26 | P26-journey | sí |
+
+Nota: Metricool no lista lo ya publicado; lo publicado entre 28-oct y 23-nov se infirió de los textos que devuelve Metricool. Confirmar si alguna de esta lista ya salió antes de programar.
