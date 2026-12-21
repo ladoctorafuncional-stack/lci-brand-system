@@ -16,23 +16,23 @@ Cadencia: 1 publicación cada 2 días desde el 26-dic. Horas sugeridas (mejor re
 
 | # | Fecha | Pieza | ES |
 |---|---|---|---|
-| 01 | 12-26 | E01-vo2max | sí |
+| 01 | 12-26 | E01-vo2max | PROGRAMADA en Metricool (EN+ES) |
 | 02 | 12-28 | PAOLA-thousand-supplements | falta versión ES (Paola) |
-| 03 | 12-30 | P28-just-tired | sí |
+| 03 | 12-30 | P28-just-tired | PROGRAMADA en Metricool (EN+ES) |
 | 04 | 01-01 | PAOLA-exosomes | sí |
 | 05 | 01-03 | NB-recuperacion | sí |
-| 06 | 01-05 | P30-social-jetlag | sí |
-| 07 | 01-07 | E02-antioxidants | sí |
+| 06 | 01-05 | P30-social-jetlag | PROGRAMADA en Metricool (EN+ES) |
+| 07 | 01-07 | E02-antioxidants | PROGRAMADA en Metricool (EN+ES) |
 | 08 | 01-09 | P31-quote | sí |
 | 09 | 01-11 | NC-wearables | sí |
-| 10 | 01-13 | P34-grip-strength | sí |
-| 11 | 01-15 | P36-apob | sí |
+| 10 | 01-13 | P34-grip-strength | PROGRAMADA en Metricool (EN+ES) |
+| 11 | 01-15 | P36-apob | PROGRAMADA en Metricool (EN+ES) |
 | 12 | 01-17 | PAOLA-muscle-cells-timeline | sí |
 | 13 | 01-19 | N05-patient-journey | sí |
-| 14 | 01-21 | P29-4p | sí |
+| 14 | 01-21 | P29-4p | PROGRAMADA en Metricool (EN+ES) |
 | 15 | 01-23 | PAOLA-schedule-assessment | sí |
-| 16 | 01-25 | E03-sleep-regularity | sí |
-| 17 | 01-27 | P41-testosterone | sí |
+| 16 | 01-25 | E03-sleep-regularity | PROGRAMADA en Metricool (EN+ES) |
+| 17 | 01-27 | P41-testosterone | PROGRAMADA en Metricool (EN+ES) |
 | 18 | 01-29 | P27-measured | sí |
 | 19 | 01-31 | P37-one-measurement | sí |
 | 20 | 02-02 | N06-functional-rigor | sí |
