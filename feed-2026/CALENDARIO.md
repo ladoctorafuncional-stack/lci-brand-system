@@ -33,10 +33,10 @@ Cadencia: 1 publicación cada 2 días desde el 26-dic. Horas sugeridas (mejor re
 | 15 | 01-23 | PAOLA-schedule-assessment | sí |
 | 16 | 01-25 | E03-sleep-regularity | PROGRAMADA en Metricool (EN+ES) |
 | 17 | 01-27 | P41-testosterone | PROGRAMADA en Metricool (EN+ES) |
-| 18 | 01-29 | P27-measured | sí |
-| 19 | 01-31 | P37-one-measurement | sí |
-| 20 | 02-02 | N06-functional-rigor | sí |
-| 21 | 02-04 | N07-visit-medellin | sí |
+| 18 | 01-29 | P27-measured | PROGRAMADA en Metricool (EN+ES) |
+| 19 | 01-31 | P37-one-measurement | PROGRAMADA en Metricool (EN+ES) |
+| 20 | 02-02 | N06-functional-rigor | PROGRAMADA en Metricool (EN+ES) |
+| 21 | 02-04 | N07-visit-medellin | PROGRAMADA en Metricool (EN+ES) |
 | 22 | 02-06 | PAOLA-your-body-knows | sí |
 | 23 | 02-08 | P33-word-sarcopenia | sí |
 | 24 | 02-10 | P38-word-inflammaging | sí |

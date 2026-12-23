@@ -102,7 +102,7 @@ POSTS={
 'N07-visit-medellin':[
  lambda: R.r_titulo_arriba('Tu visita','a Medellín.','Pacientes internacionales.',fondo=BR('night','calido',(0.24,0,1,0.95),1.95),logo=("principal","gold","bl")).replace('rgba(30,20,12,.70) 0%','rgba(30,20,12,.55) 0%').replace('rgba(30,20,12,.85) 100%','rgba(30,20,12,.70) 100%'),
  lambda: R.r_poster('Protocolos en la clínica','Hasta 10 días.','La duración depende<br>de tu protocolo.',None,None,fondo=F('desk','calido'),logo=("principal","blanco","tl"),veil=R.VEIL_CAFE),
- lambda: R.r_derecha('Aeropuerto, hotel, transporte —','organizados para ti.','Y nuestro equipo está pendiente<br>durante toda tu estadía.',None,fondo=F('hall','azul',(0.1,0,0.9,1)),logo=("sello","claro","tl")),
+ lambda: R.r_derecha('Aeropuerto, hotel, transporte —','organizados para ti.','Y nuestro equipo está pendiente<br>durante toda tu estadía.',None,fondo=F('hall','azul',(0.1,0,0.9,1)),logo=("sello","claro","tl"),fs=58,top=0.44),
  lambda: R.r_claro('En tu idioma.','Inglés y español','Un equipo médico y de atención al paciente bilingüe,<br>desde el primer mensaje hasta el seguimiento.',fondo=F('recep','claro'),logo=("principal","navy","tl")),
  lambda: R.r_natural('Planea tu','visita.','Escríbenos — link en la bio<br>Milla de Oro · El Poblado, Medellín',fondo=F('chair','natural'),logo=("terciario","navy","tr")),
 ],
