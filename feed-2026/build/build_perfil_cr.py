@@ -35,9 +35,11 @@ def FXB(tipo):
     elif tipo=='galaxia_oro': a=_fx.galaxia(W_,H_,7,'oro',2.4,(.22,.10),1.4)
     return M.foto(_fx.uri_img(a),None)
 # Diversificación (Dra., 24-dic): cada lámina con receta, fondo y tinte distintos; sin repetir soporte/fondo/tinte contiguos ni con el lote 4
+import os
+YT=float(os.environ.get('YT','.54'));MT=os.environ.get('MT','-2px');STT=os.environ.get('STT','933px')
 SLIDES=[
  # 1 portada: eyebrow + ESTRELLA gigante («exámenes,» fija la mirada) · foto B/N de alto contraste
- lambda: V(R.r_eyebrow_gigante('Antes de pedirte','exámenes,','quiero entender esto.',fondo=F('real-consultorio-camilla.jpg','bw',(0.05,0,0.95,1)),logo=("principal","blanco","tl"),ytop=0.40,color='#EDE5DA'),(95,42,38,50,.88),(60,25,30,70,.80)).replace('line-height:1;margin-top:6px','line-height:1;margin-top:17px').replace('border-left:2px solid','border-left:0px solid').replace('padding-left:24px','padding-left:0').replace('font-size:44px;color:#','font-size:52px;color:#'),
+ lambda: V(R.r_eyebrow_gigante('Antes de pedirte','exámenes,','quiero entender esto.',fondo=M.foto(R.tratar('/home/user/lci-brand-system/feed-2026/perfil-CR/fotos/dra-caminando-pasillo-bata.jpg','calido',(0,0,1,0.9)),None),logo=("principal","blanco","tl"),ytop=YT,color='#EDE5DA').replace('line-height:1;margin-top:6px','line-height:1;margin-top:'+MT).replace('border-left:2px solid','border-left:0px solid').replace('padding-left:24px','padding-left:0').replace('font-size:44px;color:#','font-size:52px;color:#').replace('left:130px;right:378px;top:783px','left:0;right:0;text-align:center;top:'+STT),(100,34,50,80,.90)),
  # 2 luminosa: estrella navy + barra que abraza · degradé niebla clara (sin foto)
  lambda: R.r_claro('Primero,','tu historia.','Cuándo empezó, qué lo empeora y qué ya probaste. El examen confirma lo que la historia sugiere; casi nunca lo reemplaza.',fondo=F('real-sala-espera-amplia.jpg','claro'),logo=("sello","navy","tl")),
  # 3 lista: conector de nodos de Paola (punto + línea) sobre foto a sangre tratada fría oscura
