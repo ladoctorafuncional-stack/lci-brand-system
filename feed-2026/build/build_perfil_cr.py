@@ -36,7 +36,7 @@ def FXB(tipo):
     return M.foto(_fx.uri_img(a),None)
 # Diversificación (Dra., 24-dic): cada lámina con receta, fondo y tinte distintos; sin repetir soporte/fondo/tinte contiguos ni con el lote 4
 import os
-YT=float(os.environ.get('YT','.54'));MT=os.environ.get('MT','-2px');STT=os.environ.get('STT','933px')
+YT=float(os.environ.get('YT','.54'));MT=os.environ.get('MT','-12px');STT=os.environ.get('STT','913px')
 SLIDES=[
  # 1 portada: eyebrow + ESTRELLA gigante («exámenes,» fija la mirada) · foto B/N de alto contraste
  lambda: V(R.r_eyebrow_gigante('Antes de pedirte','exámenes,','quiero entender esto.',fondo=M.foto(R.tratar('/home/user/lci-brand-system/feed-2026/perfil-CR/fotos/dra-caminando-pasillo-bata.jpg','calido',(0,0,1,0.9)),None),logo=("principal","blanco","tl"),ytop=YT,color='#EDE5DA').replace('line-height:1;margin-top:6px','line-height:1;margin-top:'+MT).replace('border-left:2px solid','border-left:0px solid').replace('padding-left:24px','padding-left:0').replace('font-size:44px;color:#','font-size:52px;color:#').replace('left:130px;right:378px;top:783px','left:0;right:0;text-align:center;top:'+STT),(100,34,50,80,.90)),
