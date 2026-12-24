@@ -13,7 +13,7 @@ GOLD='#D2B58A'; CREAM='#EDE5DA'
 def setdim(h,H):
     R.H=H; M_=None
 # --- LCI post -----------------------------------------------------------
-GOLDG="linear-gradient(95deg,#CDB77D 0%,#EFD9B4 12%,#E9D4A9 25%,#C4A576 38%,#AD8A52 50%,#DFC28A 62%,#E8CD98 80%,#DABE7F 100%)"
+GOLDG="linear-gradient(90deg,#b7975e 0%,#dbc697 11%,#ecd9af 22%,#d8c096 33%,#c2a579 44%,#a8844c 56%,#af8e55 67%,#d6bc87 78%,#dac08c 89%,#ccac76 100%)"
 def lci_post(lang):
     M.IDIOMA=lang
     img=Image.open(SC+f'lcibg-{lang.upper()}.png').convert('RGB')

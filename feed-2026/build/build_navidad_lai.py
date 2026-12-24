@@ -23,17 +23,27 @@ def pieza(nombre,formato,ytop,motivo=False):
             if abs(x0-cx)<hh*0.5 and y0>top: continue
             if x0<m+int(.34*W)+80 and y0<420: continue
             diamante(im,x0,y0,random.choice([5,7,10]),'periwinkle_cl',random.choice([120,170,220]))
-    texto(im,(m,y),'NAVIDAD 2026',F('lato','bold',30 if big else 28),'periwinkle_cl',espaciado=9)
-    y+=74
-    texto(im,(m,y),'Feliz Navidad,',F('lato','bold',104 if big else 92),'blanco')
-    y+=(66 if big else 58)
-    texto(im,(m,y),'colega.',F('lato','black',250 if big else 215),'periwinkle_cl')
-    y+=(350 if big else 305)
-    y=parrafo(im,(m,y),'Gracias por estudiar con nosotros este año. Que la evidencia siga siendo tu mejor herramienta, y que estas fiestas te den tiempo para descansar.',F('lato','light',40 if big else 36),'blanco',ancho_max=W-2*m,interlinea=1.38)
-    y+=26
-    texto(im,(m,y),'— Longevity Academic Institute',F('lato','italic',36 if big else 33),'blanco')
     ph=F('lato','bold',26)
     ytxt=H-(190 if big else round(m*1.2))
+    def bloque(im,y):
+        texto(im,(m,y),'NAVIDAD 2026',F('lato','bold',30 if big else 28),'periwinkle_cl',espaciado=9)
+        y+=74
+        f1=F('lato','bold',104 if big else 92); f2=F('lato','black',250 if big else 215)
+        yb1=y+f1.getbbox('l',anchor='ls')[1]*-1 if False else y+int(f1.size*0.95)
+        texto(im,(m,yb1),'Feliz Navidad,',f1,'blanco',anclaje='ls')
+        asc2=-f2.getbbox('l',anchor='ls')[1]
+        yb2=yb1+int(f1.size*0.24)+asc2
+        texto(im,(m,yb2),'colega.',f2,'periwinkle_cl',anclaje='ls')
+        y=yb2+int(f2.size*0.30)
+        y=parrafo(im,(m,y),'Gracias por estudiar con nosotros este año. Que la evidencia siga siendo tu mejor herramienta, y que estas fiestas te den tiempo para descansar.',F('lato','light',40 if big else 36),'blanco',ancho_max=W-2*m,interlinea=1.38)
+        y+=26
+        texto(im,(m,y),'— Longevity Academic Institute',F('lato','italic',36 if big else 33),'blanco')
+        return y+(44 if big else 40)
+    y0=y; h=bloque(lienzo(formato),y0)-y0
+    pill_top=ytxt-34
+    fin=pill_top-(70 if big else 60)
+    y=y0+max(0,(fin-y0-h)//2)
+    bloque(im,y)
     pill(im,(m,ytxt-34),'@longevityacademicinstitute   ·   longevityacademicinstitute.com',ph,relleno='periwinkle_cl',color='navy',padx=40,pady=15,anclaje='l')
     guardar(im,OUT+nombre)
 pieza('LAI-navidad-post-v3.png','carrusel',108)
