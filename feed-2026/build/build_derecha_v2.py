@@ -7,6 +7,7 @@ ROOT='/home/user/lci-brand-system/feed-2026/'
 R.W,R.H=1080,1350
 STEEL=R.STEEL; GOLD='#D2B58A'
 SMALL=54
+BFS=64
 PIECES={
  'NC-wearables':dict(dir='09_01-11_NC-wearables',bg='bg_nc',
    en=[('s','Your'),('h','wearable'),('s','has the'),('h','data.'),('c','We give it'),('c','context.')],
@@ -14,7 +15,7 @@ PIECES={
    ne='Smartwatch and ring data, read alongside clinical-grade measurement.',ns='Datos de tu reloj y anillo inteligente, leídos junto a mediciones de grado clínico.'),
  'NB-recuperacion':dict(dir='05_01-03_NB-recuperacion',bg='bg_nb',
    en=[('s','Back to'),('h','training,'),('f','with a personalized'),('h','plan.')],
-   es=[('s','De vuelta a'),('h','entrenar,'),('f','con un plan'),('h','personalizado.')],
+   es=[('s','De vuelta a'),('h','entrenar,'),('f','con un plan'),('b','personalizado.')],
    ne='Assessment, measurement and follow-up for athletes returning from injury.',ns='Valoración, medición y seguimiento para deportistas que regresan de una lesión.'),
 }
 def pieza(k,L):
@@ -29,6 +30,8 @@ def pieza(k,L):
         if kind=='s': blk+=f'<div style="{mn}font-size:{SMALL}px;margin-top:{12 if prev else 0}px">{txt}</div>'
         elif kind=='f':
             blk+=f'<div class="fit" style="{mn}font-size:{SMALL}px;margin-top:12px;display:inline-block">{txt}</div><br>'
+        elif kind=='b':
+            blk+=f'<div class="bar" style="margin-top:14px">'+M.barra(txt,BFS,M.it_css("elegante",BFS,"#FFFFFF"),fondo="rgba(93,118,140,.55)")+'</div>'
         elif kind=='h':
             fs=min(210,int(colw/(0.52*len(txt))))
             blk+=f'<div class="hk" style="{M.it_css("hero_oscuro",fs,"#FFFFFF")}line-height:.98;white-space:nowrap;margin-top:2px;display:inline-block">{txt}</div><br>'
@@ -38,7 +41,7 @@ def pieza(k,L):
     veil=''
     body=veil+R._logo('principal','blanco','tl')+f'<div style="position:absolute;left:{m}px;top:300px">{blk}</div>'+R._pill()
     h=R._doc(body,fondo)
-    js="<script>document.fonts.ready.then(()=>{document.querySelectorAll('.fit').forEach(e=>{const r=e.previousElementSibling.previousElementSibling;if(!r)return;const w=r.getBoundingClientRect().width;const fs=parseFloat(getComputedStyle(e).fontSize);e.style.fontSize=(fs*w/e.getBoundingClientRect().width)+'px';});window.__fit=true;});</script>"
+    js="<script>document.fonts.ready.then(()=>{document.querySelectorAll('.fit').forEach(e=>{const r=e.previousElementSibling.previousElementSibling;if(!r)return;const w=r.getBoundingClientRect().width;const fs=parseFloat(getComputedStyle(e).fontSize);e.style.fontSize=(fs*w/e.getBoundingClientRect().width)+'px';});const b=document.querySelector('.bar');if(b){const ref=document.querySelector('.hk');window.__bw=b.firstElementChild.getBoundingClientRect().width;window.__rw=ref.getBoundingClientRect().width;}window.__fit=true;});</script>"
     return h.replace('</body>',js+'</body>',1)
 async def main():
     async with async_playwright() as p:
@@ -50,6 +53,7 @@ async def main():
             try: await pg.wait_for_function('window.__lci_listo===true',timeout=6000)
             except Exception: await pg.wait_for_timeout(800)
             await pg.wait_for_timeout(700)
+            print(k,L,await pg.evaluate('[window.__bw,window.__rw]'))
             await pg.locator('#lienzo').screenshot(path=f'/tmp/claude-0/s/972431650956/scratchpad/{k}-{L}.png')
         await b.close()
 asyncio.run(main())
