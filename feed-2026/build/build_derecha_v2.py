@@ -6,7 +6,8 @@ D='/tmp/claude-0/s/972431650956/scratchpad/D/'
 ROOT='/home/user/lci-brand-system/feed-2026/'
 R.W,R.H=1080,1350
 STEEL=R.STEEL; GOLD='#D2B58A'
-TIGHT={('bg_nb','en','plan.'):-14}
+TIGHT={('bg_nb','en','plan.'):-10}
+FGAP=26
 SMALL=54
 BFS=64
 PIECES={
@@ -30,7 +31,7 @@ def pieza(k,L):
     for kind,txt in P[L]:
         if kind=='s': blk+=f'<div style="{mn}font-size:{SMALL}px;margin-top:{12 if prev else 0}px">{txt}</div>'
         elif kind=='f':
-            blk+=f'<div class="fit" style="{mn}font-size:{SMALL}px;margin-top:12px;display:inline-block">{txt}</div><br>'
+            blk+=f'<div class="fit" style="{mn}font-size:{SMALL}px;margin-top:{FGAP if L=='en' else 12}px;display:inline-block">{txt}</div><br>'
         elif kind=='b':
             blk+=f'<div class="bar" style="margin-top:14px">'+M.barra(txt,BFS,M.it_css("elegante",BFS,"#FFFFFF"),fondo="rgba(93,118,140,.55)")+'</div>'
         elif kind=='h':
