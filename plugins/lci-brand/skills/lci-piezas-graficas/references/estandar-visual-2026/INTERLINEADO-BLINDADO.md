@@ -41,3 +41,7 @@ Calcularlas SIEMPRE con `M.ritmo(fs_titular, fs_cuerpo)` (piezas) o `E.ritmo(...
 ## 4. Verificación obligatoria
 Renderizar y MEDIR en píxeles (filas de tinta) las distancias base-a-base y entre bloques; comparar contra esta
 tabla y contra `INTERLINEADO-ejemplos-aprobados.jpg` antes de entregar.
+
+
+## Aire homogéneo en titulares de tamaños mixtos (24-dic-2026)
+El aire de tinta entre TODAS las líneas consecutivas del titular debe ser igual (≈ 20–24 px en 1080×1350, ±3 px): se mide en el render por bandas de tinta y se corrige con márgenes por línea. Ni pegado ni suelto: armonioso. Ejemplo aprobado: NB-recuperación EN («Back to / training, / with a personalized / plan.» a 22 px). Script de referencia: `feed-2026/build/build_derecha_v2.py`.

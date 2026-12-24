@@ -62,6 +62,9 @@ motivos firma de Paola. La doctrina de marca completa está en
 `references/marca-oficial/MANUAL-LCI.md` — **léela primero** ante cualquier duda de color,
 tipografía, logo o foto.
 
+## REGLA INQUEBRANTABLE — aire homogéneo entre las líneas de un titular (24-dic-2026, la Dra.)
+En todo bloque de titular de varias líneas con tamaños distintos (línea pequeña + gancho gigante + línea pequeña…), el aire de TINTA entre líneas consecutivas es el MISMO en todo el bloque: ni una línea pegada a la de arriba ni otra alejada. Se mide en el render (bandas de tinta, de borde inferior de una línea a borde superior de la siguiente, incluidos ascendentes/descendentes) y se ajusta con márgenes hasta igualarlas (≈ 20–24 px en post 1080×1350, diferencia máx. 3 px). Aplica también al hueco entre el último renglón del titular y el cuerpo. Caso aprobado: «Back to / training, / with a personalized / plan.» (NB-recuperación EN, 22 px entre las cuatro). Las líneas «ajustadas al ancho» del gancho se escalan por JS (`document.fonts.ready`) y se mide después de ese ajuste.
+
 ## REGLA INQUEBRANTABLE — interlineado con resaltado (10-oct-2026)
 Cuando un bloque de texto lleva RESALTADO (barra que abraza el texto), el interlineado del bloque SUBE un poco: la barra NUNCA invade la línea de arriba ni la de abajo. Aire mínimo entre la barra y la tinta vecina: max(10 px, 12 % del alto de la barra). El auditor lo bloquea (F9). Sin excepciones.
 
