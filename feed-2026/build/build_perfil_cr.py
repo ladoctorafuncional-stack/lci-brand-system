@@ -37,7 +37,7 @@ def FXB(tipo):
 # Diversificación (Dra., 24-dic): cada lámina con receta, fondo y tinte distintos; sin repetir soporte/fondo/tinte contiguos ni con el lote 4
 SLIDES=[
  # 1 portada: eyebrow + ESTRELLA gigante («exámenes,» fija la mirada) · foto B/N de alto contraste
- lambda: V(R.r_eyebrow_gigante('Antes de pedirte','exámenes,','quiero entender esto.',fondo=F('real-consultorio-camilla.jpg','bw',(0.05,0,0.95,1)),logo=("principal","blanco","tl"),ytop=0.40,color='#EDE5DA'),(95,42,38,50,.88),(60,25,30,70,.80)).replace('border-left:2px solid','border-left:0px solid').replace('padding-left:24px','padding-left:0').replace('font-size:44px;color:#','font-size:52px;color:#'),
+ lambda: V(R.r_eyebrow_gigante('Antes de pedirte','exámenes,','quiero entender esto.',fondo=F('real-consultorio-camilla.jpg','bw',(0.05,0,0.95,1)),logo=("principal","blanco","tl"),ytop=0.40,color='#EDE5DA'),(95,42,38,50,.88),(60,25,30,70,.80)).replace('line-height:1;margin-top:6px','line-height:1;margin-top:17px').replace('border-left:2px solid','border-left:0px solid').replace('padding-left:24px','padding-left:0').replace('font-size:44px;color:#','font-size:52px;color:#'),
  # 2 luminosa: estrella navy + barra que abraza · degradé niebla clara (sin foto)
  lambda: R.r_claro('Primero,','tu historia.','Cuándo empezó, qué lo empeora y qué ya probaste. El examen confirma lo que la historia sugiere; casi nunca lo reemplaza.',fondo=F('real-sala-espera-amplia.jpg','claro'),logo=("sello","navy","tl")),
  # 3 lista: conector de nodos de Paola (punto + línea) sobre foto a sangre tratada fría oscura

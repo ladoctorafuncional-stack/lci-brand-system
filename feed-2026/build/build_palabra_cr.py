@@ -36,7 +36,7 @@ def FXB(tipo):
     return M.foto(_fx.uri_img(a),None)
 
 OUT='/home/user/lci-brand-system/feed-2026/perfil-CR/palabra-reserva-cognitiva/'
-FS=int(os.environ.get('FS','78'))
+FS=int(os.environ.get('FS','94'))
 def slide():
     html=R.r_palabra('Reserva cognitiva','sustantivo',['BRAINSPAN','CEREBRO'],'La capacidad del cerebro para mantener su función aunque ya tenga cambios por la edad o por enfermedad. [1]','Los estudios sugieren que se construye a lo largo de la vida: educación, trabajo y actividades que retan la mente. [1]',
         fondo=F('real-sala-terapia-noche-ciudad.jpg','azul'),logo=("sello","blanco","tr"))
@@ -44,7 +44,8 @@ def slide():
     # palabra gancho en UNA línea, tamaño ajustado; «sustantivo» chico sobre la línea base
     import re
     html=re.sub(r'font-weight:600;font-size:\d+px;letter-spacing:-.02em','font-weight:700;white-space:nowrap;font-size:%dpx;letter-spacing:-.02em'%FS,html,1)
-    html=html.replace('flex-wrap:wrap;align-items:baseline;gap:14px 18px','flex-wrap:nowrap;align-items:baseline;gap:14px 16px')
+    html=html.replace('flex-wrap:wrap;align-items:baseline;gap:14px 18px','flex-direction:column;align-items:flex-start;gap:4px 0')
+    html=html.replace('font-size:42px;line-height:1.34','font-size:32px;line-height:1.34').replace('font-size:36px;line-height:1.36','font-size:27px;line-height:1.36')
     return V(html,(105,62,38,58,.86),(40,18,50,38,.6))
 async def main():
     os.makedirs(OUT,exist_ok=True)
