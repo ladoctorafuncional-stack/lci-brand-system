@@ -26,7 +26,7 @@ def pieza(nombre,formato,ytop,motivo=False):
     texto(im,(m,y),'NAVIDAD 2026',F('lato','bold',30 if big else 28),'periwinkle_cl',espaciado=9)
     y+=74
     texto(im,(m,y),'Feliz Navidad,',F('lato','bold',104 if big else 92),'blanco')
-    y+=(120 if big else 108)
+    y+=(66 if big else 58)
     texto(im,(m,y),'colega.',F('lato','black',250 if big else 215),'periwinkle_cl')
     y+=(350 if big else 305)
     y=parrafo(im,(m,y),'Gracias por estudiar con nosotros este año. Que la evidencia siga siendo tu mejor herramienta, y que estas fiestas te den tiempo para descansar.',F('lato','light',40 if big else 36),'blanco',ancho_max=W-2*m,interlinea=1.38)
@@ -36,5 +36,7 @@ def pieza(nombre,formato,ytop,motivo=False):
     ytxt=H-(190 if big else round(m*1.2))
     pill(im,(m,ytxt-34),'@longevityacademicinstitute   ·   longevityacademicinstitute.com',ph,relleno='periwinkle_cl',color='navy',padx=40,pady=15,anclaje='l')
     guardar(im,OUT+nombre)
+pieza('LAI-navidad-post-v3.png','carrusel',108)
+pieza('LAI-navidad-historia-v3.png','story',250)
 pieza('LAI-navidad-post-v3b.png','carrusel',108,True)
 pieza('LAI-navidad-historia-v3b.png','story',250,True)
