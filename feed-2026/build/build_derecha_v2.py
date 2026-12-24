@@ -6,6 +6,7 @@ D='/tmp/claude-0/s/972431650956/scratchpad/D/'
 ROOT='/home/user/lci-brand-system/feed-2026/'
 R.W,R.H=1080,1350
 STEEL=R.STEEL; GOLD='#D2B58A'
+TIGHT={('bg_nb','en','plan.'):-14}
 SMALL=54
 BFS=64
 PIECES={
@@ -34,7 +35,7 @@ def pieza(k,L):
             blk+=f'<div class="bar" style="margin-top:14px">'+M.barra(txt,BFS,M.it_css("elegante",BFS,"#FFFFFF"),fondo="rgba(93,118,140,.55)")+'</div>'
         elif kind=='h':
             fs=min(210,int(colw/(0.52*len(txt))))
-            blk+=f'<div class="hk" style="{M.it_css("hero_oscuro",fs,"#FFFFFF")}line-height:.98;white-space:nowrap;margin-top:2px;display:inline-block">{txt}</div><br>'
+            blk+=f'<div class="hk" style="{M.it_css("hero_oscuro",fs,"#FFFFFF")}line-height:.98;white-space:nowrap;margin-top:{TIGHT.get((P['bg'],L,txt),2)}px;display:inline-block">{txt}</div><br>'
         else: blk+=f'<div style="{M.it_css("hero_oscuro",58,R.STEEL)}line-height:1.04;white-space:nowrap;margin-top:{34 if prev!="c" else 0}px">{txt}</div>'
         prev=kind
     blk+=f'<div style="font-family:Poppins;font-style:italic;font-weight:300;font-size:34px;color:#f0ece4;line-height:1.38;margin-top:34px;width:{colw}px">{P["ne" if L=="en" else "ns"]}</div>'
