@@ -18,12 +18,13 @@ def lci_post(lang):
     img=load(f'historia-{lang.upper()}-original-2x.png').crop((0,430,1080,1780))
     T={'es':('NAVIDAD 2026','Feliz','Navidad.','Que esta Navidad llegue con salud, calma y tiempo para lo que más amas. Gracias por permitirnos cuidar de ti este año.','— Con cariño, tu familia LCI'),
        'en':('CHRISTMAS 2026','Merry','Christmas.','May this Christmas bring you health, calm and time for what you love most. Thank you for letting us care for you this year.','— With love, your LCI family')}[lang]
-    body=f'''<div style="position:absolute;right:{m}px;top:{m}px">{M.logo('principal','navy',h=96)}</div>
+    body=f'''<div style="position:absolute;right:{m-26}px;top:{m-18}px;width:292px;height:150px;border-radius:22px;background:rgba(237,229,218,.88)"></div>
+    <div style="position:absolute;right:{m}px;top:{m}px">{M.logo('principal','navy',h=102)}</div>
     <div style="position:absolute;left:105px;width:869px;top:368px;height:762px;padding:70px 75px 0;box-sizing:border-box;border-radius:38px;
-      backdrop-filter:blur(40px);-webkit-backdrop-filter:blur(40px);background:linear-gradient(180deg,rgba(62,50,46,.80),rgba(40,33,32,.86));border:1.2px solid rgba(255,255,255,.14)">
+      backdrop-filter:blur(40px);-webkit-backdrop-filter:blur(40px);background:linear-gradient(180deg,rgba(56,45,42,.88),rgba(34,28,27,.92));border:1.2px solid rgba(255,255,255,.14)">
       <div style="font-family:Poppins;font-weight:500;font-size:28px;letter-spacing:.34em;color:{GOLD}">{T[0]}</div>
       <div style="font-family:'Mencken Std',serif;font-weight:700;font-size:112px;line-height:1.02;color:#fff;margin-top:22px;white-space:nowrap">{T[1]}</div>
-      <div style="{M.it_css('hero_oscuro',122,GOLD)}line-height:1.0;background:linear-gradient(95deg,#B8935A,#EBD6A8 48%,#B8935A);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;white-space:nowrap;padding-right:10px">{T[2]}</div>
+      <div style="{M.it_css('hero_oscuro',122,GOLD)}line-height:1.0;background:linear-gradient(95deg,#D2B58A,#F4E6C4 48%,#D2B58A);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;white-space:nowrap;padding-right:10px">{T[2]}</div>
       <div style="font-family:Poppins;font-weight:300;font-size:34px;line-height:1.5;color:#f3ece4;margin-top:66px;text-wrap:balance">{T[3]}</div>
       <div style="font-family:'Mencken Std',serif;font-style:italic;font-weight:400;font-size:38px;color:#CAD3DD;text-align:right;margin-top:44px">{T[4]}</div>
     </div>'''
