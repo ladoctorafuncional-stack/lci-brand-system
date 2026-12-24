@@ -47,7 +47,7 @@ SLIDES=[
  # 4 centrado: estrella gigante · vidrio estriado cálido
  lambda: V(R.r_centrado('Por eso no pido','un paquete.','Cada examen tiene que responder una pregunta que salió de tu historia. Si el resultado no cambia una decisión, no lo pido.',fondo=VD_('real-gafas-pared.jpg','calido'),logo=("terciario","blanco","tc"),y=0.30),(80,30,50,32,.60),(30,14,50,6,.85)),
  # 5 cierre: portada limpia · movimiento azul
- lambda: V(R.r_portada_limpia('¿Empezamos por','tu historia?','Escríbeme HISTORIA al WhatsApp<br><span style="white-space:nowrap">(+57) 301 512 39 91</span> y te ayudamos a agendar tu primera consulta.',fondo=M.foto(R.movimiento(FOT+'real-wellness-room.jpg','azul'),None),logo=("sello","blanco","tr"),y=0.42),(85,40,35,55,.75),(30,16,90,7,.95)).replace('font-size:118px','font-size:96px',1),
+ lambda: V(R.r_portada_limpia('¿Empezamos por','tu historia?','Escribe HISTORIA en los comentarios<br>y te ayudamos a agendar tu primera consulta.',fondo=M.foto(R.movimiento(FOT+'real-wellness-room.jpg','azul'),None),logo=("sello","blanco","tr"),y=0.42),(85,40,35,55,.75),(30,16,90,7,.95)).replace('font-size:118px','font-size:96px',1),
 ]
 OUT='/home/user/lci-brand-system/feed-2026/perfil-CR/29-dic/'
 async def main():
