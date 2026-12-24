@@ -59,7 +59,7 @@ def L(pre,hook,cuerpo,fondo,light=False,al='left',y=.40,hs=None,veil=None,logo=N
     return R._doc(body,fondo,light=light)
 def cover(pre1,hook,pre2,baj,fondo,crop=None):
     fs=fit(hook,140)
-    blk=(f'<div style="{R.POP}font-style:italic;font-weight:300;font-size:40px;letter-spacing:.12em;text-transform:uppercase;color:#f1ede6">{pre1}</div>'
+    blk=(f'<div style="{R.POP}font-style:italic;font-weight:300;font-size:40px;letter-spacing:.12em;text-transform:uppercase;line-height:1.3;color:#f1ede6">{pre1}</div>'
          f'<div style="{M.it_css("hero_oscuro",fs,CREAM)}line-height:1;margin-top:8px;white-space:nowrap">{hook}</div>'
          +(f'<div style="{R.POP}font-weight:300;font-size:46px;line-height:1.2;color:#fff;margin-top:14px">{pre2}</div>' if pre2 else ''))
     ba=f'<div style="{R.POP}font-style:italic;font-weight:300;font-size:36px;color:#e6dfd3;line-height:1.35;text-wrap:balance">{baj}</div>'
@@ -76,7 +76,7 @@ POST1=[
  lambda: L('¿Cuál es','la tuya?','Mándame tu pregunta en los comentarios. Las que más se repitan serán los temas de enero.',M.foto(R.movimiento(FOT+'real-recepcion-sala.jpg','calido'),None),al='center',y=.36,cap=190,veil="radial-gradient(85% 55% at 50% 45%,rgba(14,18,26,.78),rgba(14,18,26,.30))"),
 ]
 POST2=[
- lambda: cover('¿Con qué sales','valoración?','de una primera','Lo que te llevas de mi consulta, por escrito.',DRAF('azul',(0.05,0,1,0.95))),
+ lambda: cover('¿Con qué sales<br>de una primera','valoración?',None,'Lo que te llevas de mi consulta, por escrito.',DRAF('azul',(0.05,0,1,0.95))),
  lambda: L('Una lectura','de tu historia.','Te explico qué creo que está pasando y por qué, con tus síntomas y tus datos. Sales entendiendo tu cuerpo, no solo con una lista.',F('real-sala-espera-sofa.jpg','claro'),light=True,al='center',y=.30,cap=150),
  lambda: V(R.r_natural('Un plan','por escrito.',None,fondo=F('real-sala-medicion-3.jpg','frio',None,6),logo=("principal","blanco","tl"),soporte_='linea',bottom=0.16,acc_col='#FFFFFF',escala=1.12,vinetas=['<b>Alimentación:</b> qué comer y cómo, para tu caso.','<b>Sueño:</b> horarios y hábitos que sí puedes sostener.','<b>Movimiento:</b> fuerza y cardio según tu punto de partida.','<b>Suplementos:</b> solo si hacen falta, con dosis y marca.']).replace('font-style:normal;font-weight:400;line-height:1.28','font-style:normal;font-weight:400;line-height:1.28').replace('font-style:italic;font-weight:400;line-height:1.28','font-style:normal;font-weight:400;line-height:1.28').replace('font-weight:700;font-size:99px','font-weight:700;font-size:54px'),(80,55,40,58,.85)),
  lambda: L('Exámenes','con propósito.','Cada orden lleva su porqué. Y una fecha de control para volver a medir y ajustar lo que haga falta.',F('real-electrocardiografo-edan.jpg','bw',None,3),al='left',y=.34,veil="linear-gradient(90deg,rgba(14,18,26,.9),rgba(14,18,26,.72) 70%,rgba(14,18,26,.5))"),
