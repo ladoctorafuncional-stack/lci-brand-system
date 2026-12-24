@@ -120,6 +120,8 @@ def garland2(W,H,story):
     return out.crop((pad,pad,pad+W,pad+H))
 # ---------- piezas ----------
 ZS,ZP=1.22,1.22
+import os
+VO=os.environ.get('VO','.55')
 def build_html(story,layers):
     """layers: subconjunto de {'foto','guir','texto','logo'}"""
     H=1920 if story else 1350; M.IDIOMA='es'; R.W,R.H=1080,H
@@ -131,13 +133,14 @@ def build_html(story,layers):
     ly=250 if story else 150
     ty=270 if story else 190
     fs=(30,80,150,32,34) if story else (26,56,104,28,28)
-    veil='linear-gradient(180deg,rgba(14,18,26,.80) 0%,rgba(14,18,26,.78) 44.5%,rgba(14,18,26,.45) 46.3%,rgba(14,18,26,0) 47.8%)' if story else 'linear-gradient(180deg,rgba(14,18,26,.84) 0%,rgba(14,18,26,.78) 45%,rgba(14,18,26,.40) 47.5%,rgba(14,18,26,0) 49%)'
+    veil=f'linear-gradient(180deg,rgba(14,18,26,{VO}) 0%,rgba(14,18,26,{VO}) 44.5%,rgba(14,18,26,0) 47.8%)' if story else f'linear-gradient(180deg,rgba(14,18,26,{VO}) 0%,rgba(14,18,26,{VO}) 45%,rgba(14,18,26,0) 49%)'
     lab,g1,g2,bd,cl=fs
     pill=M.pill(institucional=False); pt=H-190 if story else H-round(m*1.2)
     logo=M.logo_cr('sello',color='#FFFFFF',h=150)
     G=''
     parts=[]
-    if 'foto' in layers: parts.append(f'<div style="position:absolute;inset:0;background-image:url({uri(img)});background-size:cover"></div><div style="position:absolute;inset:0;background:{veil}"></div>')
+    if 'foto' in layers: parts.append(f'<div style="position:absolute;inset:0;background-image:url({uri(img)});background-size:cover"></div>')
+    if 'velo' in layers: parts.append(f'<div style="position:absolute;inset:0;background:{veil}"></div>')
     if 'guir' in layers: parts.append(f'<img src="{G}" style="position:absolute;left:0;top:0;width:1080px;height:{H}px">')
     if 'texto' in layers: parts.append(f'''<div data-rol="txt" style="position:absolute;left:{m}px;right:{m+150+40}px;top:{ty}px">
       <div style="font-family:Poppins;font-weight:500;font-size:{lab}px;letter-spacing:.3em;color:{GOLD}">NAVIDAD 2026</div>
@@ -164,9 +167,10 @@ async def main():
         import _navegador; b=await _navegador.lanzar(p)
         for story,nm in ((False,'post'),(True,'historia')):
             H=1920 if story else 1350; d=OUT+f'capas-CR-v5/{nm}/'; os.makedirs(d,exist_ok=True)
-            hfull=build_html(story,{'foto','texto','logo'}); open(SC+f'CR5-{nm}-full.html','w').write(hfull)
+            hfull=build_html(story,{'foto','velo','texto','logo'}); open(SC+f'CR5-{nm}-full.html','w').write(hfull)
             await shot(b,hfull,OUT+f'CR-navidad-{nm}-v5.png',H,False)
-            await shot(b,build_html(story,{'foto'}),d+'1-foto-con-velo.png',H,False)
+            await shot(b,build_html(story,{'foto'}),d+'1-foto.png',H,False)
+            await shot(b,build_html(story,{'velo'}),d+'1b-velo.png',H,True)
             await shot(b,build_html(story,{'texto'}),d+'2-textos.png',H,True)
             await shot(b,build_html(story,{'logo'}),d+'3-logo-sello.png',H,True)
         await b.close()
