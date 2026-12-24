@@ -39,7 +39,7 @@ OUT='/home/user/lci-brand-system/feed-2026/perfil-CR/palabra-reserva-cognitiva/'
 FS=int(os.environ.get('FS','95'))
 def slide():
     html=R.r_palabra('Reserva cognitiva','sustantivo',['BRAINSPAN','CEREBRO'],'La capacidad del cerebro para mantener su función aunque ya tenga cambios por la edad o por enfermedad. [1]','Los estudios sugieren que se construye a lo largo de la vida: educación, trabajo y actividades que retan la mente. [1]',
-        fondo=F('real-sala-terapia-noche-ciudad.jpg','azul'),logo=("sello","blanco","tr"))
+        fondo=F('real-sala-terapia-dia.jpg','azul'),logo=("sello","blanco","tr"))
     html=html.replace('Palabra del día','Concepto')
     # palabra gancho en UNA línea, tamaño ajustado; «sustantivo» chico sobre la línea base
     import re
