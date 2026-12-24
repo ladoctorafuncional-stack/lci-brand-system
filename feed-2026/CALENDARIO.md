@@ -38,15 +38,15 @@ Cadencia: 1 publicación cada 2 días desde el 26-dic. Horas sugeridas (mejor re
 | 20 | 02-02 | N06-functional-rigor | PROGRAMADA en Metricool (EN+ES) |
 | 21 | 02-04 | N07-visit-medellin | PROGRAMADA en Metricool (EN+ES) |
 | 22 | 02-06 | PAOLA-your-body-knows | sí |
-| 23 | 02-08 | P33-word-sarcopenia | sí |
-| 24 | 02-10 | P38-word-inflammaging | sí |
-| 25 | 02-12 | P39-daily-steps | sí |
-| 26 | 02-14 | N11-brainspan | sí |
-| 27 | 02-16 | P40-inside-lci-2 | sí |
-| 28 | 02-18 | P35-microbiota | sí |
-| 29 | 02-20 | N13-person-not-value | sí |
-| 30 | 02-22 | P42-insulin-1921 | sí |
-| 31 | 02-24 | N09-healthspan | sí |
-| 32 | 02-26 | P26-journey | sí |
+| 23 | 02-08 | P33-word-sarcopenia | PROGRAMADA en Metricool (EN+ES) |
+| 24 | 02-10 | P38-word-inflammaging | PROGRAMADA en Metricool (EN+ES) |
+| 25 | 02-12 | P39-daily-steps | PROGRAMADA en Metricool (EN+ES) |
+| 26 | 02-14 | N11-brainspan | PROGRAMADA en Metricool (EN+ES) |
+| 27 | 02-16 | P40-inside-lci-2 | PROGRAMADA en Metricool (EN+ES) |
+| 28 | 02-18 | P35-microbiota | PROGRAMADA en Metricool (EN+ES) |
+| 29 | 02-20 | N13-person-not-value | PROGRAMADA en Metricool (EN+ES) |
+| 30 | 02-22 | P42-insulin-1921 | PROGRAMADA en Metricool (EN+ES) |
+| 31 | 02-24 | N09-healthspan | PROGRAMADA en Metricool (EN+ES) |
+| 32 | 02-26 | P26-journey | PROGRAMADA en Metricool (EN+ES) |
 
 Nota: Metricool no lista lo ya publicado; lo publicado entre 28-oct y 23-nov se infirió de los textos que devuelve Metricool. Confirmar si alguna de esta lista ya salió antes de programar.
