@@ -21,6 +21,7 @@ def pieza(nombre,formato,ytop,motivo=False):
         for _ in range(22):
             x0=random.randint(m,W-m); y0=random.randint(ytop+(0 if big else 0),top+hh+40 if big else top+hh)
             if abs(x0-cx)<hh*0.5 and y0>top: continue
+            if x0<m+int(.34*W)+80 and y0<420: continue
             diamante(im,x0,y0,random.choice([5,7,10]),'periwinkle_cl',random.choice([120,170,220]))
     texto(im,(m,y),'NAVIDAD 2026',F('lato','bold',30 if big else 28),'periwinkle_cl',espaciado=9)
     y+=74
@@ -35,7 +36,5 @@ def pieza(nombre,formato,ytop,motivo=False):
     ytxt=H-(190 if big else round(m*1.2))
     pill(im,(m,ytxt-34),'@longevityacademicinstitute   ·   longevityacademicinstitute.com',ph,relleno='periwinkle_cl',color='navy',padx=40,pady=15,anclaje='l')
     guardar(im,OUT+nombre)
-pieza('LAI-navidad-post-v2.png','carrusel',108)
-pieza('LAI-navidad-historia-v2.png','story',250)
-pieza('LAI-navidad-post-v2b.png','carrusel',108,True)
-pieza('LAI-navidad-historia-v2b.png','story',250,True)
+pieza('LAI-navidad-post-v3b.png','carrusel',108,True)
+pieza('LAI-navidad-historia-v3b.png','story',250,True)

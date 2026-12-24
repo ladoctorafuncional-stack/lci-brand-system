@@ -25,6 +25,16 @@ def patches(size=120,n=400,seed=1):
         out.append(Image.fromarray(p))
     return out
 PATCH=patches()
+def edge_patches(size=96,n=150,seed=9):
+    rnd=random.Random(seed); out=[]; H,W=cn.shape[:2]; t=0
+    while len(out)<n and t<40000:
+        t+=1; x=rnd.randint(0,W-size); y=rnd.randint(0,H-size); p=cn[y:y+size,x:x+size]; a=p[...,3]/255
+        if not (.28<a.mean()<.7): continue
+        r,g,b=[p[...,i].astype(int) for i in range(3)]
+        if ((b-r>40)&(a>.5)).mean()>.01 or ((r>170)&(g>130)&(b<115)&(a>.5)).mean()>.01: continue
+        out.append(Image.fromarray(p))
+    return out
+SPR=[(corner.crop(c),r) for c,r in (((110,170,200,325),0),((255,225,345,325),0),((592,690,655,872),0),((515,668,640,748),90))]
 def feather(im):
     w,h=im.size; yy,xx=np.mgrid[0:h,0:w]; d=np.sqrt(((xx-w/2)/(w/2))**2+((yy-h/2)/(h/2))**2)
     f=np.clip((1-d)/0.35,0,1); a=np.array(im); a[...,3]=(a[...,3]*f).astype(np.uint8); return Image.fromarray(a)
@@ -65,6 +75,11 @@ def garland(W,H,story):
     # recorte manual fuera de lienzo
     layer2=Image.new('RGBA',(W+300,H+300),(0,0,0,0))
     return layer
+def fade_lr(im,f=12):
+    a=np.array(im); w=a.shape[1]; ramp=np.ones(w)
+    k=min(f,w//2)
+    ramp[:k]=np.linspace(0,1,k); ramp[-k:]=np.linspace(1,0,k)
+    a[...,3]=(a[...,3]*ramp[None,:]).astype(np.uint8); return Image.fromarray(a)
 def garland2(W,H,story):
     rnd=random.Random(5); pad=200
     big=Image.new('RGBA',(W+2*pad,H+2*pad),(0,0,0,0))
@@ -83,6 +98,15 @@ def garland2(W,H,story):
                 if rnd.random()<.5: p=p.transpose(Image.FLIP_LEFT_RIGHT)
                 px=int(x+rnd.uniform(-8,8)-p.width/2)+pad; py=int(y+rnd.uniform(-th*.14,th*.14)-p.height/2)+pad
                 big.alpha_composite(p,(px,py))
+    # ramitas naturales que caen por el borde inferior (siluetas reales del recurso, sin recorte)
+    r2=random.Random(21); i=0
+    while i<len(pts):
+        x,y=pts[i]; i+=r2.randint(1,2)
+        sp,pre=r2.choice(SPR); p=sp.rotate(pre,expand=True,resample=Image.BICUBIC) if pre else sp
+        sc=(r2.uniform(80,135) if story else r2.uniform(58,92))/p.height; p=p.resize((max(8,int(p.width*sc)),int(p.height*sc)),Image.LANCZOS); p=fade_lr(p)
+        p=p.rotate(r2.uniform(-22,22),expand=True,resample=Image.BICUBIC,center=(p.width/2,0))
+        if r2.random()<.5: p=p.transpose(Image.FLIP_LEFT_RIGHT)
+        big.alpha_composite(p,(int(x+r2.uniform(-12,12)-p.width/2)+pad,int(y+th*.02)+pad))
     # bolas integradas
     order=['oro','hielo','beige','hielo','oro','beige','hielo','oro','beige','hielo','oro','beige']
     nb=9
@@ -137,7 +161,7 @@ async def main():
         for story,nm in ((False,'post'),(True,'historia')):
             H=1920 if story else 1350; d=OUT+f'capas-CR-v2/{nm}/'; os.makedirs(d,exist_ok=True)
             hfull=build_html(story,{'foto','guir','texto','logo'}); open(SC+f'CR-{nm}-full.html','w').write(hfull)
-            await shot(b,hfull,OUT+f'CR-navidad-{nm}-v2.png',H,False)
+            await shot(b,hfull,OUT+f'CR-navidad-{nm}-v3.png',H,False)
             await shot(b,build_html(story,{'foto'}),d+'1-foto-con-velo.png',H,False)
             await shot(b,build_html(story,{'guir'}),d+'2-guirnalda.png',H,True)
             await shot(b,build_html(story,{'texto'}),d+'3-textos.png',H,True)
