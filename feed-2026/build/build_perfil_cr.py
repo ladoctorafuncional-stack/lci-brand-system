@@ -14,6 +14,9 @@ def _logo_cr(kind,theme,pos,size=None,xl=None):
     if pos=='tl': return R._abs(m,m,img)
     if pos=='tr': return f'<div style="position:absolute;right:{m}px;top:{m}px;">{img}</div>'
     if pos=='bl': return R._abs(m,round(R.H*0.74),img)
+    if pos=='tc': return f'<div style="position:absolute;left:0;right:0;top:{m}px;display:flex;justify-content:center;">{img}</div>'
+def VD_(k,tinte):
+    return R.vidrio(FOT+k,None,tinte)
 R._logo=_logo_cr
 _pill=M.pill; M.pill=lambda institucional=True,**k:_pill(False,**k)
 
@@ -21,14 +24,28 @@ def V(h,*vig):
     """viñeteado radial local (SKILL regla 6): oscurece solo detrás del texto, no toda la foto"""
     k="background-image:linear-gradient(0deg, rgba(25,34,46,0), rgba(25,34,46,0)), url("
     layers="".join(f"radial-gradient(ellipse {w}% {hh}% at {x}% {y}%, rgba(14,18,26,{a}) 0%, rgba(14,18,26,{a*0.55:.2f}) 55%, rgba(14,18,26,0) 100%),"  for (w,hh,x,y,a) in vig)
-    assert k in h, 'capa base no encontrada'
+    if k not in h:   # fondo sin degradé base (vidrio/movimiento): añadir viñeteado como capa superior propia
+        ov='<div style="position:absolute;inset:0;z-index:1;background:'+layers.rstrip(',')+';"></div>'
+        return h.replace('<div style="position:absolute;inset:0;z-index:2;">',ov+'<div style="position:absolute;inset:0;z-index:2;">',1)
     return h.replace(k,"background-image:"+layers+"linear-gradient(0deg, rgba(25,34,46,0), rgba(25,34,46,0)), url(",1)
+import fx as _fx
+def FXB(tipo):
+    W_,H_=R.W,R.H
+    if tipo=='mesh_oscuro': a=_fx.mesh(W_,H_,[[_fx.DEEP,_fx.INK,_fx.NAVY],[_fx.INK,_fx.STEEL,_fx.SLATE],[_fx.NAVY,_fx.DEEP,_fx.INK],[_fx.STEEL*.8,_fx.NAVY,_fx.DEEP]],3,70)
+    elif tipo=='galaxia_oro': a=_fx.galaxia(W_,H_,7,'oro',2.4,(.22,.10),1.4)
+    return M.foto(_fx.uri_img(a),None)
+# Diversificación (Dra., 24-dic): cada lámina con receta, fondo y tinte distintos; sin repetir soporte/fondo/tinte contiguos ni con el lote 4
 SLIDES=[
- lambda: R.r_poster('Antes de pedirte','exámenes,','quiero entender esto.',None,None,fondo=F('real-consultorio-camilla.jpg','calido',(0.05,0,0.95,1)),logo=("principal","blanco","tl")),
- lambda: V(R.r_derecha('Primero,','tu historia.','Cuándo empezó, qué lo empeora y qué ya probaste.<br>El examen confirma lo que la historia sugiere;<br>casi nunca lo reemplaza.',None,fondo=F('real-panel-diagnostico-2.jpg','azul',None,8),logo=("sello","claro","tl"),fs=92,top=0.46),(75,40,68,66,.80)).replace('left:389px;right:97px','left:389px;right:108px'),
- lambda: V(R.r_natural('Lo que te','pregunto siempre.',None,fondo=F('real-therapy-rooms.jpg','azul',None,16),logo=("principal","blanco","tl"),soporte_='linea',bottom=0.16,acc_col='#FFFFFF',escala=1.12,vinetas=['<b>Sueño:</b> a qué hora te duermes y cómo despiertas.','<b>Digestión:</b> qué te cae mal y desde cuándo.','<b>Energía:</b> en qué momento del día se cae.','<b>Estrés:</b> qué te lo sube y qué te lo baja.','<b>Lo que tomas:</b> medicamentos y suplementos, todos.']).replace('font-style:italic;font-weight:800;font-size:99px','font-style:italic;font-weight:800;font-size:84px'),(80,55,40,58,.85)),
- lambda: (lambda h:h.replace('font-size:41px','font-size:31px'))(R.r_titulo_arriba('Por eso no pido','un paquete.','Cada examen tiene que responder una pregunta que salió de tu historia. Si el resultado no cambia una decisión, no lo pido.',fondo=F('real-gafas-pared.jpg','calido'),logo=("sello","beige","bl"))),
- lambda: V(R.r_natural('¿Empezamos por','tu historia?','Escríbeme HISTORIA al WhatsApp<br><span style="white-space:nowrap">(+57) 301 512 39 91</span> y te ayudamos a agendar tu primera consulta.',fondo=F('real-wellness-room.jpg','natural'),logo=("terciario","blanco","tr")),(85,32,40,76,.85),(32,18,90,7,.95)).replace('font-size:84px','font-size:66px',1),
+ # 1 portada: eyebrow + ESTRELLA gigante («exámenes,» fija la mirada) · foto B/N de alto contraste
+ lambda: V(R.r_eyebrow_gigante('Antes de pedirte','exámenes,','quiero entender esto.',fondo=F('real-consultorio-camilla.jpg','bw',(0.05,0,0.95,1)),logo=("principal","blanco","tl"),ytop=0.40,color='#EDE5DA'),(95,42,38,50,.88),(60,25,30,70,.80)).replace('border-left:2px solid','border-left:0px solid').replace('padding-left:24px','padding-left:0').replace('font-size:44px;color:#','font-size:52px;color:#'),
+ # 2 luminosa: estrella navy + barra que abraza · degradé niebla clara (sin foto)
+ lambda: R.r_claro('Primero,','tu historia.','Cuándo empezó, qué lo empeora y qué ya probaste. El examen confirma lo que la historia sugiere; casi nunca lo reemplaza.',fondo=R.gradiente('niebla'),logo=("sello","navy","tl")),
+ # 3 lista: tarjeta de vidrio con viñetas · mesh oscuro (sin foto)
+ lambda: R.r_natural('Lo que te','pregunto siempre.',None,fondo=FXB('mesh_oscuro'),logo=("principal","blanco","tl"),soporte_='tarjeta',vinetas=['<b>Sueño:</b> a qué hora te duermes y cómo despiertas.','<b>Digestión:</b> qué te cae mal y desde cuándo.','<b>Energía:</b> en qué momento del día se cae.','<b>Estrés:</b> qué te lo sube y qué te lo baja.','<b>Lo que tomas:</b> medicamentos y suplementos, todos.']).replace('font-weight:800;font-size:80px','font-weight:800;font-size:66px'),
+ # 4 centrado: estrella gigante · vidrio estriado cálido
+ lambda: V(R.r_centrado('Por eso no pido','un paquete.','Cada examen tiene que responder una pregunta que salió de tu historia. Si el resultado no cambia una decisión, no lo pido.',fondo=VD_('real-gafas-pared.jpg','calido'),logo=("terciario","blanco","tc"),y=0.30),(80,30,50,32,.60),(30,14,50,6,.85)),
+ # 5 cierre: portada limpia · movimiento azul
+ lambda: V(R.r_portada_limpia('¿Empezamos por','tu historia?','Escríbeme HISTORIA al WhatsApp<br><span style="white-space:nowrap">(+57) 301 512 39 91</span> y te ayudamos a agendar tu primera consulta.',fondo=M.foto(R.movimiento(FOT+'real-wellness-room.jpg','azul'),None),logo=("sello","blanco","tr"),y=0.42),(85,40,35,55,.75),(30,16,90,7,.95)).replace('font-size:118px','font-size:96px',1),
 ]
 OUT='/home/user/lci-brand-system/feed-2026/perfil-CR/29-dic/'
 async def main():
