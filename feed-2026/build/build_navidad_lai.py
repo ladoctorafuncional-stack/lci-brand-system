@@ -2,23 +2,40 @@ import sys,os
 sys.path.insert(0,'/home/user/lai-brand-system/plugins/lai-suite/skills/lai-design-system/assets')
 from brand import *
 OUT='/home/user/lci-brand-system/feed-2026/navidad-2026/'
-def pieza(nombre,formato,ytop):
+def pieza(nombre,formato,ytop,motivo=False):
     im=lienzo(formato); fondo_profundo(im); W,H=im.size; m=margen(im)
     poner_logo(im,'wordmark-blanco',m,ytop,ancho=round(.34*W),anclaje='lt')
     y=ytop+(560 if formato=='story' else 290)
     big=formato=='story'
+    if motivo:
+        import random; random.seed(7); d=ImageDraw.Draw(im,'RGBA')
+        cx,top,hh=(800,300,470) if big else (860,108,250); n=9
+        for i in range(n):
+            yy=top+60+i*(hh-60)/(n-1); k=1+i*2 if i<n else 1
+            wdt=(hh*0.42)*(i+1)/n
+            for j in range(k):
+                xx=cx+(-wdt+2*wdt*j/(k-1)) if k>1 else cx
+                r=(5 if big else 4)+ (2 if (i+j)%4==0 else 0)
+                d.ellipse((xx-r,yy-r,xx+r,yy+r),fill=rgb('blanco' if (i+j)%3 else 'periwinkle_cl',215 if (i+j)%3 else 235))
+        diamante(im,cx,top+22,(36 if big else 26),'blanco',255)
+        for _ in range(22):
+            x0=random.randint(m,W-m); y0=random.randint(ytop+(0 if big else 0),top+hh+40 if big else top+hh)
+            if abs(x0-cx)<hh*0.5 and y0>top: continue
+            diamante(im,x0,y0,random.choice([5,7,10]),'periwinkle_cl',random.choice([120,170,220]))
     texto(im,(m,y),'NAVIDAD 2026',F('lato','bold',30 if big else 28),'periwinkle_cl',espaciado=9)
     y+=74
     texto(im,(m,y),'Feliz Navidad,',F('lato','bold',104 if big else 92),'blanco')
     y+=(120 if big else 108)
     texto(im,(m,y),'colega.',F('lato','black',250 if big else 215),'periwinkle_cl')
-    y+=(300 if big else 260)
+    y+=(350 if big else 305)
     y=parrafo(im,(m,y),'Gracias por estudiar con nosotros este año. Que la evidencia siga siendo tu mejor herramienta, y que estas fiestas te den tiempo para descansar.',F('lato','light',40 if big else 36),'blanco',ancho_max=W-2*m,interlinea=1.38)
     y+=26
     texto(im,(m,y),'— Longevity Academic Institute',F('lato','italic',36 if big else 33),'blanco')
     ph=F('lato','bold',26)
     ytxt=H-(190 if big else round(m*1.2))
-    pill(im,(W//2,ytxt-34),'@longevityacademicinstitute   ·   longevityacademicinstitute.com',ph,relleno='periwinkle_cl',color='navy',padx=40,pady=15,anclaje='c')
+    pill(im,(m,ytxt-34),'@longevityacademicinstitute   ·   longevityacademicinstitute.com',ph,relleno='periwinkle_cl',color='navy',padx=40,pady=15,anclaje='l')
     guardar(im,OUT+nombre)
-pieza('LAI-navidad-post.png','carrusel',m:=108)
-pieza('LAI-navidad-historia.png','story',250)
+pieza('LAI-navidad-post-v2.png','carrusel',108)
+pieza('LAI-navidad-historia-v2.png','story',250)
+pieza('LAI-navidad-post-v2b.png','carrusel',108,True)
+pieza('LAI-navidad-historia-v2b.png','story',250,True)
