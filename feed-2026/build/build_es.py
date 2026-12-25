@@ -250,7 +250,7 @@ POSTS={
 ],
 'P38-word-inflammaging':[
  lambda: R.r_palabra("Inflammaging",'sustantivo',['Envejecimiento','Inflamación'],'El aumento crónico, de bajo grado, del estado proinflamatorio que acompaña al envejecimiento. [1]','Término acuñado por Franceschi y colaboradores en 2000. [1]',fondo=R.gradiente('aurora',seed=38)),
- lambda: R.con_refs(R.r_red("Inflammaging",'se puede medir.',['Metabólico','Inmune','Vascular','Cerebro','Músculo',"Sueño"],centro='Inflamación',fondo=R.gradiente('noche',seed=39)),"[1] Franceschi C, Bonafè M, Valensin S, et al. Ann N Y Acad Sci. 2000;908:244-54. doi:10.1111/j.1749-6632.2000.tb06651.x"),
+ lambda: R.con_refs(R.r_red("Inflammaging",'se puede medir.',['Metabólico','Inmune','Vascular','Cerebro','Músculo',"Sueño"],centro='Inflamación',fondo=R.gradiente('noche',seed=39),radio=270,cyf=0.575),"[1] Franceschi C, Bonafè M, Valensin S, et al. Ann N Y Acad Sci. 2000;908:244-54. doi:10.1111/j.1749-6632.2000.tb06651.x"),
 ],
 'P39-daily-steps':[
  lambda: R.con_refs(R.r_cifras('Pasos diarios y<br>mortalidad — 15<br>cohortes: [1]',[("6–8k",'pasos/día: donde el<br>beneficio se estabilizó<br>en adultos de 60+'),("8–10k",'pasos/día en adultos<br>menores de 60'),("47k",'adultos seguidos<br>durante una mediana<br>de 7,1 años')],rotulo=None,fondo=R.vidrio(D+P['hall'],(0.2,0,1,1),'calido')),"[1] Paluch AE, Bajpai S, Bassett DR, et al. Lancet Public Health. 2022;7(3):e219-28. doi:10.1016/S2468-2667(21)00302-9"),

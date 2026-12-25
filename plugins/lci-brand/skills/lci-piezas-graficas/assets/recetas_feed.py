@@ -669,11 +669,11 @@ def r_orbitas(titulo, it, pasos, fondo=None, logo=("sello", "claro", "tl"), ligh
             + labs + _pill(light=light))
     return _doc(body, fondo or gradiente('noche'), light=light)
 
-def r_red(titulo, it, nodos, centro="You", fondo=None, logo=("principal", "blanco", "tl")):
+def r_red(titulo, it, nodos, centro="You", fondo=None, logo=("principal", "blanco", "tl"), radio=300, cyf=0.60):
     """R15 'Red de nodos' — diagrama de líneas finas: nodo central + satélites con rótulos (ref. iconografía lineal del
     feed de referencia). nodos = lista de 4–7 rótulos cortos. Fondo `gradiente()`."""
     import math
-    cx, cy, R = W * 0.5, H * 0.60, 300
+    cx, cy, R = W * 0.5, H * cyf, radio
     g = f'<circle cx="{cx}" cy="{cy}" r="{R}" fill="none" stroke="rgba(255,255,255,.28)" stroke-width="1.2"/>'
     ri, fc = (78, 38) if len(centro) <= 5 else (104, 30)   # 25-dic-2026: palabra del centro CENTRADA en el círculo (flex), y el círculo crece si es larga («Inflammation»)
     g += f'<circle cx="{cx}" cy="{cy}" r="{ri}" fill="none" stroke="{GOLD}" stroke-width="1.6"/>'

@@ -247,7 +247,7 @@ POSTS={
 ],
 'P38-word-inflammaging':[
  lambda: R.r_palabra("Inflammaging","noun",["Aging","Inflammation"],"The chronic, low-grade rise in pro-inflammatory status that accompanies aging. [1]","A term coined by Franceschi and colleagues in 2000. [1]",fondo=R.gradiente('aurora',seed=38)),
- lambda: R.con_refs(R.r_red("Inflammaging","is measurable.",["Metabolic","Immune","Vascular","Brain","Muscle","Sleep"],centro="Inflammation",fondo=R.gradiente('noche',seed=39)),"[1] Franceschi C, Bonafè M, Valensin S, et al. Ann N Y Acad Sci. 2000;908:244-54. doi:10.1111/j.1749-6632.2000.tb06651.x"),
+ lambda: R.con_refs(R.r_red("Inflammaging","is measurable.",["Metabolic","Immune","Vascular","Brain","Muscle","Sleep"],centro="Inflammation",fondo=R.gradiente('noche',seed=39),radio=270,cyf=0.575),"[1] Franceschi C, Bonafè M, Valensin S, et al. Ann N Y Acad Sci. 2000;908:244-54. doi:10.1111/j.1749-6632.2000.tb06651.x"),
 ],
 'P39-daily-steps':[
  lambda: R.con_refs(R.r_cifras("Daily steps and<br>mortality — 15<br>cohorts: [1]",[("6–8k","steps/day: where the<br>benefit levelled off<br>in adults 60+"),("8–10k","steps/day in adults<br>under 60"),("47k","adults followed for<br>a median 7.1 years")],rotulo=None,fondo=R.vidrio(D+P['hall'],(0.2,0,1,1),'calido')),"[1] Paluch AE, Bajpai S, Bassett DR, et al. Lancet Public Health. 2022;7(3):e219-28. doi:10.1016/S2468-2667(21)00302-9"),
