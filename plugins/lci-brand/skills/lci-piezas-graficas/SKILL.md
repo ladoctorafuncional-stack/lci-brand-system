@@ -5,6 +5,25 @@ description: "Motor de DISEÑO GRÁFICO y diagramación del Longevity Clinical I
 
 # LCI — Piezas Gráficas (clon de Diana Paola Londoño)
 
+## ⭐ PIEZAS ES GEMELAS DE UNA EN + FOTOS FUENTE (la Dra., 25-oct-2026 — «errores de principiante» que NO se repiten)
+Al producir la versión ES de una pieza EN ya aprobada, el español es más largo y descuadra la pieza; **que el EN pase NO garantiza el ES**. Mirar el PNG de CADA pieza ES contra el original de Paola (`references/estandar-visual-2026/posts/NN-*.jpg`) antes de entregar o subir. Reglas duras:
+1. **Una sola línea de alineación izquierda:** titular, statement y body caen en el MISMO borde; solo el filete/borde-acento sobresale a la izquierda. Nunca tres sangrías distintas.
+2. **El sello NUNCA toca el texto:** si el cuerpo ES llega al sello, se mueve el sello a su rincón (como el original de Paola), no se deja encima de la última línea.
+3. **Palabra estrella = ancho EXACTO del resaltado de abajo** (regla «abraza»): la palabra Mencken itálica mide lo mismo que la barra-resaltado de debajo. Se mide en el render (`fontSize *= anchoBarra/anchoEstrella` tras `document.fonts.ready`), nunca se deja sobresalir.
+4. **Re-romper las líneas** para el largo del español; no heredar los `<br>` del inglés. Respetar el MISMO interlineado y ritmo de Paola (ver INTERLINEADO-BLINDADO): eyebrow/«Years/Años»/unidad PEGADOS a su línea, y aire real entre el statement y el body (no pegar «de longevidad.» con el cuerpo).
+5. **Fotos: usar la FUENTE limpia del banco/carpeta de marca, NUNCA reconstruir el fondo por inpaint** (deja franjas grises y bordes azules borrosos). Fondos limpios confirmados en `…04.LINEA GRAFICA/…_Carpeta/Links/`: Exosomas → `AdobeStock_516988423.jpeg`; ADN «Tu cuerpo sabe» → `AdobeStock_1640564733.jpeg`; fuerza/músculo (espalda) → `AdobeStock_130404751.jpeg`.
+6. **Contraste sobre foto con VIÑETEADO radial en coordenadas de la pieza** (como Paola en Músculo y ADN), no bajando la luz de toda la foto: inyectar `radial-gradient(ellipse W% H% at x% y%, rgba(oscuro,.9) 0%, …, rgba(oscuro,0) ~75%)` como PRIMERA capa del `fondo`, antes de la `url('…')` (`_bg` admite capas apiladas: `"radial-…, linear-…, url('…')|cover|center|1.0"`). Oscurece solo detrás del texto/sello.
+
+## ⭐ ESTILO FOTOGRÁFICO DE LA MARCA (guía oficial 6.1–6.2, la Dra. 25-oct-2026) — OBLIGATORIO en TODA foto y TODO prompt de IA
+Un consultorio claro, con ropa casual y sonrisas NO es la marca. Toda foto —de banco o generada— sigue este estilo:
+- **Expresiones neutras:** rostros tranquilos, SIN sonrisas ni gestos fuertes; iluminación neutra o dramática, nunca plana.
+- **Iluminación bioluminiscente:** priorizar luz que brilla (azules/cian) para transmitir tecnología e innovación.
+- **Close-ups de biología:** neuronas, células, ADN, cuerpo humano y sus sistemas (macro/micro con brillo).
+- **Lifestyle = atlético y cinematográfico:** fuerza/movimiento, luz oscura y dramática, contrapicado, premium — NO escenas de consultorio brillante ni casual.
+- **Producto:** viales/kits sobre fondo limpio, dorado/blanco, premium.
+- **Tonos neutros:** ondas de partículas bioluminiscentes azules; humo o redes neuronales etéreas con destellos cálidos.
+Prompts de IA: SIEMPRE luz dramática/bioluminiscente, expresión neutra, estética clínica-premium oscura. Las fotos NB/NC generadas antes (consultorio claro, casual) quedaron FUERA de estilo y deben rehacerse. Fuentes limpias que SÍ calzan: `Links/AdobeStock_516988423` (molécula), `AdobeStock_1640564733` (ADN), `AdobeStock_130404751` (espalda).
+
 ## 🛑 ANTES DE DISEÑAR Y ANTES DE ENTREGAR — OBLIGATORIO EN CADA TANDA (la Dra., 11-oct-2026)
 Este bloque manda sobre todo lo demás. Se relee COMPLETO al empezar cada tanda, aunque sea en la misma conversación.
 1. **Un soporte distinto por pieza — y el panel de vidrio a media pieza (`mitad`) es la EXCEPCIÓN (la Dra., 25-oct-2026: «se está repitiendo mucho»).**
@@ -42,6 +61,9 @@ reinventa el diseño**: se ensambla con `marca.py`, que ya trae fuentes, logos, 
 motivos firma de Paola. La doctrina de marca completa está en
 `references/marca-oficial/MANUAL-LCI.md` — **léela primero** ante cualquier duda de color,
 tipografía, logo o foto.
+
+## REGLA INQUEBRANTABLE — aire homogéneo entre las líneas de un titular (24-dic-2026, la Dra.)
+En todo bloque de titular de varias líneas con tamaños distintos (línea pequeña + gancho gigante + línea pequeña…), el aire de TINTA entre líneas consecutivas es el MISMO en todo el bloque: ni una línea pegada a la de arriba ni otra alejada. Se mide en el render (bandas de tinta, de borde inferior de una línea a borde superior de la siguiente, incluidos ascendentes/descendentes) y se ajusta con márgenes hasta igualarlas (≈ 20–24 px en post 1080×1350, diferencia máx. 3 px). Aplica también al hueco entre el último renglón del titular y el cuerpo. Caso aprobado: «Back to / training, / with a personalized / plan.» (NB-recuperación EN, 22 px entre las cuatro). Las líneas «ajustadas al ancho» del gancho se escalan por JS (`document.fonts.ready`) y se mide después de ese ajuste.
 
 ## REGLA INQUEBRANTABLE — interlineado con resaltado (10-oct-2026)
 Cuando un bloque de texto lleva RESALTADO (barra que abraza el texto), el interlineado del bloque SUBE un poco: la barra NUNCA invade la línea de arriba ni la de abajo. Aire mínimo entre la barra y la tinta vecina: max(10 px, 12 % del alto de la barra). El auditor lo bloquea (F9). Sin excepciones.
@@ -342,3 +364,6 @@ En fotos de LCI y de la Dra. Carolina las personas se ven SERIAS, ELEGANTES y AS
 
 - **Historias: aire entre bloques** (Dra., 10-oct-2026, «los textos demasiado pegados»): en story (H>1500) `r_centrado` usa pila 0.95 × cuerpo menor, interlineado 1.16 en la línea serif y 1.5 en la nota. Si una foto tiene un elemento importante (ala, plato, cara), se desplaza la foto (extender cielo/mesa arriba) antes que montar texto encima.
 - **Cápsula de contacto en historias** (Dra., 11-oct-2026): 1 cm más abajo → top = H − 190 (antes H − 310); referencias a 210 px del borde. Mismo criterio en LAI (handle a H − 165).
+
+- **`r_circulos` — título y aire (Dra., 25-dic-2026, «no me gusta cómo se ve ese título ahí; ya te lo había dicho»):** el titular nunca va pegado al logo — ≥ 50 px bajo el wordmark (top .197 H, 64 px) y ≥ 50 px sobre el círculo. Con refs (compact) el círculo blanco queda ≥ 30 px sobre la bibliografía. Si el logo va a la derecha, progreso y sección pasan a la izquierda. Aplica a P28-3 y P41-3 (EN+ES).
+- **`r_circulos` — titular con la jerarquía del repo (Dra., 25-dic-2026, «así no es como se maneja la jerarquización»):** el titular ya NO es Poppins light + palabras en negrita. Es la regla 15: línea 1 Mencken bold navy + línea 2 acento Mencken itálica acero, mismo tamaño (68 px), lh 1.0, vía `titulos_lci.hd(..., v='plain')`. Textos de los círculos a 27 px; el del círculo navy arranca más arriba (−.52 r) para no invadir la intersección.
