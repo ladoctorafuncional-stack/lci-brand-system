@@ -737,7 +737,7 @@ def r_cifras(intro, cifras, rotulo=None, fondo=None, logo=None, refs=None):
     html = _doc(body, fondo)
     return con_refs(html, refs) if refs else html
 
-def r_circulos(titulo_html, a_tit, a_txt, b_tit, b_txt, paso=None, seccion=None, fondo=None, logo=("principal", "navy", "tl")):
+def r_circulos(titulo_html, a_tit, a_txt, b_tit, b_txt, paso=None, seccion=None, fondo=None, logo=("principal", "navy", "tl"), compact=False):
     """R20 'Dos círculos' (ref. 'Problems met with solutions', oct 2026): fondo claro limpio (blanco/niebla, nunca beige
     plano), círculo NAVY sólido (A, ej. problema/convencional) que se cruza con círculo BLANCO con degradé suave (B, ej.
     solución/LCI). Titular Poppins Light con palabras clave en Poppins 600. paso=(n, total) dibuja la barra de progreso."""
@@ -745,6 +745,8 @@ def r_circulos(titulo_html, a_tit, a_txt, b_tit, b_txt, paso=None, seccion=None,
     # Geometría revisada (10-oct-2026): círculos más grandes y cada texto en la media luna LIBRE de su círculo
     # (nunca sobre la intersección); cuerpo ≥ 27 px, titular 66 px a todo el ancho útil (jerarquía ≥ 2.4 × cuerpo).
     cA = (W * .36, H * .575); cB = (W * .64, H * .668); r = W * .29
+    if compact:   # 25-dic-2026 (la Dra.): con REFERENCIAS al pie los círculos suben y se achican; la bibliografía NUNCA se monta sobre el círculo blanco
+        cA = (W * .365, H * .545); cB = (W * .635, H * .630); r = W * .27
     svg = (f'<defs><radialGradient id="gB" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#ffffff"/>'
            f'<stop offset=".75" stop-color="#f3f5f8"/><stop offset="1" stop-color="#d9e0e8"/></radialGradient>'
            f'<linearGradient id="sh" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2A3649" stop-opacity=".55"/>'
@@ -752,13 +754,13 @@ def r_circulos(titulo_html, a_tit, a_txt, b_tit, b_txt, paso=None, seccion=None,
            f'<circle cx="{cA[0]:.0f}" cy="{cA[1]:.0f}" r="{r:.0f}" fill="#1f2836"/>'
            f'<circle cx="{cB[0]:.0f}" cy="{cB[1]:.0f}" r="{r:.0f}" fill="url(#gB)"/>'
            f'<circle cx="{cB[0]:.0f}" cy="{cB[1]:.0f}" r="{r:.0f}" fill="url(#sh)"/>')
-    def txt(c, t, x, col, sub, lado):
+    def txt(c, t, x, col, sub, lado):   # compact → ancho del texto B mayor
         # 24-dic-2026 (la Dra.): el texto del círculo navy NO puede quedar pegado al borde — ≥ 0.20 r de aire a la curva
         x0 = c[0] - r*.70 if lado == 'A' else c[0] - r*.18
         y0 = c[1] - r*.44 if lado == 'A' else c[1] - r*.24
         x = x.replace('<br>', ' ')
-        return (f'<div style="position:absolute;left:{x0:.0f}px;top:{y0:.0f}px;width:{r*(.64 if lado == "A" else .85):.0f}px">'
-                f'<div style="{POP}font-weight:600;font-size:36px;line-height:1.1;white-space:nowrap;color:{col}">{t}</div>'
+        return (f'<div style="position:absolute;left:{x0:.0f}px;top:{y0:.0f}px;width:{r*(.64 if lado == "A" else (.95 if compact else .85)):.0f}px">'
+                f'<div style="{POP}font-weight:600;font-size:36px;line-height:1.1;{"white-space:nowrap;" if lado == "A" else ""}color:{col}">{t}</div>'
                 f'<div style="{POP}font-weight:300;font-size:29px;line-height:1.3;color:{sub};margin-top:12px">{x}</div></div>')
     prog = ""
     if paso:
