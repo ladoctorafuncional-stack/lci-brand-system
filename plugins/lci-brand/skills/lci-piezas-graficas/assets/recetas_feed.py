@@ -616,13 +616,14 @@ def con_refs(html, txt, light=False, bottom=None):
     if bottom is not None: kw['bottom'] = bottom
     return html[:i] + _refs(txt, light, **kw) + html[i:]
 
-def r_dato(numero, texto, fondo=None, logo=("sello", "claro", "tl"), x=0.56, y=0.55, refs=None, light=False):
+def r_dato(numero, texto, fondo=None, logo=("sello", "claro", "tl"), x=0.56, y=0.55, refs=None, light=False, solo_texto=False):
     """R12 'Dato en movimiento' — cifra grande Poppins Light (no Mencken) + 3 líneas cortas Poppins Light, sobre foto
     con efecto `movimiento()`. Cifra SIEMPRE con fuente verificada [n] y referencia al pie (con_refs)."""
     blk = (f'<div style="{POP}font-weight:300;font-size:260px;letter-spacing:-.04em;line-height:.9;color:{NAVY if light else "#fff"}">{numero}</div>'
            f'<div style="{POP}font-weight:300;font-size:42px;line-height:1.24;color:{"#2f3a4b" if light else "#fff"};margin-top:62px;text-wrap:balance">{_fl(texto)}</div>')
     body = ((_veil("linear-gradient(0deg,rgba(236,241,246,.97) 0%,rgba(236,241,246,.92) 38%,rgba(236,241,246,.55) 58%,rgba(236,241,246,0) 82%)") if light else _veil("linear-gradient(0deg,rgba(10,8,8,.55) 0%,rgba(10,8,8,0) 30%)")) + (_logo(*logo) if logo else '')
             + f'<div style="position:absolute;left:{round(W*x)}px;right:{round(W*.06)}px;top:{round(H*y)}px">{blk}</div>' + _pill(light=light))
+    if solo_texto: body = f'<div style="position:absolute;left:{round(W*x)}px;right:{round(W*.06)}px;top:{round(H*y)}px">{blk}</div>'
     html = _doc(body, fondo, light=light)
     return con_refs(html, refs, light=light) if refs else html
 
