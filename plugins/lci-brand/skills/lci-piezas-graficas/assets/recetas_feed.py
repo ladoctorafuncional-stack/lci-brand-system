@@ -217,7 +217,7 @@ def _logo(kind, theme, pos, size=None, xl=None):
     if pos == "tr": return f'<div style="position:absolute;right:{x_l}px;top:{y_top}px;">{img}</div>'
     if pos == "tc": return f'<div style="position:absolute;left:0;right:0;top:{y_top}px;display:flex;justify-content:center;">{img}</div>'
     if pos == "bl": return _abs(x_l, round(H*0.74), img)
-    if pos == "blr": return _abs(x_l, round(H*0.685), img)   # 25-dic-2026: logo bajo el titular y ENCIMA de las referencias (nunca montado)
+    if pos == "blr": return _abs(x_l, round(H*0.655), img)   # 25-dic-2026: logo bajo el titular y ENCIMA de las referencias (nunca montado)
     if pos == "bc": return f'<div style="position:absolute;left:0;right:0;top:{round(H*0.74)}px;display:flex;justify-content:center;">{img}</div>'
     raise ValueError(pos)
 def _pill_web(x, w=None, y=None):
@@ -341,7 +341,7 @@ def r_centrado(pre, estrella, reg=None, nota=None, fondo=None, logo=("terciario"
     body = (vl + (_logo(*logo) if logo else '') + f'<div data-pila="{"0.95" if st else "0.30"}" style="position:absolute;left:{M.margen(W,H)}px;right:{M.margen(W,H)}px;top:{round(H*y)}px;text-align:center">{blk}</div>' + _pill(light=light))
     return _doc(body, fondo, light=light)
 
-def r_marco(bold, it, reg=None, lista=None, fondo=None, logo=("principal", "blanco", "tl")):
+def r_marco(bold, it, reg=None, lista=None, fondo=None, logo=("principal", "blanco", "tl"), lista_fs=36):
     """R3 'Brain': texto DENTRO de un marco de filete fino; bold blanco + it 800 azul acero + regular;
     conectores con nodos que salen del marco."""
     inner = (f'<div style="{MEN}font-weight:700;font-size:92px;color:#fff;line-height:.98">{bold}</div>'
@@ -350,12 +350,12 @@ def r_marco(bold, it, reg=None, lista=None, fondo=None, logo=("principal", "blan
     box = f'<div style="display:inline-block;border:1.5px solid rgba(159,178,198,.75);padding:44px 52px 46px 52px;background:rgba(9,14,24,.35)">{inner}</div>'
     lst = ""
     if lista:   # conector de Paola ('The brain ages too'): una rama por ítem, a la altura de su 1ª línea
-        lst = f'<div style="margin-left:92px">{M.conector(lista, fs=27, color="#fff")}</div>'
+        lst = f'<div style="margin-left:92px">{M.conector(lista, fs=lista_fs, color="#fff", col_em=(19 if lista_fs >= 30 else 11.5))}</div>'   # 25-dic-2026 (la Dra.): viñetas 27→36 px, no se leían'
     body = (_veil("linear-gradient(0deg,rgba(6,10,20,.85) 0%,rgba(6,10,20,.25) 40%,rgba(6,10,20,.10) 100%)")
             + (_logo(*logo) if logo else '') + f'<div style="position:absolute;left:{round(W*.10)}px;right:{round(W*.075)}px;top:{round(H*.30)}px">{box}{lst}</div>' + _pill())
     return _doc(body, fondo)
 
-def r_derecha(bold, it, nota=None, bullets=None, fondo=None, logo=("sello", "claro", "tl"), fs=78, top=0.50):
+def r_derecha(bold, it, nota=None, bullets=None, fondo=None, logo=("sello", "claro", "tl"), fs=78, top=None, refs_n=0):
     """R4 'DNA': bloque ALINEADO A LA DERECHA en la mitad inferior; bold blanco + it 800 azul acero;
     filete fino al ancho del bloque; viñetas estrella (SVG, nunca glifo ✦: no existe en Poppins/Mencken) doradas en versales Poppins it."""
     blk = (f'<div data-opt style="{MEN}font-weight:700;font-size:{fs}px;color:#fff;line-height:1.0">{bold}</div>'
@@ -364,7 +364,7 @@ def r_derecha(bold, it, nota=None, bullets=None, fondo=None, logo=("sello", "cla
     if nota: blk += f'<div style="{POP}font-style:italic;font-weight:300;font-size:37px;color:{STEEL};line-height:1.4;text-wrap:balance">{_fl(nota)}</div>'
     if bullets: blk += "".join(f'<div style="{POP}font-style:italic;font-size:28px;letter-spacing:.06em;color:#fff;margin:8px 0 0 34px;text-transform:uppercase"><span style="margin-right:14px"><svg width="16" height="16" viewBox="0 0 16 16" style="vertical-align:-1px"><path d="M8 0 L9.6 6.4 L16 8 L9.6 9.6 L8 16 L6.4 9.6 L0 8 L6.4 6.4 Z" fill="{GOLD}"/></svg></span>{b}</div>' for b in bullets)
     body = (_veil("linear-gradient(0deg,rgba(8,12,22,.9) 0%,rgba(8,12,22,.4) 45%,rgba(8,12,22,0) 70%)")
-            + (_logo(*logo) if logo else '') + f'<div style="position:absolute;left:{round(W*.36)}px;right:{round(W*.09)}px;top:{round(H*top)}px">{blk}</div>' + _pill())
+            + (_logo(*logo) if logo else '') + f'<div style="position:absolute;left:{round(W*.36)}px;right:{round(W*.09)}px;{('top:' + str(round(H*top))) if top else ('bottom:' + str((round(M.margen(W, H)*1.2) + 58 + 62 + (refs_n*30 + 24 if refs_n else 0)) if H < 1500 else 300))}px">{blk}</div>' + _pill())   # 25-dic-2026 (la Dra.): el bloque se ancla ARRIBA de la cápsula con ≥ 60 px de aire (antes top fijo → «that is the treatment» pegado a la cápsula)
     return _doc(body, fondo)
 
 def r_titulo_arriba(it1, it2=None, sub=None, fondo=None, logo=("principal", "gold", "bl"), color=CREAM, refs=None):
@@ -378,7 +378,7 @@ def r_titulo_arriba(it1, it2=None, sub=None, fondo=None, logo=("principal", "gol
            else "linear-gradient(180deg,rgba(30,20,12,.70) 0%,rgba(30,20,12,0) 35%,rgba(30,20,12,0) 55%,rgba(30,20,12,.85) 100%)")
     body = (_veil(_vb)
             + f'<div style="position:absolute;left:{round(W*.11)}px;right:{round(W*.11)}px;top:{round(H*.085)}px">{blk}</div>'
-            + (_logo(*logo) if logo else '') + (_refs(refs, bottom=178) if refs else "") + _pill())
+            + (_logo(*logo) if logo else '') + (_refs(refs) if refs else "") + _pill())
     return _doc(body, fondo)
 
 def r_claro(estrella, barra, cuerpo=None, fondo=None, logo=("principal", "navy", "tl"), fs=None):
@@ -416,9 +416,9 @@ def _refs(txt, light=False, left=None, right=None, bottom=None):
     """Referencias Vancouver al pie, DENTRO de la zona segura (Poppins 20px — nunca menor que la cápsula)."""
     c = "#3a4352" if light else "rgba(241,237,230,.88)"
     m = M.margen(W, H)
-    left = m if left is None else left; right = m if right is None else right; bottom = (m + 14 if H < 1500 else 210) if bottom is None else bottom   # story: encima de la cápsula (que baja a H-190, 11-oct-2026: 1 cm más abajo)
+    left = m if left is None else left; right = m if right is None else right; bottom = (round(m*1.2) + 58 + 30 if H < 1500 else 210) if bottom is None else bottom   # 25-dic-2026: ≥ 24 px de aire sobre la cápsula (antes se montaba)   # story: encima de la cápsula (que baja a H-190, 11-oct-2026: 1 cm más abajo)
     return (f'<div data-rol="ref" style="position:absolute;left:{left}px;right:{right}px;bottom:{bottom}px;'
-            f'{POP}font-weight:300;font-size:22px;line-height:1.35;color:{c}">{txt}</div>')
+            f'{POP}font-weight:300;font-size:26px;line-height:1.32;color:{c}">{txt}</div>')
 
 COLW = 0.58   # ancho de la lámina vertical «tipo ducha»
 def soporte(modo, H_=None):
@@ -670,7 +670,7 @@ def r_orbitas(titulo, it, pasos, fondo=None, logo=("sello", "claro", "tl"), ligh
             + labs + _pill(light=light))
     return _doc(body, fondo or gradiente('noche'), light=light)
 
-def r_red(titulo, it, nodos, centro="You", fondo=None, logo=("principal", "blanco", "tl"), radio=300, cyf=0.60):
+def r_red(titulo, it, nodos, centro="You", fondo=None, logo=("principal", "blanco", "tl"), radio=300, cyf=0.60, ytop=0.17):
     """R15 'Red de nodos' — diagrama de líneas finas: nodo central + satélites con rótulos (ref. iconografía lineal del
     feed de referencia). nodos = lista de 4–7 rótulos cortos. Fondo `gradiente()`."""
     import math
@@ -693,7 +693,7 @@ def r_red(titulo, it, nodos, centro="You", fondo=None, logo=("principal", "blanc
         labs += f'<div style="position:absolute;left:{lx:.0f}px;top:{ly:.0f}px;width:{340 if al == "center" else SW}px;{tf}text-align:{al};{POP}font-weight:300;font-size:26px;color:#fff">{t}</div>'
     head = (f'<div style="{MEN}font-weight:700;font-size:70px;line-height:1;color:#fff">{titulo}</div>'
             f'<div style="line-height:1.05;margin-top:10px">' + _acento_barra(it, 70, False) + '</div>')
-    body = (_svg(g) + (_logo(*logo) if logo else '') + f'<div style="position:absolute;left:{round(W*.11)}px;right:{round(W*.11)}px;top:{round(H*.17)}px">{head}</div>' + labs + _pill())
+    body = (_svg(g) + (_logo(*logo) if logo else '') + f'<div style="position:absolute;left:{round(W*.11)}px;right:{round(W*.11)}px;top:{round(H*ytop)}px">{head}</div>' + labs + _pill())
     return _doc(body, fondo or gradiente('acero'))
 
 def r_icono(icono_svg, titulo, it, sub=None, fondo=None, logo=("principal", "blanco", "tl")):
@@ -759,7 +759,7 @@ def r_circulos(titulo_html, a_tit, a_txt, b_tit, b_txt, paso=None, seccion=None,
     import math
     # Geometría revisada (10-oct-2026): círculos más grandes y cada texto en la media luna LIBRE de su círculo
     # (nunca sobre la intersección); cuerpo ≥ 27 px, titular 66 px a todo el ancho útil (jerarquía ≥ 2.4 × cuerpo).
-    cA = (W * .36, H * .575); cB = (W * .64, H * .668); r = W * .29
+    cA = (W * .365, H * .548); cB = (W * .635, H * .632); r = W * .27   # 25-dic-2026: ≥ 60 px de aire bajo el titular (antes el círculo tocaba «answers») y ≥ 70 px sobre la cápsula
     if compact:   # 25-dic-2026 (la Dra.): con REFERENCIAS al pie los círculos suben y se achican; la bibliografía NUNCA se monta sobre el círculo blanco
         cA = (W * .365, H * .535); cB = (W * .635, H * .612); r = W * .255
     svg = (f'<defs><radialGradient id="gB" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#ffffff"/>'
@@ -785,7 +785,7 @@ def r_circulos(titulo_html, a_tit, a_txt, b_tit, b_txt, paso=None, seccion=None,
     sec = (f'<div style="position:absolute;right:{M.margen(W,H)}px;top:{M.margen(W,H)+62}px;{POP}font-size:22px;color:#4f5a68">'
            f'<svg width="9" height="12" viewBox="0 0 9 12" style="vertical-align:0"><path d="M9 0 L0 6 L9 12 Z" fill="{GOLD}"/></svg>&nbsp; {seccion} &nbsp;<svg width="9" height="12" viewBox="0 0 9 12" style="vertical-align:0"><path d="M0 0 L9 6 L0 12 Z" fill="{GOLD}"/></svg></div>') if seccion else ""
     body = (_svg(svg) + (_logo(*logo) if logo else '') + prog + sec
-            + f'<div style="position:absolute;left:{M.margen(W,H)}px;right:{M.margen(W,H)}px;top:{round(H*.20)}px;{POP}font-weight:300;font-size:70px;line-height:1.06;letter-spacing:-.01em;color:{NAVY};text-wrap:balance">{titulo_html.replace("<br>"," ")}</div>'
+            + f'<div style="position:absolute;left:{M.margen(W,H)}px;right:{M.margen(W,H)}px;top:{round(H*.165)}px;{POP}font-weight:300;font-size:70px;line-height:1.06;letter-spacing:-.01em;color:{NAVY};text-wrap:balance">{titulo_html.replace("<br>"," ")}</div>'
             + txt(cA, a_tit, a_txt, "#fff", "rgba(255,255,255,.88)", 'A') + txt(cB, b_tit, b_txt, NAVY, "#3f4a5a", 'B')
             + _pill(light=True))
     return _doc(body, fondo or "linear-gradient(180deg,#fbfcfd 0%,#eef2f6 100%)", light=True)

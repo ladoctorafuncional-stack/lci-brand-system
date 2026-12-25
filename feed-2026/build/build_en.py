@@ -247,7 +247,7 @@ POSTS={
 ],
 'P38-word-inflammaging':[
  lambda: R.r_palabra("Inflammaging","noun",["Aging","Inflammation"],"The chronic, low-grade rise in pro-inflammatory status that accompanies aging. [1]","A term coined by Franceschi and colleagues in 2000. [1]",fondo=R.gradiente('aurora',seed=38)),
- lambda: R.con_refs(R.r_red("Inflammaging","is measurable.",["Metabolic","Immune","Vascular","Brain","Muscle","Sleep"],centro="Inflammation",fondo=R.gradiente('noche',seed=39),radio=270,cyf=0.575),"[1] Franceschi C, Bonafè M, Valensin S, et al. Ann N Y Acad Sci. 2000;908:244-54. doi:10.1111/j.1749-6632.2000.tb06651.x"),
+ lambda: R.con_refs(R.r_red("Inflammaging","is measurable.",["Metabolic","Immune","Vascular","Brain","Muscle","Sleep"],centro="Inflammation",fondo=R.gradiente('noche',seed=39),logo=("principal","blanco","tr"),radio=270,cyf=0.50,ytop=0.095),"[1] Franceschi C, Bonafè M, Valensin S, et al. Ann N Y Acad Sci. 2000;908:244-54. doi:10.1111/j.1749-6632.2000.tb06651.x"),
 ],
 'P39-daily-steps':[
  lambda: R.con_refs(R.r_cifras("Daily steps and<br>mortality — 15<br>cohorts: [1]",[("6–8k","steps/day: where the<br>benefit levelled off<br>in adults 60+"),("8–10k","steps/day in adults<br>under 60"),("47k","adults followed for<br>a median 7.1 years")],rotulo=None,fondo=R.vidrio(D+P['hall'],(0.2,0,1,1),'calido')),"[1] Paluch AE, Bajpai S, Bassett DR, et al. Lancet Public Health. 2022;7(3):e219-28. doi:10.1016/S2468-2667(21)00302-9"),
@@ -272,7 +272,7 @@ POSTS={
 'P42-insulin-1921':[
  lambda: R.r_eyebrow_gigante("Toronto, 1921.","A discovery made by measuring.",None,None,fondo=F('vlab','calido',(0.30,0,0.85,1)),logo=("sello","claro","tr"),ytop=0.66,color='#E3EBF3'),
  lambda: R.con_refs(R.r_centrado("In 1921, at the University of Toronto,","insulin","was extracted and tested —<br>first in animals, then in<br>people with diabetes. [1]",None,fondo=FXB('galaxia'),logo=("terciario","beige","tc"),y=0.32),"[1] Rosenfeld L. Insulin: discovery and controversy. Clin Chem. 2002;48(12):2270-88. PMID: 12446492"),
- lambda: R.con_refs(R.r_derecha("Behind the discovery:","accurate measurement.","Frequent, accurate blood sugar<br>testing in small samples helped<br>make it possible. [1]",None,fondo=R.gradiente('noche',seed=41),logo=("sello","claro","tl"),fs=64),"[1] Rosenfeld L. Insulin: discovery and controversy. Clin Chem. 2002;48(12):2270-88. PMID: 12446492"),
+ lambda: R.con_refs(R.r_derecha("Behind the discovery:","accurate measurement.","Frequent, accurate blood sugar<br>testing in small samples helped<br>make it possible. [1]",None,fondo=R.gradiente('noche',seed=41),logo=("sello","claro","tl"),fs=64,refs_n=2),"[1] Rosenfeld L. Insulin: discovery and controversy. Clin Chem. 2002;48(12):2270-88. PMID: 12446492"),
  lambda: R.con_refs(R.r_titulo_arriba("A century later,","we still measure first.","Book your assessment —<br>link in bio.",fondo=FXB('malla'),logo=("principal","gold","bl")),"[1] Rosenfeld L. Insulin: discovery and controversy. Clin Chem. 2002;48(12):2270-88. PMID: 12446492"),
 ],
 'N10-reel-cover':[
