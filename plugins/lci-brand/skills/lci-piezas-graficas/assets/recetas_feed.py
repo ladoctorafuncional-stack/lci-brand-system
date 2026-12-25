@@ -756,6 +756,14 @@ def r_cifras(intro, cifras, rotulo=None, fondo=None, logo=None, refs=None):
     html = _doc(body, fondo)
     return con_refs(html, refs) if refs else html
 
+def _tit_circ(t):
+    """Titular de R20 según la regla 15 del repo (Dra., 25-dic-2026: «así no es como se maneja la jerarquización»):
+    Mencken bold navy (línea 1) + acento Mencken itálica acero (línea 2), mismo tamaño, lh 1.0, cero margen — vía titulos_lci.hd."""
+    import titulos_lci as T, re as _re
+    T.M = M
+    a, b = (_re.sub(r'</?b>', '', x).strip() for x in (t.split('<br>', 1) if '<br>' in t else (t, '')))
+    return T.hd(a, b, True, 68, v='plain')
+
 def r_circulos(titulo_html, a_tit, a_txt, b_tit, b_txt, paso=None, seccion=None, fondo=None, logo=("principal", "navy", "tl"), compact=False):
     """R20 'Dos círculos' (ref. 'Problems met with solutions', oct 2026): fondo claro limpio (blanco/niebla, nunca beige
     plano), círculo NAVY sólido (A, ej. problema/convencional) que se cruza con círculo BLANCO con degradé suave (B, ej.
@@ -776,11 +784,11 @@ def r_circulos(titulo_html, a_tit, a_txt, b_tit, b_txt, paso=None, seccion=None,
     def txt(c, t, x, col, sub, lado):   # compact → ancho del texto B mayor
         # 24-dic-2026 (la Dra.): el texto del círculo navy NO puede quedar pegado al borde — ≥ 0.20 r de aire a la curva
         x0 = c[0] - r*.70 if lado == 'A' else c[0] - r*.18
-        y0 = c[1] - r*.44 if lado == 'A' else c[1] - (r*.46 if compact else r*.24)   # 25-dic-2026: compact → texto B más arriba/centrado (nada al borde del círculo)
+        y0 = c[1] - r*.52 if lado == 'A' else c[1] - (r*.46 if compact else r*.24)   # 25-dic-2026: compact → texto B más arriba/centrado (nada al borde del círculo)
         x = x.replace('<br>', ' ')
-        return (f'<div style="position:absolute;left:{x0:.0f}px;top:{y0:.0f}px;width:{r*(.64 if lado == "A" else (1.0 if compact else .85)):.0f}px">'
-                f'<div style="{POP}font-weight:600;font-size:36px;line-height:1.1;{"white-space:nowrap;" if lado == "A" else ""}color:{col}">{t}</div>'
-                f'<div style="{POP}font-weight:300;font-size:{27 if compact else 29}px;line-height:1.3;color:{sub};margin-top:12px">{x}</div></div>')
+        return (f'<div style="position:absolute;left:{x0:.0f}px;top:{y0:.0f}px;width:{r*(.64 if lado == "A" else 1.0):.0f}px">'
+                f'<div style="{POP}font-weight:600;font-size:{33 if compact else 36}px;line-height:1.1;{"white-space:nowrap;" if lado == "A" else ""}color:{col}">{t}</div>'
+                f'<div style="{POP}font-weight:300;font-size:27px;line-height:1.3;color:{sub};margin-top:12px">{x}</div></div>')
     LADO = 'left' if (logo and logo[2] == 'tr') else 'right'   # 25-dic-2026: logo a la derecha → progreso y sección pasan a la izquierda (nunca se pisan)
     prog = ""
     if paso:
@@ -790,7 +798,7 @@ def r_circulos(titulo_html, a_tit, a_txt, b_tit, b_txt, paso=None, seccion=None,
     sec = (f'<div style="position:absolute;{LADO}:{M.margen(W,H)}px;top:{M.margen(W,H)+62}px;{POP}font-size:22px;color:#4f5a68">'
            f'<svg width="9" height="12" viewBox="0 0 9 12" style="vertical-align:0"><path d="M9 0 L0 6 L9 12 Z" fill="{GOLD}"/></svg>&nbsp; {seccion} &nbsp;<svg width="9" height="12" viewBox="0 0 9 12" style="vertical-align:0"><path d="M0 0 L9 6 L0 12 Z" fill="{GOLD}"/></svg></div>') if seccion else ""
     body = (_svg(svg) + (_logo(*logo) if logo else '') + prog + sec
-            + f'<div style="position:absolute;left:{M.margen(W,H)}px;right:{M.margen(W,H)}px;top:{round(H*.197)}px;{POP}font-weight:300;font-size:64px;line-height:1.08;letter-spacing:-.01em;color:{NAVY};text-wrap:balance">{titulo_html.replace("<br>"," ")}</div>'
+            + f'<div style="position:absolute;left:{M.margen(W,H)}px;right:{M.margen(W,H)}px;top:{round(H*.19)}px">{_tit_circ(titulo_html)}</div>'
             + txt(cA, a_tit, a_txt, "#fff", "rgba(255,255,255,.88)", 'A') + txt(cB, b_tit, b_txt, NAVY, "#3f4a5a", 'B')
             + _pill(light=True))
     return _doc(body, fondo or "linear-gradient(180deg,#fbfcfd 0%,#eef2f6 100%)", light=True)
