@@ -7,14 +7,16 @@ from playwright.async_api import async_playwright
 SP='/tmp/claude-0/s/972431650956/scratchpad/'
 ROOT='/home/user/lci-brand-system/feed-2026/'
 def limpia(L):
-    im=cv2.imread(ROOT+f'{L}/21_02-04_N07-visit-medellin/02.jpg'); 
+    im=cv2.imread(SP+f'n07_src_{L}.jpg'); 
     if L=='EN': cv2.imwrite(SP+'n07_orig_EN.jpg',im)
     g=cv2.cvtColor(im,cv2.COLOR_BGR2GRAY).astype(np.float32); bl=cv2.GaussianBlur(g,(0,0),18)
     m=np.zeros(g.shape,np.uint8)
-    m[870:1190,95:700]=((g[870:1190,95:700]>95)|(np.abs(g-bl)[870:1190,95:700]>9)).astype(np.uint8)*255
-    m[1215:1290,95:990]=(np.abs(g-bl)[1215:1290,95:990]>7).astype(np.uint8)*255
-    m=cv2.dilate(m,np.ones((9,9),np.uint8),iterations=1)
-    out=cv2.inpaint(im,m,9,cv2.INPAINT_TELEA)
+    for (y1,y2,x1,x2) in ((866,940,100,480),(940,1028,100,640),(1030,1150,100,575)):   # solo la tinta del texto/caja vieja, no los objetos claros de la foto
+        sub=g[y1:y2,x1:x2]; ref=bl[y1:y2,x1:x2]
+        m[y1:y2,x1:x2]=((sub>175)|((sub-ref)>22)).astype(np.uint8)*255
+    m[1215:1290,95:990]=(((g-bl)[1215:1290,95:990])>9).astype(np.uint8)*255
+    m=cv2.dilate(m,np.ones((7,7),np.uint8),iterations=1)
+    out=cv2.inpaint(im,m,5,cv2.INPAINT_TELEA)
     p=SP+f'n07_clean_{L}.png'; cv2.imwrite(p,out); return p
 def doc(L,p):
     M.IDIOMA=L.lower()

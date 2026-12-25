@@ -378,7 +378,7 @@ def r_titulo_arriba(it1, it2=None, sub=None, fondo=None, logo=("principal", "gol
            else "linear-gradient(180deg,rgba(30,20,12,.70) 0%,rgba(30,20,12,0) 35%,rgba(30,20,12,0) 55%,rgba(30,20,12,.85) 100%)")
     body = (_veil(_vb)
             + f'<div style="position:absolute;left:{round(W*.11)}px;right:{round(W*.11)}px;top:{round(H*.085)}px">{blk}</div>'
-            + (_logo(*logo) if logo else '') + (_refs(refs, bottom=150) if refs else "") + _pill())
+            + (_logo(*logo) if logo else '') + (_refs(refs, bottom=178) if refs else "") + _pill())
     return _doc(body, fondo)
 
 def r_claro(estrella, barra, cuerpo=None, fondo=None, logo=("principal", "navy", "tl"), fs=None):
@@ -598,7 +598,7 @@ def r_articulo(journal, meta, titulo, autores, filas, clave, doi, fondo=None, lo
             + f'<div style="position:absolute;left:{round(W*.075)}px;right:{round(W*.075)}px;top:{round(H*.20)}px">{eb}{card}</div>' + _pill())
     return _doc(body, fondo)
 
-def con_refs(html, txt, light=False):
+def con_refs(html, txt, light=False, bottom=None):
     """Añade referencias Vancouver al pie de cualquier receta (sobre la cápsula)."""
     if '<!--REFS-->' in html:   # panel de vidrio a todo el ancho: las referencias van DENTRO del panel, bajo el texto
         c = "#3a4352" if light else "rgba(241,237,230,.88)"
@@ -610,6 +610,7 @@ def con_refs(html, txt, light=False):
         kw['bottom'] = (round(m*1.2) + 22) if H < 1500 else 210
         mc = re.search(r'<!--COL:(\d+):(\d+)-->', html)
         if mc: kw['left'] = int(mc.group(1)); kw['right'] = W - int(mc.group(1)) - int(mc.group(2))   # dentro de la lámina
+    if bottom is not None: kw['bottom'] = bottom
     return html[:i] + _refs(txt, light, **kw) + html[i:]
 
 def r_dato(numero, texto, fondo=None, logo=("sello", "claro", "tl"), x=0.56, y=0.55, refs=None, light=False):
@@ -760,7 +761,7 @@ def r_circulos(titulo_html, a_tit, a_txt, b_tit, b_txt, paso=None, seccion=None,
     # (nunca sobre la intersección); cuerpo ≥ 27 px, titular 66 px a todo el ancho útil (jerarquía ≥ 2.4 × cuerpo).
     cA = (W * .36, H * .575); cB = (W * .64, H * .668); r = W * .29
     if compact:   # 25-dic-2026 (la Dra.): con REFERENCIAS al pie los círculos suben y se achican; la bibliografía NUNCA se monta sobre el círculo blanco
-        cA = (W * .365, H * .545); cB = (W * .635, H * .630); r = W * .27
+        cA = (W * .365, H * .535); cB = (W * .635, H * .612); r = W * .255
     svg = (f'<defs><radialGradient id="gB" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#ffffff"/>'
            f'<stop offset=".75" stop-color="#f3f5f8"/><stop offset="1" stop-color="#d9e0e8"/></radialGradient>'
            f'<linearGradient id="sh" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2A3649" stop-opacity=".55"/>'
@@ -771,11 +772,11 @@ def r_circulos(titulo_html, a_tit, a_txt, b_tit, b_txt, paso=None, seccion=None,
     def txt(c, t, x, col, sub, lado):   # compact → ancho del texto B mayor
         # 24-dic-2026 (la Dra.): el texto del círculo navy NO puede quedar pegado al borde — ≥ 0.20 r de aire a la curva
         x0 = c[0] - r*.70 if lado == 'A' else c[0] - r*.18
-        y0 = c[1] - r*.44 if lado == 'A' else c[1] - r*.24
+        y0 = c[1] - r*.44 if lado == 'A' else c[1] - (r*.36 if compact else r*.24)   # 25-dic-2026: compact → texto B más arriba/centrado (nada al borde del círculo)
         x = x.replace('<br>', ' ')
-        return (f'<div style="position:absolute;left:{x0:.0f}px;top:{y0:.0f}px;width:{r*(.64 if lado == "A" else (.95 if compact else .85)):.0f}px">'
+        return (f'<div style="position:absolute;left:{x0:.0f}px;top:{y0:.0f}px;width:{r*(.64 if lado == "A" else (1.0 if compact else .85)):.0f}px">'
                 f'<div style="{POP}font-weight:600;font-size:36px;line-height:1.1;{"white-space:nowrap;" if lado == "A" else ""}color:{col}">{t}</div>'
-                f'<div style="{POP}font-weight:300;font-size:29px;line-height:1.3;color:{sub};margin-top:12px">{x}</div></div>')
+                f'<div style="{POP}font-weight:300;font-size:{27 if compact else 29}px;line-height:1.3;color:{sub};margin-top:12px">{x}</div></div>')
     prog = ""
     if paso:
         n, tot = paso
