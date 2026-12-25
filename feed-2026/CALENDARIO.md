@@ -42,7 +42,7 @@ Cadencia: 1 publicación cada 2 días desde el 26-dic. Horas sugeridas (mejor re
 | 24 | 02-10 | P38-word-inflammaging | PROGRAMADA en Metricool (EN+ES) |
 | 25 | 02-12 | P39-daily-steps | PROGRAMADA en Metricool (EN+ES) |
 | 26 | 02-14 | N11-brainspan | PROGRAMADA en Metricool (EN+ES) |
-| 27 | 02-16 | P40-inside-lci-2 | PROGRAMADA en Metricool (EN+ES) |
+| 27 | 02-16 | P40-inside-lci-2 | PROGRAMADA en Metricool (EN+ES) — 25-dic: 2 láminas (Clinical-grade measurement + A space designed around you); se retiró la lámina «Welcome to LCI» (repetía N04) |
 | 28 | 02-18 | P35-microbiota | PROGRAMADA en Metricool (EN+ES) |
 | 29 | 02-20 | N13-person-not-value | PROGRAMADA en Metricool (EN+ES) |
 | 30 | 02-22 | P42-insulin-1921 | PROGRAMADA en Metricool (EN+ES) |
