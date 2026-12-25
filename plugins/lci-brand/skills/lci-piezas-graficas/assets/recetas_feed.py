@@ -576,7 +576,7 @@ def r_paso(num, titulo, cuerpo=None, fondo=None, logo=("principal", "blanco", "t
             + f'<div style="position:absolute;left:{round(W*.11)}px;right:{round(W*.11)}px;bottom:{round(H*.15)}px;text-align:{al}">{blk}</div>' + _pill(light=light))
     return _doc(body, fondo, light=light)
 
-def r_articulo(journal, meta, titulo, autores, filas, clave, doi, fondo=None, logo=("sello", "claro", "tl"), acento="The study"):
+def r_articulo(journal, meta, titulo, autores, filas, clave, doi, fondo=None, logo=("sello", "claro", "tl"), acento="The study", pill=True, ytop=.20):
     """R11 'Artículo' — la "foto del artículo" para carruseles de evidencia: ficha tipo primera página
     de paper (papel blanco, sombra) sobre foto oscura difuminada. NO reproduce figuras del artículo
     (derechos): solo cita + diseño + n + hallazgo clave + DOI. filas = [(etiqueta, valor), ...]."""
@@ -595,7 +595,7 @@ def r_articulo(journal, meta, titulo, autores, filas, clave, doi, fondo=None, lo
     eb = (f'<div style="margin-bottom:22px"><span style="display:inline-block;border:1.6px solid {STEEL};border-radius:3px;padding:6px 20px;line-height:1">'
           f'<span style="{M.it_css("acento",40,STEEL)}line-height:1;position:relative;top:{"-.17em" if any(ch in acento for ch in "gjpqy") else "-.08em"}">{acento}</span></span></div>')
     body = (_veil("rgba(9,12,18,.62)") + (_logo(*logo) if logo else '')
-            + f'<div style="position:absolute;left:{round(W*.075)}px;right:{round(W*.075)}px;top:{round(H*.20)}px">{eb}{card}</div>' + _pill())
+            + f'<div style="position:absolute;left:{round(W*.075)}px;right:{round(W*.075)}px;top:{round(H*ytop)}px">{eb}{card}</div>' + (_pill() if pill else ''))
     return _doc(body, fondo)
 
 def con_refs(html, txt, light=False, bottom=None):
