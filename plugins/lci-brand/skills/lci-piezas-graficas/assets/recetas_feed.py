@@ -40,10 +40,10 @@ def tratar(path, modo, crop=None, q=90, blur=0):
         g = np.clip((L - 0.08) * 1.35, 0, 1) ** 1.25
         a = _vignette(np.repeat(g, 3, 2), 0.45)
     elif modo == 'ambar':   # cálido sepia, como la corrección de 'Schedule'
-        g = L ** 1.15
-        sh = np.array([0.20, 0.13, 0.08]); hi = np.array([1.0, 0.90, 0.74])
-        a = sh + (hi - sh) * g
-        a = _vignette(a * 0.88, 0.40)
+        g = L ** 1.05   # 25-dic-2026: ámbar suave — mezcla con el color real en vez de sepia plano
+        sh = np.array([0.16, 0.11, 0.08]); hi = np.array([1.0, 0.92, 0.80])
+        a = 0.45 * a + 0.55 * (sh + (hi - sh) * g)
+        a = _vignette(a * 0.92, 0.30)
     elif modo == 'frio':    # frío desaturado (clínica)
         a = (0.25 * a + 0.75 * L) ** 1.35 * np.array([0.93, 0.98, 1.06]) * 0.80
     elif modo == 'azul':    # duotono navy→azul acero saturado (Brain/DNA)
@@ -53,8 +53,10 @@ def tratar(path, modo, crop=None, q=90, blur=0):
     elif modo == 'calido':  # Paola 'Schedule your longevity assessment': colores reales atenuados con
         # velo café translúcido (multiply ~0.55 cálido), más oscuro a la izquierda donde va el texto.
         h, w = a.shape[:2]; x = np.linspace(0, 1, w)[None, :, None]
-        a = (0.75 * a + 0.25 * L) * np.array([0.50, 0.43, 0.34]) + np.array([0.03, 0.02, 0.01])
-        a = a * (0.55 + 0.45 * np.clip(x / 0.75, 0, 1))
+        # 25-dic-2026 (la Dra.): «cálido suave» — la clínica conserva sus colores reales (crema y madera), solo un velo cálido ligero;
+        # el sepia/café anterior (×0.50/0.43/0.34) la volvía marrón. El azul/navy es de la academia, no de la clínica.
+        a = (0.90 * a + 0.10 * L) * np.array([0.80, 0.74, 0.66]) + np.array([0.02, 0.015, 0.01])
+        a = a * (0.74 + 0.26 * np.clip(x / 0.75, 0, 1))
     elif modo == 'natural': # foto real de la clínica, colores verdaderos: solo pulido suave (sin efecto)
         a = np.clip((a - 0.5) * 1.06 + 0.5, 0, 1) * 0.97
     elif modo == 'claro':   # high-key luminoso azul pálido (Exosomes)
