@@ -32,3 +32,9 @@ Use the attached photo as the exact location and lighting reference: keep the sa
 ```
 
 Otras escenas ya definidas (consultas, VO₂max, fuerza de agarre, pasos, sueño, alimentos) están en `PROMPTS_FOTOS_LCI_NanoBanana.md` del plugin `lci-fotos`. Pídeme cualquiera y la convierto a este formato.
+
+## FOTO 5 — N06 «Functional, with rigor» (pieza 02/02) · SIN referencia · fondo de EVIDENCIA
+Reemplaza la foto del equipo (`equip`). Solo manos, sin cara (no choca con la regla de alternar hombres/mujeres). El texto va abajo a la derecha: la mitad inferior derecha debe quedar quieta y oscura. Sin texto legible en los papers (Gemini lo deforma): se ven como páginas de artículo con párrafos, gráficos y resaltador, no se lee nada.
+```
+A close, documentary photograph of a physician's hands at a dark walnut desk, reviewing printed scientific papers: a loose stack of journal articles with dense two-column text, a forest plot and a Kaplan-Meier curve printed on the top page, several passages marked with a thin yellow highlighter and a few margin notes in fine blue ink. One hand holds a fountain pen resting on the page, the other turns a sheet. A closed titanium laptop and a second stack of papers are softly out of focus in the background. The hands and the papers occupy the upper-left two thirds of the frame; the lower-right third falls into soft, deep navy shadow and out-of-focus desk surface, calm and uncluttered, to leave room for text. Cool, low-saturation palette with deep navy shadows and a restrained warm highlight on the paper, a single soft window light from the left, shallow depth of field. Candid photojournalist look, shot on Leica M10-R, 50mm Summilux at f/2.0, ISO 800, fine natural film grain, visible skin texture on the hands, natural paper texture, subtle shadows. Vertical 4:5. No face, no logos, no readable text, no watermark. Avoid: stock-photo look, CGI, perfect symmetry, glowing icons, floating graphs, holograms, stethoscope clichés.
+```
