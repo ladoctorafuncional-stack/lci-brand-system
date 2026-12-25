@@ -188,7 +188,7 @@ POSTS={
 ],
 'P27-measured':[
  lambda: R.r_poster('Medido,','no supuesto.','Biomarcadores de grado clínico.','Cada número, leído en contexto.',None,fondo=PH('oxi','azul',(0,0.02,1,1)),logo=("principal","blanco","tl")),
- lambda: R.r_red('Medido,','no supuesto.',['Metabólico','Hormonal','Inflamatorio','Neurocognitivo','Epigenético','Composición corporal'],fondo=R.gradiente('acero',seed=4)),
+ lambda: R.r_red('Medido,','no supuesto.',['Metabólico','Hormonal','Inflamatorio','Neurocognitivo','Epigenético','Composición corporal'],centro='Tú',fondo=R.gradiente('acero',seed=4)),
  lambda: R.r_cifras('Cómo funciona una<br>primera visita en LCI:',[("2+",'horas para una<br>primera consulta'),("3",'lugares donde se procesan<br>tus muestras: in house,<br>Colombia, EE. UU.'),("48",'horas para recibir tus<br>órdenes y fórmulas')],rotulo="Longevity Clinical Institute",fondo=FXB('malla')),
 ],
 'P28-just-tired':[

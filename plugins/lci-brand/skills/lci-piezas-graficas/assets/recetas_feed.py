@@ -683,10 +683,11 @@ def r_red(titulo, it, nodos, centro="You", fondo=None, logo=("principal", "blanc
         g += f'<line x1="{cx+78*math.cos(a):.0f}" y1="{cy+78*math.sin(a):.0f}" x2="{x:.0f}" y2="{y:.0f}" stroke="rgba(255,255,255,.45)" stroke-width="1.2"/>'
         g += f'<circle cx="{x:.0f}" cy="{y:.0f}" r="8" fill="#fff"/><circle cx="{x:.0f}" cy="{y:.0f}" r="16" fill="none" stroke="rgba(255,255,255,.5)"/>'
         al = "left" if math.cos(a) > 0.2 else ("right" if math.cos(a) < -0.2 else "center")
-        lx = x + 28 if al == "left" else (x - 268 if al == "right" else x - 170)
-        ly = y - 14 if al != "center" else (y - 30 if math.sin(a) < 0 else y + 26)
-        tf = "transform:translateY(-100%);" if (al == "center" and math.sin(a) < 0) else ""   # rótulo superior: crece hacia arriba, nunca pisa el nodo
-        labs += f'<div style="position:absolute;left:{lx:.0f}px;top:{ly:.0f}px;width:{340 if al == "center" else 240}px;{tf}text-align:{al};{POP}font-weight:300;font-size:26px;color:#fff">{t}</div>'
+        SW = 190   # 25-dic-2026: ancho fijo de rótulo lateral; «Body composition» se parte en 2 líneas y NUNCA llega al nodo
+        lx = x + 28 if al == "left" else (x - 28 - SW if al == "right" else x - 170)
+        ly = y if al != "center" else (y - 30 if math.sin(a) < 0 else y + 26)
+        tf = "transform:translateY(-100%);" if (al == "center" and math.sin(a) < 0) else ("transform:translateY(-50%);" if al != "center" else "")   # superior: crece hacia arriba; laterales: centrados en el nodo
+        labs += f'<div style="position:absolute;left:{lx:.0f}px;top:{ly:.0f}px;width:{340 if al == "center" else SW}px;{tf}text-align:{al};{POP}font-weight:300;font-size:26px;color:#fff">{t}</div>'
     head = (f'<div style="{MEN}font-weight:700;font-size:70px;line-height:1;color:#fff">{titulo}</div>'
             f'<div style="line-height:1.05;margin-top:10px">' + _acento_barra(it, 70, False) + '</div>')
     body = (_svg(g) + (_logo(*logo) if logo else '') + f'<div style="position:absolute;left:{round(W*.11)}px;right:{round(W*.11)}px;top:{round(H*.17)}px">{head}</div>' + labs + _pill())
