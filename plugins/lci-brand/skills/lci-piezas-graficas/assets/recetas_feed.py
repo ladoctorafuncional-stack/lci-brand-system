@@ -753,11 +753,12 @@ def r_circulos(titulo_html, a_tit, a_txt, b_tit, b_txt, paso=None, seccion=None,
            f'<circle cx="{cB[0]:.0f}" cy="{cB[1]:.0f}" r="{r:.0f}" fill="url(#gB)"/>'
            f'<circle cx="{cB[0]:.0f}" cy="{cB[1]:.0f}" r="{r:.0f}" fill="url(#sh)"/>')
     def txt(c, t, x, col, sub, lado):
-        x0 = c[0] - r*.80 if lado == 'A' else c[0] - r*.18
-        y0 = c[1] - r*.58 if lado == 'A' else c[1] - r*.24
+        # 24-dic-2026 (la Dra.): el texto del círculo navy NO puede quedar pegado al borde — ≥ 0.20 r de aire a la curva
+        x0 = c[0] - r*.70 if lado == 'A' else c[0] - r*.18
+        y0 = c[1] - r*.44 if lado == 'A' else c[1] - r*.24
         x = x.replace('<br>', ' ')
-        return (f'<div style="position:absolute;left:{x0:.0f}px;top:{y0:.0f}px;width:{r*(.80 if lado == "A" else .85):.0f}px">'
-                f'<div style="{POP}font-weight:600;font-size:36px;line-height:1.1;color:{col}">{t}</div>'
+        return (f'<div style="position:absolute;left:{x0:.0f}px;top:{y0:.0f}px;width:{r*(.64 if lado == "A" else .85):.0f}px">'
+                f'<div style="{POP}font-weight:600;font-size:36px;line-height:1.1;white-space:nowrap;color:{col}">{t}</div>'
                 f'<div style="{POP}font-weight:300;font-size:29px;line-height:1.3;color:{sub};margin-top:12px">{x}</div></div>')
     prog = ""
     if paso:
