@@ -185,7 +185,7 @@ POSTS={
 ],
 'P27-measured':[
  lambda: R.r_poster("Measured,","not assumed.","Clinical-grade biomarkers.","Every number, read in context.",None,fondo=PH('oxi','azul',(0,0.02,1,1)),logo=("principal","blanco","tl")),
- lambda: R.r_red("Measured,","not assumed.",["Metabolic","Hormonal","Inflammatory","Neurocognitive","Epigenetic","Body composition"],fondo=R.gradiente('acero',seed=4)),
+ lambda: R.r_red("Measured,","not assumed.",["Metabolic","Hormonal","Inflammatory","Neurocognitive","Epigenetic","Body composition"],fondo=R.gradiente('noche',seed=39)),
  lambda: R.r_cifras("How a first visit<br>works at LCI:",[("2+","hours for a first<br>consultation"),("3","places your samples<br>are processed: in-house,<br>Colombia, U.S."),("48","hours to receive your<br>orders and prescriptions")],rotulo="Longevity Clinical Institute",fondo=FXB('malla')),
 ],
 'P28-just-tired':[

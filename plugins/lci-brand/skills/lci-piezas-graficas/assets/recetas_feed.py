@@ -675,16 +675,18 @@ def r_red(titulo, it, nodos, centro="You", fondo=None, logo=("principal", "blanc
     import math
     cx, cy, R = W * 0.5, H * 0.60, 300
     g = f'<circle cx="{cx}" cy="{cy}" r="{R}" fill="none" stroke="rgba(255,255,255,.28)" stroke-width="1.2"/>'
-    g += f'<circle cx="{cx}" cy="{cy}" r="78" fill="none" stroke="{GOLD}" stroke-width="1.6"/>'
-    labs = f'<div style="position:absolute;left:{cx-78:.0f}px;top:{cy-18:.0f}px;width:156px;text-align:center;{MEN}font-style:italic;font-size:38px;color:#fff">{centro}</div>'
+    ri, fc = (78, 38) if len(centro) <= 5 else (104, 30)   # 25-dic-2026: palabra del centro CENTRADA en el círculo (flex), y el círculo crece si es larga («Inflammation»)
+    g += f'<circle cx="{cx}" cy="{cy}" r="{ri}" fill="none" stroke="{GOLD}" stroke-width="1.6"/>'
+    labs = (f'<div style="position:absolute;left:{cx-ri:.0f}px;top:{cy-ri:.0f}px;width:{2*ri}px;height:{2*ri}px;display:flex;align-items:center;justify-content:center;'
+            f'{MEN}font-style:italic;font-size:{fc}px;line-height:1;white-space:nowrap;color:#fff"><span style="position:relative;top:.06em">{centro}</span></div>')
     n = len(nodos)
     for i, t in enumerate(nodos):
         a = -math.pi / 2 + i * 2 * math.pi / n; x, y = cx + R * math.cos(a), cy + R * math.sin(a)
-        g += f'<line x1="{cx+78*math.cos(a):.0f}" y1="{cy+78*math.sin(a):.0f}" x2="{x:.0f}" y2="{y:.0f}" stroke="rgba(255,255,255,.45)" stroke-width="1.2"/>'
+        g += f'<line x1="{cx+ri*math.cos(a):.0f}" y1="{cy+ri*math.sin(a):.0f}" x2="{x:.0f}" y2="{y:.0f}" stroke="rgba(255,255,255,.45)" stroke-width="1.2"/>'
         g += f'<circle cx="{x:.0f}" cy="{y:.0f}" r="8" fill="#fff"/><circle cx="{x:.0f}" cy="{y:.0f}" r="16" fill="none" stroke="rgba(255,255,255,.5)"/>'
         al = "left" if math.cos(a) > 0.2 else ("right" if math.cos(a) < -0.2 else "center")
         SW = 190   # 25-dic-2026: ancho fijo de rótulo lateral; «Body composition» se parte en 2 líneas y NUNCA llega al nodo
-        lx = x + 28 if al == "left" else (x - 28 - SW if al == "right" else x - 170)
+        lx = x + 42 if al == "left" else (x - 42 - SW if al == "right" else x - 170)
         ly = y if al != "center" else (y - 30 if math.sin(a) < 0 else y + 26)
         tf = "transform:translateY(-100%);" if (al == "center" and math.sin(a) < 0) else ("transform:translateY(-50%);" if al != "center" else "")   # superior: crece hacia arriba; laterales: centrados en el nodo
         labs += f'<div style="position:absolute;left:{lx:.0f}px;top:{ly:.0f}px;width:{340 if al == "center" else SW}px;{tf}text-align:{al};{POP}font-weight:300;font-size:26px;color:#fff">{t}</div>'
