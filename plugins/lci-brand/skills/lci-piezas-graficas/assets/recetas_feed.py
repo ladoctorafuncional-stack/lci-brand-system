@@ -286,7 +286,7 @@ MEN = "font-family:'Mencken Std',serif;"
 VEIL_NAVY = "linear-gradient(0deg,rgba(25,34,46,.92) 0%,rgba(25,34,46,.45) 45%,rgba(25,34,46,0) 75%)"
 VEIL_CAFE = "linear-gradient(0deg,rgba(28,19,11,.80) 0%,rgba(28,19,11,.35) 40%,rgba(28,19,11,0) 70%)"  # Schedule (Paola)
 
-def r_poster(acento, bold, reg=None, tagline=None, lista=None, fondo=None, logo=("principal", "blanco", "tl"), Hs=74, veil=None, lado="izq", ajustar=False):
+def r_poster(acento, bold, reg=None, tagline=None, lista=None, fondo=None, logo=("principal", "blanco", "tl"), Hs=74, veil=None, lado="izq", ajustar=False, sube=0, solo_texto=False):
     """R1 'Reclaim': caja-acento + bold + regular + tagline + corchete. Texto abajo-izquierda, alineado al borde
     izquierdo de la cápsula de contacto (W*.075), pedido por la Dra. oct 2026."""
     fe = round(Hs*0.564); sp = lambda px: f'<div style="height:{round(px)}px"></div>'
@@ -305,8 +305,9 @@ def r_poster(acento, bold, reg=None, tagline=None, lista=None, fondo=None, logo=
     if lista:
         its = "".join(f'<div style="{POP}font-style:italic;font-size:{round(Hs*.385)}px;color:#fff;margin:{round(Hs*.1)}px 0;line-height:1.2">{i}</div>' for i in lista)
         blk += sp(Hs*.52) + f'<div class="conx" style="grid-template-columns:46px 1fr;gap:0 28px;margin-left:{round(W*.14)}px;"><div class="ln"></div><div>{its}</div></div>'
+    if solo_texto: return _doc(f'<div style="position:absolute;left:{M.margen(W,H)}px;right:{M.margen(W,H)}px;bottom:{round(H*.155) + sube}px;text-align:{"right" if lado=="der" else "left"}">{blk}</div>', fondo)
     body = (_veil(veil or VEIL_NAVY)
-            + (_logo(*logo) if logo else "") + f'<div style="position:absolute;left:{M.margen(W,H)}px;right:{M.margen(W,H)}px;bottom:{round(H*.155)}px;text-align:{"right" if lado=="der" else "left"}">{blk}</div>' + _pill())
+            + (_logo(*logo) if logo else "") + f'<div style="position:absolute;left:{M.margen(W,H)}px;right:{M.margen(W,H)}px;bottom:{round(H*.155) + sube}px;text-align:{"right" if lado=="der" else "left"}">{blk}</div>' + _pill())
     if ajustar:  # titular bold del MISMO ancho que la caja-acento (pedido de la Dra., oct 2026); mide glifos reales
         body += ('<script>document.fonts.ready.then(()=>{const b=document.getElementById("pbx"),t=document.getElementById("pbd");'
                  'for(let k=0;k<4;k++){const r=document.createRange();r.selectNodeContents(t);const tw=r.getBoundingClientRect().width;'
@@ -341,18 +342,20 @@ def r_centrado(pre, estrella, reg=None, nota=None, fondo=None, logo=("terciario"
     body = (vl + (_logo(*logo) if logo else '') + f'<div data-pila="{"0.95" if st else "0.30"}" style="position:absolute;left:{M.margen(W,H)}px;right:{M.margen(W,H)}px;top:{round(H*y)}px;text-align:center">{blk}</div>' + _pill(light=light))
     return _doc(body, fondo, light=light)
 
-def r_marco(bold, it, reg=None, lista=None, fondo=None, logo=("principal", "blanco", "tl"), lista_fs=36):
+def r_marco(bold, it, reg=None, lista=None, fondo=None, logo=("principal", "blanco", "tl"), lista_fs=36, solo_texto=False):
     """R3 'Brain': texto DENTRO de un marco de filete fino; bold blanco + it 800 azul acero + regular;
     conectores con nodos que salen del marco."""
-    inner = (f'<div style="{MEN}font-weight:700;font-size:92px;color:#fff;line-height:.98">{bold}</div>'
-             f'<div style="{M.it_css("hero_oscuro",92,STEEL)}line-height:1.0">{it}</div>')
-    if reg: inner += f'<div style="{MEN}font-weight:400;font-size:52px;color:#fff;line-height:1.02;margin-top:18px">{reg}</div>'
+    inner = (f'<div style="{MEN}font-weight:700;font-size:68px;color:#fff;line-height:1.1">{bold}</div>'
+             f'<div style="{M.it_css("hero_oscuro",92,STEEL)}line-height:1.07">{it}</div>')
+    if reg: inner += f'<div style="{MEN}font-weight:400;font-size:52px;color:#fff;line-height:1.07;margin-top:6px">{reg}</div>'
     box = f'<div style="display:inline-block;border:1.5px solid rgba(159,178,198,.75);padding:44px 52px 46px 52px;background:rgba(9,14,24,.35)">{inner}</div>'
     lst = ""
     if lista:   # conector de Paola ('The brain ages too'): una rama por ítem, a la altura de su 1ª línea
         lst = f'<div style="margin-left:92px">{M.conector(lista, fs=lista_fs, color="#fff", col_em=(19 if lista_fs >= 30 else 11.5))}</div>'   # 25-dic-2026 (la Dra.): viñetas 27→36 px, no se leían'
+    cuerpo = f'<div style="position:absolute;left:{round(W*.10)}px;right:{round(W*.075)}px;top:{round(H*.30)}px">{box}{lst}</div>'
+    if solo_texto: return _doc(cuerpo, fondo)   # rehacer solo el marco+lista sobre una lámina ya con logo/cápsula
     body = (_veil("linear-gradient(0deg,rgba(6,10,20,.85) 0%,rgba(6,10,20,.25) 40%,rgba(6,10,20,.10) 100%)")
-            + (_logo(*logo) if logo else '') + f'<div style="position:absolute;left:{round(W*.10)}px;right:{round(W*.075)}px;top:{round(H*.30)}px">{box}{lst}</div>' + _pill())
+            + (_logo(*logo) if logo else '') + cuerpo + _pill())
     return _doc(body, fondo)
 
 def r_derecha(bold, it, nota=None, bullets=None, fondo=None, logo=("sello", "claro", "tl"), fs=78, top=None, refs_n=0):
@@ -777,12 +780,13 @@ def r_circulos(titulo_html, a_tit, a_txt, b_tit, b_txt, paso=None, seccion=None,
         return (f'<div style="position:absolute;left:{x0:.0f}px;top:{y0:.0f}px;width:{r*(.64 if lado == "A" else (1.0 if compact else .85)):.0f}px">'
                 f'<div style="{POP}font-weight:600;font-size:36px;line-height:1.1;{"white-space:nowrap;" if lado == "A" else ""}color:{col}">{t}</div>'
                 f'<div style="{POP}font-weight:300;font-size:{27 if compact else 29}px;line-height:1.3;color:{sub};margin-top:12px">{x}</div></div>')
+    LADO = 'left' if (logo and logo[2] == 'tr') else 'right'   # 25-dic-2026: logo a la derecha → progreso y sección pasan a la izquierda (nunca se pisan)
     prog = ""
     if paso:
         n, tot = paso
-        prog = (f'<div style="position:absolute;right:{M.margen(W,H)}px;top:{M.margen(W,H)+18}px;display:flex;align-items:center;gap:14px;{POP}font-size:17px;color:#5d6b7a">'
+        prog = (f'<div style="position:absolute;{LADO}:{M.margen(W,H)}px;top:{M.margen(W,H)+18}px;display:flex;align-items:center;gap:14px;{POP}font-size:17px;color:#5d6b7a">'
                 f'<span>{n:02d}</span><span style="width:150px;height:2px;background:#dfe5ec;position:relative"><span style="position:absolute;left:0;top:0;height:2px;width:{150*n/tot:.0f}px;background:{GOLD}"></span></span><span>{tot:02d}</span></div>')
-    sec = (f'<div style="position:absolute;right:{M.margen(W,H)}px;top:{M.margen(W,H)+62}px;{POP}font-size:22px;color:#4f5a68">'
+    sec = (f'<div style="position:absolute;{LADO}:{M.margen(W,H)}px;top:{M.margen(W,H)+62}px;{POP}font-size:22px;color:#4f5a68">'
            f'<svg width="9" height="12" viewBox="0 0 9 12" style="vertical-align:0"><path d="M9 0 L0 6 L9 12 Z" fill="{GOLD}"/></svg>&nbsp; {seccion} &nbsp;<svg width="9" height="12" viewBox="0 0 9 12" style="vertical-align:0"><path d="M0 0 L9 6 L0 12 Z" fill="{GOLD}"/></svg></div>') if seccion else ""
     body = (_svg(svg) + (_logo(*logo) if logo else '') + prog + sec
             + f'<div style="position:absolute;left:{M.margen(W,H)}px;right:{M.margen(W,H)}px;top:{round(H*.165)}px;{POP}font-weight:300;font-size:70px;line-height:1.06;letter-spacing:-.01em;color:{NAVY};text-wrap:balance">{titulo_html.replace("<br>"," ")}</div>'

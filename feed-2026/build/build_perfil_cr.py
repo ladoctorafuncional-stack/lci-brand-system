@@ -43,7 +43,7 @@ SLIDES=[
  # 2 luminosa: estrella navy + barra que abraza · degradé niebla clara (sin foto)
  lambda: R.r_claro('Primero,','tu historia.','Cuándo empezó, qué lo empeora y qué ya probaste. El examen confirma lo que la historia sugiere; casi nunca lo reemplaza.',fondo=F('real-sala-espera-amplia.jpg','claro'),logo=("sello","navy","tl")),
  # 3 lista: conector de nodos de Paola (punto + línea) sobre foto a sangre tratada fría oscura
- lambda: V(R.r_natural('Lo que te','pregunto siempre.',None,fondo=F('real-pasillo-consultorios.jpg','frio',None,6),logo=("principal","blanco","tl"),soporte_='linea',bottom=0.16,acc_col='#FFFFFF',escala=1.12,vinetas=['<b>Sueño:</b> a qué hora te duermes y cómo despiertas.','<b>Digestión:</b> qué te cae mal y desde cuándo.','<b>Energía:</b> en qué momento del día se cae.','<b>Estrés:</b> qué te lo sube y qué te lo baja.','<b>Lo que tomas:</b> medicamentos y suplementos, todos.']).replace('font-style:italic;font-weight:400;line-height:1.28','font-style:normal;font-weight:400;line-height:1.28').replace('font-weight:800;font-size:99px','font-weight:800;font-size:84px'),(80,55,40,58,.85)),
+ lambda: V(R.r_natural('Lo que te','pregunto siempre.',None,fondo=F('real-pasillo-consultorios.jpg','frio',None,6),logo=("principal","blanco","tl"),soporte_='linea',bottom=0.16,acc_col='#FFFFFF',escala=1.12,vinetas=['<b>Sueño:</b> a qué hora te duermes y cómo despiertas.','<b>Digestión:</b> qué te cae mal y desde cuándo.','<b>Energía:</b> en qué momento del día se cae.','<b>Estrés:</b> qué te lo sube y qué te lo baja.','<b>Ejercicio:</b> cuánto te mueves y cómo te recuperas.','<b>Lo que tomas:</b> medicamentos y suplementos, todos.']).replace('font-style:italic;font-weight:400;line-height:1.28','font-style:normal;font-weight:400;line-height:1.28').replace('font-weight:800;font-size:99px','font-weight:800;font-size:84px'),(80,55,40,58,.85)),
  # 4 centrado: estrella gigante · vidrio estriado cálido
  lambda: V(R.r_centrado('Por eso no pido','un paquete.','Cada examen tiene que responder una pregunta que salió de tu historia. Si el resultado no cambia una decisión, no lo pido.',fondo=VD_('real-gafas-pared.jpg','calido'),logo=("terciario","blanco","tc"),y=0.30),(80,30,50,32,.60),(30,14,50,6,.85)),
  # 5 cierre: portada limpia · movimiento azul
@@ -55,6 +55,7 @@ async def main():
     async with async_playwright() as p:
         import _navegador; b=await _navegador.lanzar(p); pg=await b.new_page(viewport={'width':1080,'height':1350})
         for i,f in enumerate(SLIDES,1):
+            if len(sys.argv)>1 and str(i) not in sys.argv[1:]: continue
             h=f(); open(f'/tmp/claude-0/s/972431650956/scratchpad/cr_{i}.html','w').write(h)
             await pg.set_content(h)
             try: await pg.wait_for_function('window.__lci_listo===true', timeout=6000)

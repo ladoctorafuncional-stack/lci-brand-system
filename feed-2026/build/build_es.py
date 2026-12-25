@@ -128,7 +128,7 @@ POSTS={
 ],
 'E02-antioxidants':[
  lambda: R.r_poster('Pastillas antioxidantes','¿Frenan el envejecimiento?','La mejor evidencia dice que no.',None,None,fondo=F('meas_w','calido',(0,0,0.75,0.6)),logo=("principal","blanco","tl"),veil=R.VEIL_CAFE),
- lambda: R.r_marco('Por qué se volvieron','tan populares.','El daño oxidativo se asocia con el envejecimiento.',['De ahí el salto: «suplementar','antioxidantes debería protegernos».'],fondo=R.vidrio(D+P['meas_w'],None,None),logo=("sello","claro","tr")),
+ lambda: R.r_marco('Por qué se volvieron','tan populares.','El daño oxidativo se asocia con el envejecimiento.',['De ahí el salto: «suplementar antioxidantes debería protegernos».'],fondo=R.vidrio(D+P['meas_w'],None,None),logo=("sello","claro","tr")),
  lambda: R.r_articulo("Cochrane Database Syst Rev","2012 · CD007176","Antioxidant supplements for prevention of mortality in healthy participants and patients with various diseases",
           "Bjelakovic G, Nikolova D, Gluud LL, Simonetti RG, Gluud C",[('Diseño','Revisión sistemática y metaanálisis'),('Ensayos','78 ensayos aleatorizados'),('Participantes',"296,707")],
           'Sin reducción de la mortalidad. En ensayos con bajo riesgo de sesgo, el betacaroteno y la vitamina E la <b>aumentaron</b>.',"10.1002/14651858.CD007176.pub2",fondo=F('coffee','azul',None,8),logo=("principal","blanco","tl")),

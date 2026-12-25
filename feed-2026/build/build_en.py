@@ -125,7 +125,7 @@ POSTS={
 ],
 'E02-antioxidants':[
  lambda: R.r_poster("Antioxidant pills","Do they slow aging?","The best evidence says otherwise.",None,None,fondo=F('meas_w','calido',(0,0,0.75,0.6)),logo=("principal","blanco","tl"),veil=R.VEIL_CAFE),
- lambda: R.r_marco("Why they became","so popular.","Oxidative damage is linked to aging.",["Hence the leap: “supplementing","antioxidants should protect us.”"],fondo=R.vidrio(D+P['meas_w'],None,None),logo=("sello","claro","tr")),
+ lambda: R.r_marco("Why they became","so popular.","Oxidative damage is linked to aging.",["Hence the leap: “supplementing antioxidants should protect us.”"],fondo=R.vidrio(D+P['meas_w'],None,None),logo=("sello","claro","tr")),
  lambda: R.r_articulo("Cochrane Database Syst Rev","2012 · CD007176","Antioxidant supplements for prevention of mortality in healthy participants and patients with various diseases",
           "Bjelakovic G, Nikolova D, Gluud LL, Simonetti RG, Gluud C",[("Design","Systematic review &amp; meta-analysis"),("Trials","78 randomized trials"),("Participants","296,707")],
           "No reduction in mortality. In low-bias trials, beta-carotene and vitamin E <b>increased</b> it.","10.1002/14651858.CD007176.pub2",fondo=F('coffee','azul',None,8),logo=("principal","blanco","tl")),
