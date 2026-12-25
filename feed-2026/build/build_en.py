@@ -98,7 +98,7 @@ POSTS={
 ],
 'N07-visit-medellin':[
  lambda: R.r_titulo_arriba("Your visit","to Medellín.","International patients.",fondo=BR('night','calido',(0.24,0,1,0.95),1.95),logo=("principal","gold","bl")).replace('rgba(30,20,12,.70) 0%','rgba(30,20,12,.55) 0%').replace('rgba(30,20,12,.85) 100%','rgba(30,20,12,.70) 100%'),
- lambda: R.r_poster("In-clinic protocols","Up to 10 days.","The length depends<br>on your protocol.",None,None,fondo=F('desk','calido'),logo=("principal","blanco","tl"),veil=R.VEIL_CAFE),
+ lambda: R.r_poster("In-clinic protocols","Up to 180 days.","The length depends<br>on your protocol.",None,None,fondo=F('desk','calido'),logo=("principal","blanco","tl"),veil=R.VEIL_CAFE),
  lambda: R.r_derecha("Airport, hotel, transport —","arranged for you.","And our team stays in touch<br>throughout your stay.",None,fondo=F('hall','azul',(0.1,0,0.9,1)),logo=("sello","claro","tl")),
  lambda: R.r_claro("In your language.","English and Spanish","A bilingual medical and patient-care team,<br>from first message to follow-up.",fondo=F('recep','claro'),logo=("principal","navy","tl")),
  lambda: R.r_natural("Plan your","visit.","Message us — link in bio<br>Milla de Oro · El Poblado, Medellín",fondo=F('chair','natural'),logo=("terciario","navy","tr")),

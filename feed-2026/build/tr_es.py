@@ -42,7 +42,7 @@ T={
 "I don't stop":'No suspendo','psychiatric medication':'medicación psiquiátrica','to “go natural.”':'para «volverme natural».',
 "And I don't fill patients with supplements.":'Y no lleno a mis pacientes de suplementos.','That is not good medicine.':'Eso no es buena medicina.',
 'Evidence first.':'Primero la evidencia.','Biology always.':'Siempre la biología.',
-'In-clinic protocols':'Protocolos en la clínica','Up to 10 days.':'Hasta 10 días.',
+'In-clinic protocols':'Protocolos en la clínica','Up to 180 days.':'Hasta 180 días.',
 'The length depends<br>on your protocol.':'La duración depende<br>de tu protocolo.',
 'Airport, hotel, transport —':'Aeropuerto, hotel, transporte —','arranged for you.':'organizados para ti.',
 'And our team stays in touch<br>throughout your stay.':'Y nuestro equipo está pendiente<br>durante toda tu estadía.',
