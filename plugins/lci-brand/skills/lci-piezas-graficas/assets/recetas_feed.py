@@ -641,6 +641,11 @@ def r_palabra(termino, tipo, etiquetas, definicion, nota=None, fondo=None, logo=
             + f'<div style="position:absolute;left:{round(W*.11)}px;right:{round(W*.11)}px;top:{round(H*.24)}px">{blk}</div>' + _pill(light=light))
     return _doc(body, fondo or bokeh(), light=light)
 
+def _acento_barra(txt, fs, light=False):
+    """REGLA (la Dra., 25-dic-2026): la línea itálica de acento (azul acero / claro) se PIERDE sobre fondos azul medio o claro
+    («of the 4Ps.», «not assumed.»). En esos casos va en el RESALTADO de la marca, con letra azul oscura (navy)."""
+    return M.barra(txt, fs, M.it_css("elegante", fs, NAVY), fondo=("rgba(93,118,140,.40)" if light else "rgba(202,211,221,.95)"))
+
 def r_orbitas(titulo, it, pasos, fondo=None, logo=("sello", "claro", "tl"), light=False):
     """R14 'Journey en órbitas' — arcos/círculos finos concéntricos con nodos y rótulos (ref. 'Your longevity journey').
     pasos = [(etiqueta, texto corto), ...] (3–4). Fondo `gradiente()`."""
@@ -659,7 +664,7 @@ def r_orbitas(titulo, it, pasos, fondo=None, logo=("sello", "claro", "tl"), ligh
                  f'<div style="{POP}font-weight:600;font-size:34px;color:{c}">{et}</div>'
                  f'<div style="{POP}font-weight:300;font-size:26px;line-height:1.32;color:{c};opacity:.92;margin-top:4px">{tx}</div></div>')
     head = (f'<div style="{MEN}font-weight:400;font-size:64px;line-height:1;color:{c}">{titulo}</div>'
-            f'<div style="{M.it_css("hero_oscuro" if not light else "hero_claro",64,STEEL if not light else "#5d768c")}line-height:1.05">{it}</div>')
+            f'<div style="line-height:1.05;margin-top:10px">' + _acento_barra(it, 64, light) + '</div>')
     body = (_svg(g) + (_logo(*logo) if logo else '') + f'<div style="position:absolute;left:{round(W*.11)}px;right:{round(W*.11)}px;top:{round(H*.16)}px;text-align:right">{head}</div>'
             + labs + _pill(light=light))
     return _doc(body, fondo or gradiente('noche'), light=light)
@@ -683,7 +688,7 @@ def r_red(titulo, it, nodos, centro="You", fondo=None, logo=("principal", "blanc
         tf = "transform:translateY(-100%);" if (al == "center" and math.sin(a) < 0) else ""   # rótulo superior: crece hacia arriba, nunca pisa el nodo
         labs += f'<div style="position:absolute;left:{lx:.0f}px;top:{ly:.0f}px;width:{340 if al == "center" else 240}px;{tf}text-align:{al};{POP}font-weight:300;font-size:26px;color:#fff">{t}</div>'
     head = (f'<div style="{MEN}font-weight:700;font-size:70px;line-height:1;color:#fff">{titulo}</div>'
-            f'<div style="{M.it_css("hero_oscuro",70,STEEL)}line-height:1.05">{it}</div>')
+            f'<div style="line-height:1.05;margin-top:10px">' + _acento_barra(it, 70, False) + '</div>')
     body = (_svg(g) + (_logo(*logo) if logo else '') + f'<div style="position:absolute;left:{round(W*.11)}px;right:{round(W*.11)}px;top:{round(H*.17)}px">{head}</div>' + labs + _pill())
     return _doc(body, fondo or gradiente('acero'))
 

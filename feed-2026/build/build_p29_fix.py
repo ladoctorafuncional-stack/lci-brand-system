@@ -12,7 +12,7 @@ async def main():
     async with async_playwright() as p:
         import _navegador; b=await _navegador.lanzar(p); pg=await b.new_page(viewport={'width':1080,'height':1350})
         for L in ('en','es'):
-            await pg.set_content(s2(L).replace(R.STEEL,'#E3EBF3'))
+            await pg.set_content(s2(L))
             try: await pg.wait_for_function('window.__lci_listo===true',timeout=6000)
             except Exception: await pg.wait_for_timeout(800)
             await pg.wait_for_timeout(250)
