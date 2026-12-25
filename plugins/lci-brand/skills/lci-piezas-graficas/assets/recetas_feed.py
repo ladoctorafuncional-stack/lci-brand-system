@@ -215,6 +215,7 @@ def _logo(kind, theme, pos, size=None, xl=None):
     if pos == "tr": return f'<div style="position:absolute;right:{x_l}px;top:{y_top}px;">{img}</div>'
     if pos == "tc": return f'<div style="position:absolute;left:0;right:0;top:{y_top}px;display:flex;justify-content:center;">{img}</div>'
     if pos == "bl": return _abs(x_l, round(H*0.74), img)
+    if pos == "blr": return _abs(x_l, round(H*0.685), img)   # 25-dic-2026: logo bajo el titular y ENCIMA de las referencias (nunca montado)
     if pos == "bc": return f'<div style="position:absolute;left:0;right:0;top:{round(H*0.74)}px;display:flex;justify-content:center;">{img}</div>'
     raise ValueError(pos)
 def _pill_web(x, w=None, y=None):
@@ -370,9 +371,12 @@ def r_titulo_arriba(it1, it2=None, sub=None, fondo=None, logo=("principal", "gol
     blk = f'<div style="{M.it_css("elegante",76,color)}line-height:1.06">{it1}</div>'
     if it2: blk += f'<div style="{M.it_css("elegante",76,color)}line-height:1.06">{it2}</div>'
     if sub: blk += f'<div style="{POP}font-style:italic;font-weight:300;font-size:41px;color:#f3ede2;line-height:1.3;margin-top:18px;text-wrap:balance">{_fl(sub)}</div>'
-    body = (_veil("linear-gradient(180deg,rgba(30,20,12,.70) 0%,rgba(30,20,12,0) 35%,rgba(30,20,12,0) 55%,rgba(30,20,12,.85) 100%)")
+    if refs and logo and logo[2] == "bl": logo = (logo[0], logo[1], "blr")   # con bibliografía el logo sube: ni toca las referencias ni la cápsula
+    _vb = ("linear-gradient(180deg,rgba(30,20,12,.70) 0%,rgba(30,20,12,0) 30%,rgba(30,20,12,0) 42%,rgba(30,20,12,.80) 62%,rgba(30,20,12,.92) 100%)" if refs
+           else "linear-gradient(180deg,rgba(30,20,12,.70) 0%,rgba(30,20,12,0) 35%,rgba(30,20,12,0) 55%,rgba(30,20,12,.85) 100%)")
+    body = (_veil(_vb)
             + f'<div style="position:absolute;left:{round(W*.11)}px;right:{round(W*.11)}px;top:{round(H*.085)}px">{blk}</div>'
-            + (_logo(*logo) if logo else '') + (_refs(refs) if refs else "") + _pill())
+            + (_logo(*logo) if logo else '') + (_refs(refs, bottom=150) if refs else "") + _pill())
     return _doc(body, fondo)
 
 def r_claro(estrella, barra, cuerpo=None, fondo=None, logo=("principal", "navy", "tl"), fs=None):
