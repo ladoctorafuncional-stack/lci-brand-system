@@ -763,9 +763,9 @@ def r_circulos(titulo_html, a_tit, a_txt, b_tit, b_txt, paso=None, seccion=None,
     import math
     # Geometría revisada (10-oct-2026): círculos más grandes y cada texto en la media luna LIBRE de su círculo
     # (nunca sobre la intersección); cuerpo ≥ 27 px, titular 66 px a todo el ancho útil (jerarquía ≥ 2.4 × cuerpo).
-    cA = (W * .365, H * .548); cB = (W * .635, H * .632); r = W * .27   # 25-dic-2026: ≥ 60 px de aire bajo el titular (antes el círculo tocaba «answers») y ≥ 70 px sobre la cápsula
+    cA = (W * .365, H * .556); cB = (W * .635, H * .640); r = W * .27   # 25-dic-2026: ≥ 60 px de aire bajo el titular (antes el círculo tocaba «answers») y ≥ 70 px sobre la cápsula
     if compact:   # 25-dic-2026 (la Dra.): con REFERENCIAS al pie los círculos suben y se achican; la bibliografía NUNCA se monta sobre el círculo blanco
-        cA = (W * .365, H * .535); cB = (W * .635, H * .612); r = W * .255
+        cA = (W * .365, H * .535); cB = (W * .635, H * .580); r = W * .235   # 25-dic: aire ≥ 30 px entre el círculo blanco y la bibliografía
     svg = (f'<defs><radialGradient id="gB" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#ffffff"/>'
            f'<stop offset=".75" stop-color="#f3f5f8"/><stop offset="1" stop-color="#d9e0e8"/></radialGradient>'
            f'<linearGradient id="sh" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2A3649" stop-opacity=".55"/>'
@@ -776,7 +776,7 @@ def r_circulos(titulo_html, a_tit, a_txt, b_tit, b_txt, paso=None, seccion=None,
     def txt(c, t, x, col, sub, lado):   # compact → ancho del texto B mayor
         # 24-dic-2026 (la Dra.): el texto del círculo navy NO puede quedar pegado al borde — ≥ 0.20 r de aire a la curva
         x0 = c[0] - r*.70 if lado == 'A' else c[0] - r*.18
-        y0 = c[1] - r*.44 if lado == 'A' else c[1] - (r*.36 if compact else r*.24)   # 25-dic-2026: compact → texto B más arriba/centrado (nada al borde del círculo)
+        y0 = c[1] - r*.44 if lado == 'A' else c[1] - (r*.46 if compact else r*.24)   # 25-dic-2026: compact → texto B más arriba/centrado (nada al borde del círculo)
         x = x.replace('<br>', ' ')
         return (f'<div style="position:absolute;left:{x0:.0f}px;top:{y0:.0f}px;width:{r*(.64 if lado == "A" else (1.0 if compact else .85)):.0f}px">'
                 f'<div style="{POP}font-weight:600;font-size:36px;line-height:1.1;{"white-space:nowrap;" if lado == "A" else ""}color:{col}">{t}</div>'
@@ -790,7 +790,7 @@ def r_circulos(titulo_html, a_tit, a_txt, b_tit, b_txt, paso=None, seccion=None,
     sec = (f'<div style="position:absolute;{LADO}:{M.margen(W,H)}px;top:{M.margen(W,H)+62}px;{POP}font-size:22px;color:#4f5a68">'
            f'<svg width="9" height="12" viewBox="0 0 9 12" style="vertical-align:0"><path d="M9 0 L0 6 L9 12 Z" fill="{GOLD}"/></svg>&nbsp; {seccion} &nbsp;<svg width="9" height="12" viewBox="0 0 9 12" style="vertical-align:0"><path d="M0 0 L9 6 L0 12 Z" fill="{GOLD}"/></svg></div>') if seccion else ""
     body = (_svg(svg) + (_logo(*logo) if logo else '') + prog + sec
-            + f'<div style="position:absolute;left:{M.margen(W,H)}px;right:{M.margen(W,H)}px;top:{round(H*.165)}px;{POP}font-weight:300;font-size:70px;line-height:1.06;letter-spacing:-.01em;color:{NAVY};text-wrap:balance">{titulo_html.replace("<br>"," ")}</div>'
+            + f'<div style="position:absolute;left:{M.margen(W,H)}px;right:{M.margen(W,H)}px;top:{round(H*.197)}px;{POP}font-weight:300;font-size:64px;line-height:1.08;letter-spacing:-.01em;color:{NAVY};text-wrap:balance">{titulo_html.replace("<br>"," ")}</div>'
             + txt(cA, a_tit, a_txt, "#fff", "rgba(255,255,255,.88)", 'A') + txt(cB, b_tit, b_txt, NAVY, "#3f4a5a", 'B')
             + _pill(light=True))
     return _doc(body, fondo or "linear-gradient(180deg,#fbfcfd 0%,#eef2f6 100%)", light=True)

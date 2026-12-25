@@ -364,3 +364,5 @@ En fotos de LCI y de la Dra. Carolina las personas se ven SERIAS, ELEGANTES y AS
 
 - **Historias: aire entre bloques** (Dra., 10-oct-2026, «los textos demasiado pegados»): en story (H>1500) `r_centrado` usa pila 0.95 × cuerpo menor, interlineado 1.16 en la línea serif y 1.5 en la nota. Si una foto tiene un elemento importante (ala, plato, cara), se desplaza la foto (extender cielo/mesa arriba) antes que montar texto encima.
 - **Cápsula de contacto en historias** (Dra., 11-oct-2026): 1 cm más abajo → top = H − 190 (antes H − 310); referencias a 210 px del borde. Mismo criterio en LAI (handle a H − 165).
+
+- **`r_circulos` — título y aire (Dra., 25-dic-2026, «no me gusta cómo se ve ese título ahí; ya te lo había dicho»):** el titular nunca va pegado al logo — ≥ 50 px bajo el wordmark (top .197 H, 64 px) y ≥ 50 px sobre el círculo. Con refs (compact) el círculo blanco queda ≥ 30 px sobre la bibliografía. Si el logo va a la derecha, progreso y sección pasan a la izquierda. Aplica a P28-3 y P41-3 (EN+ES).
