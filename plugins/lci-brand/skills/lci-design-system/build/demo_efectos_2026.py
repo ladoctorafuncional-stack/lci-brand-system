@@ -9,7 +9,7 @@ hero=E.hero(E.foto(D+'nuevas/consultorio.png','calido',crop=(0,0.05,1,0.95)),'Tu
 intro='<div class="section"><div class="sec-head"><div class="t">Cómo <span class="it">trabajamos</span></div></div>'
 intro+=E.cifras([('2','h','Primera consulta de mínimo dos horas: mediciones y evaluación médica completa.'),
                  ('48','h','Tus órdenes de exámenes, listas en las 48 horas siguientes.'),
-                 ('10','días','Protocolos en clínica de hasta ~10 días, según tu protocolo.')])
+                 ('180','días','Protocolos en clínica de hasta 180 días, según tu protocolo.')])
 intro+=E.pasos([('Paso 01','Preconsulta','Historia clínica, mediciones y datos de base — antes de sentarte con tu médica.'),
                 ('Paso 02','La consulta','Mínimo dos horas: mediciones y una evaluación médica completa, sin afanes.'),
                 ('Paso 03','Diagnóstico de precisión','Los exámenes que tu caso realmente necesita — ni más, ni menos.'),

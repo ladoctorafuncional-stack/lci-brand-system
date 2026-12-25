@@ -120,7 +120,7 @@ corresponden a documentos clínicos.)
    **Datos de LCI confirmados (oct 2026)** para cualquier texto de marca (redes, brochure, web): muestras procesadas in
    house, en Colombia y en EE. UU.; IA clínica propia con pruebas neurocognitivas propias; edad biológica con varios relojes
    biológicos; primera consulta de mínimo 2 horas; plan según lo que el caso necesita (nunca "12 puntos"); órdenes en 48 h;
-   protocolos de hasta ~10 días según el protocolo; costo estimado con los primeros resultados; logística y equipo bilingüe.
+   protocolos de hasta 180 días según el protocolo; costo estimado con los primeros resultados; logística y equipo bilingüe.
    Misión y visión oficiales y reglas de revisión aprobadas: §7.1 y §9.6b de feed-instagram-lci.md.
    **Reglas de imagen aprobadas:** sin fotos repetidas entre portadas; retrato de la Dra. integrado en foto real
    desenfocada de la clínica (nunca recorte sobre fondo plano); texto claro (#E3EBF3) sobre fotos oscuras; réplicas de

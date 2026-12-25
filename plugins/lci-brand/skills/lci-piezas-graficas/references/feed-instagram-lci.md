@@ -69,7 +69,7 @@ recomponer a mano.
 - Primera consulta: **mínimo 2 horas** (mediciones + evaluación médica); hay modalidades más largas. Nunca "2 horas" exactas.
 - Plan de acción: personalizado según lo que el caso necesita. **NO** decir "12 capítulos/puntos" (no todos los pacientes los necesitan).
 - Órdenes y fórmulas: entregadas dentro de **48 horas** tras la consulta.
-- Protocolos presenciales: **hasta ~10 días, según el protocolo**. El costo estimado se da **cuando hay resultados**
+- Protocolos presenciales: **hasta 180 días, según el protocolo**. El costo estimado se da **cuando hay resultados**
   (se define para qué terapias es candidato el paciente), no desde el primer contacto.
 - Logística: recogida en aeropuerto, hotel y transporte organizados por el equipo; el equipo **está pendiente** del
   paciente durante la estadía ("stays in touch"), sin prometer que resuelve todo. Atención **bilingüe** inglés/español.
