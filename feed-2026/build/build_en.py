@@ -108,7 +108,7 @@ POSTS={
  lambda: R.r_claro("Healthspan","the years lived in good health","Lifespan: how many years you live.<br>Healthspan: how many of those years<br>you live in good health.",fondo=F('brain_w','claro',(0.22,0,1.0,1),0,'right'),logo=("principal","navy","tl")),
  lambda: R.r_centrado("Across 183 countries, the gap averages","9.6 years","and it has widened<br>over two decades. [1]",None,fondo=FXB('mesh_claro'),logo=("terciario","navy","tc"),y=0.36,light=True),
  lambda: R.r_derecha("In the United States,","12.4 years.","The largest gap measured. [1]",None,fondo=F('night','azul',(0.25,0,0.98,0.82)),logo=("sello","claro","tl")),
- lambda: R.r_marco("Driven largely by","chronic disease.",None,["Non-communicable disease. [1,2]","That is where measurement and","early action matter most."],fondo=GR('acero',15),logo=("principal","blanco","tl")),
+ lambda: R.r_marco("Driven largely by","chronic disease.",None,["Non-communicable disease. [1,2]","That is where measurement and early action matter most."],fondo=GR('acero',15),logo=("principal","blanco","tl")),
  lambda: R.r_titulo_arriba("Not only more years.","More healthy years.",None,fondo=F('cons','ambar',(0.3,0,1,0.9)),logo=("principal","gold","bl"),
           refs="[1] Garmany A, Terzic A. JAMA Netw Open. 2024;7(12):e2450241. doi:10.1001/jamanetworkopen.2024.50241<br>[2] Garmany A, Yamada S, Terzic A. NPJ Regen Med. 2021;6(1):57. doi:10.1038/s41536-021-00169-5"),
 ],
@@ -273,7 +273,7 @@ POSTS={
  lambda: R.r_eyebrow_gigante("Toronto, 1921.","A discovery made by measuring.",None,None,fondo=F('vlab','calido',(0.30,0,0.85,1)),logo=("sello","claro","tr"),ytop=0.66,color='#E3EBF3'),
  lambda: R.con_refs(R.r_centrado("In 1921, at the University of Toronto,","insulin","was extracted and tested —<br>first in animals, then in<br>people with diabetes. [1]",None,fondo=FXB('galaxia'),logo=("terciario","beige","tc"),y=0.32),"[1] Rosenfeld L. Insulin: discovery and controversy. Clin Chem. 2002;48(12):2270-88. PMID: 12446492"),
  lambda: R.con_refs(R.r_derecha("Behind the discovery:","accurate measurement.","Frequent, accurate blood sugar<br>testing in small samples helped<br>make it possible. [1]",None,fondo=R.gradiente('noche',seed=41),logo=("sello","claro","tl"),fs=64,refs_n=2),"[1] Rosenfeld L. Insulin: discovery and controversy. Clin Chem. 2002;48(12):2270-88. PMID: 12446492"),
- lambda: R.con_refs(R.r_titulo_arriba("A century later,","we still measure first.","Book your assessment —<br>link in bio.",fondo=FXB('malla'),logo=("principal","gold","bl")),"[1] Rosenfeld L. Insulin: discovery and controversy. Clin Chem. 2002;48(12):2270-88. PMID: 12446492"),
+ lambda: R.con_refs(R.r_titulo_arriba("A century later,","we still measure first.","Book your assessment —<br>link in bio.",fondo=FXB('malla'),logo=("principal","gold","tr")),"[1] Rosenfeld L. Insulin: discovery and controversy. Clin Chem. 2002;48(12):2270-88. PMID: 12446492"),
 ],
 'N10-reel-cover':[
  lambda: R.r_titulo_arriba("Why I founded","LCI.","Reel · 40 seconds",fondo=F('p_sit','bw',(0.04,0.0,0.96,0.92)),logo=("sello","claro","tr"),color="#ffffff"),
