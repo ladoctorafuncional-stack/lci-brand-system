@@ -111,7 +111,7 @@ POSTS={
  lambda: R.r_claro("Healthspan",'los años vividos con buena salud','Lifespan: cuántos años vives.<br>Healthspan: cuántos de esos años<br>los vives con buena salud.',fondo=F('brain_w','claro',(0.22,0,1.0,1),0,'right'),logo=("principal","navy","tl")),
  lambda: R.r_centrado('En 183 países, la brecha promedia','9,6 años','y se ha ampliado<br>en dos décadas. [1]',None,fondo=FXB('mesh_claro'),logo=("terciario","navy","tc"),y=0.36,light=True),
  lambda: R.r_derecha('En Estados Unidos,','12,4 años.','La mayor brecha medida. [1]',None,fondo=F('night','azul',(0.25,0,0.98,0.82)),logo=("sello","claro","tl")),
- lambda: R.r_marco('Impulsada en gran parte por','enfermedad crónica.',None,['Enfermedad no transmisible. [1,2]','Ahí es donde la medición y','la acción temprana importan más.'],fondo=GR('acero',15),logo=("principal","blanco","tl")),
+ lambda: R.r_marco('Impulsada en gran parte por','enfermedad crónica.',None,['Enfermedad no transmisible. [1,2]','Ahí es donde la medición y la acción temprana importan más.'],fondo=GR('acero',15),logo=("principal","blanco","tl")),
  lambda: R.r_titulo_arriba('No solo más años.','Más años saludables.',None,fondo=F('cons','ambar',(0.3,0,1,0.9)),logo=("principal","gold","bl"),
           refs="[1] Garmany A, Terzic A. JAMA Netw Open. 2024;7(12):e2450241. doi:10.1001/jamanetworkopen.2024.50241<br>[2] Garmany A, Yamada S, Terzic A. NPJ Regen Med. 2021;6(1):57. doi:10.1038/s41536-021-00169-5"),
 ],
@@ -188,7 +188,7 @@ POSTS={
 ],
 'P27-measured':[
  lambda: R.r_poster('Medido,','no supuesto.','Biomarcadores de grado clínico.','Cada número, leído en contexto.',None,fondo=PH('oxi','azul',(0,0.02,1,1)),logo=("principal","blanco","tl")),
- lambda: R.r_red('Medido,','no supuesto.',['Metabólico','Hormonal','Inflamatorio','Neurocognitivo','Epigenético','Composición corporal'],centro='Tú',fondo=R.gradiente('noche',seed=39)),
+ lambda: R.r_red('Medido,','no supuesto.',['Metabólico','Hormonal','Inflamatorio','Neurocognitivo','Epigenético','Composición corporal'],centro='Tú',radio=250,ytop=0.20,fondo=R.gradiente('noche',seed=39)),
  lambda: R.r_cifras('Cómo funciona una<br>primera visita en LCI:',[("2+",'horas para una<br>primera consulta'),("3",'lugares donde se procesan<br>tus muestras: in house,<br>Colombia, EE. UU.'),("48",'horas para recibir tus<br>órdenes y fórmulas')],rotulo="Longevity Clinical Institute",fondo=FXB('malla')),
 ],
 'P28-just-tired':[
@@ -276,7 +276,7 @@ POSTS={
  lambda: R.r_eyebrow_gigante('Toronto, 1921.','Un descubrimiento hecho al medir.',None,None,fondo=F('vlab','calido',(0.30,0,0.85,1)),logo=("sello","claro","tr"),ytop=0.66,color='#E3EBF3'),
  lambda: R.con_refs(R.r_centrado('En 1921, en la Universidad de Toronto,','la insulina','fue extraída y probada —<br>primero en animales, luego en<br>personas con diabetes. [1]',None,fondo=FXB('galaxia'),logo=("terciario","beige","tc"),y=0.32),"[1] Rosenfeld L. Insulin: discovery and controversy. Clin Chem. 2002;48(12):2270-88. PMID: 12446492"),
  lambda: R.con_refs(R.r_derecha('Detrás del descubrimiento:','la medición precisa.','Las mediciones frecuentes y precisas<br>de glucosa en muestras pequeñas<br>ayudaron a hacerlo posible. [1]',None,fondo=R.gradiente('noche',seed=41),logo=("sello","claro","tl"),fs=64,refs_n=2),"[1] Rosenfeld L. Insulin: discovery and controversy. Clin Chem. 2002;48(12):2270-88. PMID: 12446492"),
- lambda: R.con_refs(R.r_titulo_arriba('Un siglo después,','seguimos midiendo primero.','Agenda tu valoración —<br>link en la bio.',fondo=FXB('malla'),logo=("principal","gold","bl")),"[1] Rosenfeld L. Insulin: discovery and controversy. Clin Chem. 2002;48(12):2270-88. PMID: 12446492"),
+ lambda: R.con_refs(R.r_titulo_arriba('Un siglo después,','seguimos midiendo primero.','Agenda tu valoración —<br>link en la bio.',fondo=FXB('malla'),logo=("principal","gold","tr")),"[1] Rosenfeld L. Insulin: discovery and controversy. Clin Chem. 2002;48(12):2270-88. PMID: 12446492"),
 ],
 'N10-reel-cover':[
  lambda: R.r_titulo_arriba('Por qué fundé',"LCI.",'Reel · 40 segundos',fondo=F('p_sit','bw',(0.04,0.0,0.96,0.92)),logo=("sello","claro","tr"),color="#ffffff"),

@@ -367,7 +367,7 @@ def r_derecha(bold, it, nota=None, bullets=None, fondo=None, logo=("sello", "cla
     if nota: blk += f'<div style="{POP}font-style:italic;font-weight:300;font-size:37px;color:{STEEL};line-height:1.4;text-wrap:balance">{_fl(nota)}</div>'
     if bullets: blk += "".join(f'<div style="{POP}font-style:italic;font-size:28px;letter-spacing:.06em;color:#fff;margin:8px 0 0 34px;text-transform:uppercase"><span style="margin-right:14px"><svg width="16" height="16" viewBox="0 0 16 16" style="vertical-align:-1px"><path d="M8 0 L9.6 6.4 L16 8 L9.6 9.6 L8 16 L6.4 9.6 L0 8 L6.4 6.4 Z" fill="{GOLD}"/></svg></span>{b}</div>' for b in bullets)
     body = (_veil("linear-gradient(0deg,rgba(8,12,22,.9) 0%,rgba(8,12,22,.4) 45%,rgba(8,12,22,0) 70%)")
-            + (_logo(*logo) if logo else '') + f'<div style="position:absolute;left:{round(W*.36)}px;right:{round(W*.09)}px;{('top:' + str(round(H*top))) if top else ('bottom:' + str((round(M.margen(W, H)*1.2) + 58 + 62 + (refs_n*30 + 24 if refs_n else 0)) if H < 1500 else 300))}px">{blk}</div>' + _pill())   # 25-dic-2026 (la Dra.): el bloque se ancla ARRIBA de la cápsula con ≥ 60 px de aire (antes top fijo → «that is the treatment» pegado a la cápsula)
+            + (_logo(*logo) if logo else '') + f'<div id="blk-der" style="position:absolute;left:{round(W*.36)}px;right:{round(W*.09)}px;{('top:' + str(round(H*top))) if top else ('bottom:' + str((round(M.margen(W, H)*1.2) + 58 + 62 + (refs_n*30 + 24 if refs_n else 0)) if H < 1500 else 300))}px">{blk}</div>' + _pill() + (f'<script>document.fonts.ready.then(function(){{var e=document.getElementById("blk-der");if(!e)return;var lim={H-188-50},b=e.getBoundingClientRect().bottom;if(b>lim)e.style.top=(e.offsetTop-(b-lim))+"px";}});</script>' if top else ''))   # 26-dic: con top fijo, si el bloque llega a la cápsula SUBE hasta dejar ≥ 50 px. 25-dic-2026 (la Dra.): el bloque se ancla ARRIBA de la cápsula con ≥ 60 px de aire (antes top fijo → «that is the treatment» pegado a la cápsula)
     return _doc(body, fondo)
 
 def r_titulo_arriba(it1, it2=None, sub=None, fondo=None, logo=("principal", "gold", "bl"), color=CREAM, refs=None):
@@ -452,7 +452,7 @@ def soporte(modo, H_=None):
 VIDRIO_CSS = ("backdrop-filter:blur(22px) saturate(.9);-webkit-backdrop-filter:blur(22px);background:rgba(24,31,44,.68);"
               "border:1.2px solid rgba(202,211,221,.32);border-radius:22px;box-shadow:0 18px 40px rgba(0,0,0,.25);padding:44px 48px;")
 
-def r_natural(bold, it=None, sub=None, fondo=None, logo=("principal", "blanco", "tl"), lado="izq", bottom=0.145, soporte_=None, resaltar=False, col=None, escala=1.0, acc_col=None, luz_sup=False, vinetas=None):
+def r_natural(bold, it=None, sub=None, fondo=None, logo=("principal", "blanco", "tl"), lado="izq", bottom=0.145, soporte_=None, resaltar=False, col=None, escala=1.0, acc_col=None, luz_sup=False, vinetas=None, vin_fs=27, vin_col=12.5):
     """soporte_: None (texto directo) | 'linea' | 'tarjeta' | 'blur' | 'recuadro' | 'vidrio' | 'velo' | 'columna_izq/der' | 'mitad' — ver soporte().
     'mitad' (panel a media pieza) es la EXCEPCIÓN, no el defecto: máx. 1 de cada 4 piezas (auditar_soportes lo bloquea).
     vinetas: lista de textos cortos para 'linea' (conector de nodos de Paola) y 'tarjeta' (tarjeta con viñetas y filete).
@@ -503,7 +503,7 @@ def r_natural(bold, it=None, sub=None, fondo=None, logo=("principal", "blanco", 
                     f'background:linear-gradient(180deg,rgba(26,33,46,.62),rgba(20,26,37,.78));border-top:1.2px solid rgba(202,211,221,.35);'
                     f'text-align:{al}">{blk}<!--REFS--></div>')
         elif soporte_ == 'linea':   # Paola «Reclaim the energy»: texto DIRECTO sobre la foto + línea vertical con nodos y viñetas cortas, sin panel
-            vin = M.conector(vinetas or [], fs=27, color="#f1ede6", linea="rgba(175,202,228,.85)", arriba_em=1.6, col_em=12.5) if vinetas else ''
+            vin = M.conector(vinetas or [], fs=vin_fs, color="#f1ede6", linea="rgba(175,202,228,.85)", arriba_em=1.6, col_em=vin_col) if vinetas else ''
             cont = (f'<div style="position:absolute;left:{m}px;right:{m}px;bottom:{round(H*bottom)}px;text-align:{al}">{blk}'
                     f'<div style="margin-top:34px;text-align:left;display:inline-block">{vin}</div></div>')
         elif soporte_ == 'tarjeta':   # Paola «Somos expertos»: tarjeta redondeada de vidrio con filo, titular + filete + viñetas
@@ -583,22 +583,23 @@ def r_articulo(journal, meta, titulo, autores, filas, clave, doi, fondo=None, lo
     """R11 'Artículo' — la "foto del artículo" para carruseles de evidencia: ficha tipo primera página
     de paper (papel blanco, sombra) sobre foto oscura difuminada. NO reproduce figuras del artículo
     (derechos): solo cita + diseño + n + hallazgo clave + DOI. filas = [(etiqueta, valor), ...]."""
-    rows = "".join(f'<div style="display:flex;gap:18px;padding:12px 0;border-top:1px solid #e3e6ea">'
+    rows = "".join(f'<div style="display:flex;gap:18px;padding:9px 0;border-top:1px solid #e3e6ea">'
                    f'<div style="{POP}font-size:20px;letter-spacing:.14em;text-transform:uppercase;color:#4f5a68;width:205px;flex:none;padding-top:5px">{a}</div>'
                    f'<div style="{POP}font-size:28px;color:#2a3649;line-height:1.3">{b}</div></div>' for a, b in filas)
-    card = (f'<div data-jerarquia="ficha" style="background:#fbfaf7;border-radius:6px;box-shadow:0 30px 70px rgba(0,0,0,.55),0 4px 14px rgba(0,0,0,.35);padding:50px 52px 44px">'
+    card = (f'<div data-jerarquia="ficha" style="background:#fbfaf7;border-radius:6px;box-shadow:0 30px 70px rgba(0,0,0,.55),0 4px 14px rgba(0,0,0,.35);padding:38px 50px 32px">'
             f'<div style="display:flex;justify-content:space-between;align-items:baseline;border-bottom:2px solid #2a3649;padding-bottom:12px">'
             f'<div style="{POP}font-weight:600;font-size:24px;letter-spacing:.16em;text-transform:uppercase;color:#2a3649">{journal}</div>'
             f'<div style="{POP}font-size:22px;color:#4f5a68">{meta}</div></div>'
-            f'<div style="{MEN}font-weight:700;font-size:48px;line-height:1.1;color:#1f2836;margin:26px 0 16px">{titulo}</div>'
-            f'<div style="{POP}font-style:italic;font-weight:300;font-size:25px;color:#5d6b7a;margin-bottom:22px">{autores}</div>'
+            f'<div style="{MEN}font-weight:700;font-size:46px;line-height:1.1;color:#1f2836;margin:20px 0 12px">{titulo}</div>'
+            f'<div style="{POP}font-style:italic;font-weight:300;font-size:25px;color:#5d6b7a;margin-bottom:16px">{autores}</div>'
             f'{rows}'
-            f'<div style="margin-top:20px;width:fit-content;background:#eef2f6;border-left:3px solid {STEEL};padding:16px 24px 24px;{MEN}font-size:33px;line-height:1.28;color:#1f2836">{clave}</div>'
-            f'<div style="{POP}font-size:21px;color:#4f5a68;margin-top:18px">doi:{doi}</div></div>')
-    eb = (f'<div style="margin-bottom:22px"><span style="display:inline-block;border:1.6px solid {STEEL};border-radius:3px;padding:6px 20px;line-height:1">'
+            f'<div style="margin-top:16px;width:fit-content;background:#eef2f6;border-left:3px solid {STEEL};padding:14px 24px 20px;{MEN}font-size:32px;line-height:1.28;color:#1f2836">{clave}</div>'
+            f'<div style="{POP}font-size:21px;color:#4f5a68;margin-top:14px">doi:{doi}</div></div>')
+    eb = (f'<div style="margin-bottom:18px"><span style="display:inline-block;border:1.6px solid {STEEL};border-radius:3px;padding:6px 20px;line-height:1">'
           f'<span style="{M.it_css("acento",40,STEEL)}line-height:1;position:relative;top:{"-.17em" if any(ch in acento for ch in "gjpqy") else "-.08em"}">{acento}</span></span></div>')
     body = (_veil("rgba(9,12,18,.62)") + (_logo(*logo) if logo else '')
-            + f'<div style="position:absolute;left:{round(W*.075)}px;right:{round(W*.075)}px;top:{round(H*ytop)}px">{eb}{card}</div>' + (_pill() if pill else ''))
+            + f'<div id="ficha-art" style="position:absolute;left:{round(W*.075)}px;right:{round(W*.075)}px;top:{round(H*ytop)}px">{eb}{card}</div>' + (_pill() if pill else '')
+            + f'<script>document.fonts.ready.then(function(){{var e=document.getElementById("ficha-art");if(!e)return;var lim={H-188-40},b=e.getBoundingClientRect().bottom-e.offsetParent.getBoundingClientRect().top;if(b>lim)e.style.top=Math.max(236,e.offsetTop-(b-lim))+"px";}});</script>')   # 26-dic-2026 (la Dra.): la ficha NUNCA pisa la cápsula — ≥ 40 px de aire
     return _doc(body, fondo)
 
 def con_refs(html, txt, light=False, bottom=None):
@@ -694,7 +695,7 @@ def r_red(titulo, it, nodos, centro="You", fondo=None, logo=("principal", "blanc
         lx = x + 42 if al == "left" else (x - 42 - SW if al == "right" else x - 170)
         ly = y if al != "center" else (y - 30 if math.sin(a) < 0 else y + 26)
         tf = "transform:translateY(-100%);" if (al == "center" and math.sin(a) < 0) else ("transform:translateY(-50%);" if al != "center" else "")   # superior: crece hacia arriba; laterales: centrados en el nodo
-        labs += f'<div style="position:absolute;left:{lx:.0f}px;top:{ly:.0f}px;width:{340 if al == "center" else SW}px;{tf}text-align:{al};{POP}font-weight:300;font-size:26px;color:#fff">{t}</div>'
+        labs += f'<div style="position:absolute;left:{lx:.0f}px;top:{ly:.0f}px;width:{340 if al == "center" else SW}px;{tf}{POP}font-weight:300;font-size:26px;color:#fff;text-align:{al}">{t}</div>'
     head = (f'<div style="{MEN}font-weight:700;font-size:70px;line-height:1;color:#fff">{titulo}</div>'
             f'<div style="line-height:1.05;margin-top:10px">' + _acento_barra(it, 70, False) + '</div>')
     body = (_svg(g) + (_logo(*logo) if logo else '') + f'<div style="position:absolute;left:{round(W*.11)}px;right:{round(W*.11)}px;top:{round(H*ytop)}px">{head}</div>' + labs + _pill())

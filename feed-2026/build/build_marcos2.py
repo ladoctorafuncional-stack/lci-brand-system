@@ -6,7 +6,8 @@ import numpy as np,cv2
 from PIL import Image
 from playwright.async_api import async_playwright
 SP='/tmp/claude-0/s/972431650956/scratchpad/'; ROOT='/home/user/lci-brand-system/feed-2026/'; REPO='/home/user/lci-brand-system/'
-ORIG='HEAD~1'
+import os
+ORIG=os.environ.get('ORIG','HEAD~1')
 ONLY=sys.argv[1:]
 def ns(fn):
     L=open(fn).read().split('\n'); i=next(j for j,l in enumerate(L) if l.startswith('async def main'))
@@ -28,7 +29,8 @@ async def main():
             await pg.wait_for_timeout(250)
             if path: await pg.locator('#lienzo').screenshot(path=path)
         BOXJS="(()=>{const bx=[...document.querySelectorAll('div')].find(d=>d.style.border&&d.style.border.includes('1.5px')).getBoundingClientRect();const l=document.querySelector('[data-escala]');const r=l?l.getBoundingClientRect():null;return {bx:[bx.left,bx.top,bx.right,bx.bottom],ls:r?[r.left,r.top,r.right,r.bottom]:null}})()"
-        for L,fn in (('EN','build_en.py'),('ES','build_es.py')):
+        import os
+        for L,fn in [x for x in (('EN','build_en.py'),('ES','build_es.py')) if x[0] in os.environ.get('LANGS','EN,ES').split(',')]:
             g=ns(fn); M=g['M']; R=g['R']; M.IDIOMA=L.lower()
             stub=lambda *a,**k: R.gradiente('noche',seed=1)
             for nm in ('F','PH','BR','VD'): g[nm]=stub
@@ -55,6 +57,7 @@ async def main():
                 x1=int(min(G['bx'][0],G['ls'][0] if G['ls'] else 9e9))-8; y1=int(G['bx'][1])-8
                 x2=int(max(G['bx'][2],G['ls'][2] if G['ls'] else 0))+10; y2=min(int(max(G['bx'][3],G['ls'][3] if G['ls'] else 0))+14,1205)
                 if key.startswith('E02'): y2=1195
+                if key.startswith(('N13','N09','N06')): y2=1195
                 sc=8; sm=cv2.resize(im,(im.shape[1]//sc,im.shape[0]//sc),interpolation=cv2.INTER_AREA)
                 mk=np.zeros(sm.shape[:2],np.uint8); mk[y1//sc:y2//sc+1,x1//sc:x2//sc+1]=255
                 fill=cv2.resize(cv2.inpaint(sm,mk,3,cv2.INPAINT_TELEA),(im.shape[1],im.shape[0]),interpolation=cv2.INTER_CUBIC)
