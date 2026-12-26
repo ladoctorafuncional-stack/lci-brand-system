@@ -276,7 +276,7 @@ POSTS={
  lambda: R.r_eyebrow_gigante('Toronto, 1921.','Un descubrimiento hecho al medir.',None,None,fondo=F('vlab','calido',(0.30,0,0.85,1)),logo=("sello","claro","tr"),ytop=0.66,color='#E3EBF3'),
  lambda: R.con_refs(R.r_centrado('En 1921, en la Universidad de Toronto,','la insulina','fue extraída y probada —<br>primero en animales, luego en<br>personas con diabetes. [1]',None,fondo=FXB('galaxia'),logo=("terciario","beige","tc"),y=0.32),"[1] Rosenfeld L. Insulin: discovery and controversy. Clin Chem. 2002;48(12):2270-88. PMID: 12446492"),
  lambda: R.con_refs(R.r_derecha('Detrás del descubrimiento:','la medición precisa.','Las mediciones frecuentes y precisas<br>de glucosa en muestras pequeñas<br>ayudaron a hacerlo posible. [1]',None,fondo=R.gradiente('noche',seed=41),logo=("sello","claro","tl"),fs=64,refs_n=2),"[1] Rosenfeld L. Insulin: discovery and controversy. Clin Chem. 2002;48(12):2270-88. PMID: 12446492"),
- lambda: R.con_refs(R.r_titulo_arriba('Un siglo después,','seguimos midiendo primero.','Agenda tu valoración —<br>link en la bio.',fondo=FXB('malla'),logo=("principal","gold","tr")),"[1] Rosenfeld L. Insulin: discovery and controversy. Clin Chem. 2002;48(12):2270-88. PMID: 12446492"),
+ lambda: R.con_refs(R.r_titulo_arriba('Un siglo después,','seguimos midiendo primero.','Agenda tu valoración —<br>link en la bio.',fondo=FXB('malla'),logo=("principal","gold","tl")),"[1] Rosenfeld L. Insulin: discovery and controversy. Clin Chem. 2002;48(12):2270-88. PMID: 12446492"),
 ],
 'N10-reel-cover':[
  lambda: R.r_titulo_arriba('Por qué fundé',"LCI.",'Reel · 40 segundos',fondo=F('p_sit','bw',(0.04,0.0,0.96,0.92)),logo=("sello","claro","tr"),color="#ffffff"),

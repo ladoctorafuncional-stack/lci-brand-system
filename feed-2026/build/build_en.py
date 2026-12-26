@@ -273,7 +273,7 @@ POSTS={
  lambda: R.r_eyebrow_gigante("Toronto, 1921.","A discovery made by measuring.",None,None,fondo=F('vlab','calido',(0.30,0,0.85,1)),logo=("sello","claro","tr"),ytop=0.66,color='#E3EBF3'),
  lambda: R.con_refs(R.r_centrado("In 1921, at the University of Toronto,","insulin","was extracted and tested —<br>first in animals, then in<br>people with diabetes. [1]",None,fondo=FXB('galaxia'),logo=("terciario","beige","tc"),y=0.32),"[1] Rosenfeld L. Insulin: discovery and controversy. Clin Chem. 2002;48(12):2270-88. PMID: 12446492"),
  lambda: R.con_refs(R.r_derecha("Behind the discovery:","accurate measurement.","Frequent, accurate blood sugar<br>testing in small samples helped<br>make it possible. [1]",None,fondo=R.gradiente('noche',seed=41),logo=("sello","claro","tl"),fs=64,refs_n=2),"[1] Rosenfeld L. Insulin: discovery and controversy. Clin Chem. 2002;48(12):2270-88. PMID: 12446492"),
- lambda: R.con_refs(R.r_titulo_arriba("A century later,","we still measure first.","Book your assessment —<br>link in bio.",fondo=FXB('malla'),logo=("principal","gold","tr")),"[1] Rosenfeld L. Insulin: discovery and controversy. Clin Chem. 2002;48(12):2270-88. PMID: 12446492"),
+ lambda: R.con_refs(R.r_titulo_arriba("A century later,","we still measure first.","Book your assessment —<br>link in bio.",fondo=FXB('malla'),logo=("principal","gold","tl")),"[1] Rosenfeld L. Insulin: discovery and controversy. Clin Chem. 2002;48(12):2270-88. PMID: 12446492"),
 ],
 'N10-reel-cover':[
  lambda: R.r_titulo_arriba("Why I founded","LCI.","Reel · 40 seconds",fondo=F('p_sit','bw',(0.04,0.0,0.96,0.92)),logo=("sello","claro","tr"),color="#ffffff"),

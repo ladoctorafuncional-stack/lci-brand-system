@@ -380,7 +380,7 @@ def r_titulo_arriba(it1, it2=None, sub=None, fondo=None, logo=("principal", "gol
     _vb = ("linear-gradient(180deg,rgba(30,20,12,.70) 0%,rgba(30,20,12,0) 30%,rgba(30,20,12,0) 42%,rgba(30,20,12,.80) 62%,rgba(30,20,12,.92) 100%)" if refs
            else "linear-gradient(180deg,rgba(30,20,12,.70) 0%,rgba(30,20,12,0) 35%,rgba(30,20,12,0) 55%,rgba(30,20,12,.85) 100%)")
     body = (_veil(_vb)
-            + f'<div style="position:absolute;left:{round(W*.11)}px;right:{round(W*.11)}px;top:{round(H*.085)}px">{blk}</div>'
+            + f'<div style="position:absolute;left:{round(W*.11)}px;right:{round(W*.11)}px;top:{round(H*(.20 if (logo and logo[2] in ('tl','tr','tc')) else .085))}px">{blk}</div>'   # 26-dic (la Dra.): titular NUNCA pegado al logo — con logo arriba, el titular baja ≥ 50 px bajo el wordmark
             + (_logo(*logo) if logo else '') + (_refs(refs) if refs else "") + _pill())
     return _doc(body, fondo)
 
