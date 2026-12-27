@@ -35,6 +35,20 @@ def FXB(tipo):
     elif tipo=='galaxia_oro': a=_fx.galaxia(W_,H_,7,'oro',2.4,(.22,.10),1.4)
     return M.foto(_fx.uri_img(a),None)
 # Diversificación (Dra., 24-dic): cada lámina con receta, fondo y tinte distintos; sin repetir soporte/fondo/tinte contiguos ni con el lote 4
+
+def r_historia_medida(entrada,gancho,apoyo,cierre,fondo,logo=("principal","blanco","tl")):
+    """Lámina 05 (29-dic): entrada pequeña + gancho gigante + apoyo + cierre. Texto directo sobre foto con caída de luz natural (sin panel)."""
+    W,H=R.W,R.H; m=M.margen(W,H)
+    blk=(f'<div style="{R.POP}font-style:italic;font-weight:300;font-size:38px;line-height:1.3;color:#F1EDE6;text-wrap:balance;max-width:{W-2*m-120}px">{entrada}</div>'
+         f'<div style="{M.it_css("hero_oscuro",142,"#EDE5DA")}line-height:1.0;margin-top:2px">{gancho}</div>'
+         f'<div style="{R.MEN}font-weight:700;font-size:46px;line-height:1.12;color:#D5DEE8;margin-top:22px;max-width:{W-2*m-60}px">{apoyo}</div>')
+    cie=f'<div style="{R.POP}font-style:italic;font-weight:300;font-size:36px;line-height:1.36;color:#F1EDE6;text-wrap:balance;max-width:{W-2*m-120}px">{cierre}</div>'
+    body=(R._veil("linear-gradient(0deg,rgba(8,8,10,.70) 0%,rgba(8,8,10,.10) 40%,rgba(8,8,10,.10) 100%)")
+          +(R._logo(*logo) if logo else '')
+          +f'<div style="position:absolute;left:{m}px;right:{m}px;top:{round(H*YT5)}px">{blk}</div>'
+          +f'<div style="position:absolute;left:{m}px;right:{m}px;bottom:{round(m*1.2)+58+CB}px">{cie}</div>'+R._pill())
+    return R._doc(body,fondo)
+YT5=float(os.environ.get('YT5','.235'));CB=int(os.environ.get('CB','46'))
 import os
 YT=float(os.environ.get('YT','.54'));MT=os.environ.get('MT','-12px');STT=os.environ.get('STT','913px')
 SLIDES=[
@@ -46,6 +60,8 @@ SLIDES=[
  lambda: V(R.r_natural('Lo que te','pregunto siempre.',None,fondo=F('real-pasillo-consultorios.jpg','frio',None,6),logo=("principal","blanco","tl"),soporte_='linea',bottom=0.135,acc_col='#FFFFFF',escala=1.0,vin_fs=31,vin_col=17.5,vinetas=['<b>Sueño:</b> a qué hora te duermes y cómo despiertas.','<b>Digestión:</b> qué te cae mal y desde cuándo.','<b>Energía:</b> en qué momento del día se cae.','<b>Estrés:</b> qué te lo sube y qué te lo baja.','<b>Ejercicio:</b> cuánto te mueves y cómo te recuperas.','<b>Lo que tomas:</b> medicamentos y suplementos, todos.']).replace('font-style:italic;font-weight:400;line-height:1.28','font-style:normal;font-weight:400;line-height:1.28').replace('font-weight:800;font-size:99px','font-weight:800;font-size:80px'),(80,55,40,58,.85)),
  # 4 centrado: estrella gigante · vidrio estriado cálido
  lambda: V(R.r_centrado('Por eso no pido','un paquete.','Cada examen tiene que responder una pregunta que salió de tu historia. Si el resultado no cambia una decisión, no lo pido.',fondo=VD_('real-gafas-pared.jpg','calido'),logo=("terciario","blanco","tc"),y=0.30),(80,30,50,32,.60),(30,14,50,6,.85)),
+ # 5 (29-dic) la otra se mide: texto directo sobre foto real B/N (sin panel), tinte distinto al de la 04 (cálida) y la 06 (azul); sin equipos ni pantallas
+ lambda: V(r_historia_medida('Lo que sientes es una parte de la historia.','La otra<br>se mide.','Con pruebas de precisión, incluidas las cognitivas.','¿Cuáles te haría a ti?<br>Eso me lo dice tu historia.',M.foto(R.tratar(FOT+'real-sala-espera-sofa.jpg','bw',(0,0.30,0.68,1)),None)),(95,60,40,40,.78)),
  # 5 cierre: portada limpia · movimiento azul
  lambda: V(R.r_portada_limpia('¿Empezamos por','tu historia?','Escribe HISTORIA en los comentarios<br>y te ayudamos a agendar tu primera consulta.',fondo=M.foto(R.movimiento(FOT+'real-wellness-room.jpg','azul'),None),logo=("sello","blanco","tr"),y=0.42),(85,40,35,55,.75),(30,16,90,7,.95)).replace('font-size:118px','font-size:96px',1),
 ]
