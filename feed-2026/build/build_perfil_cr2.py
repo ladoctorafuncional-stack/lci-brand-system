@@ -59,7 +59,7 @@ def L(pre,hook,cuerpo,fondo,light=False,al='left',y=.40,hs=None,veil=None,logo=N
     return R._doc(body,fondo,light=light)
 def cover(pre1,hook,pre2,baj,fondo,crop=None):
     fs=fit(hook,140)
-    blk=(f'<div style="{R.POP}font-style:italic;font-weight:300;font-size:40px;letter-spacing:.12em;text-transform:uppercase;line-height:1.3;color:#f1ede6">{pre1}</div>'
+    blk=(''.join(f'<div style="{R.POP}font-style:italic;font-weight:300;font-size:40px;letter-spacing:.12em;text-transform:uppercase;line-height:1;color:#f1ede6">{t}</div>' for t in pre1.split('<br>'))+
          f'<div style="{M.it_css("hero_oscuro",fs,CREAM)}line-height:1;margin-top:8px;white-space:nowrap">{hook}</div>'
          +(f'<div style="{R.POP}font-weight:300;font-size:46px;line-height:1.2;color:#fff;margin-top:14px">{pre2}</div>' if pre2 else ''))
     ba=f'<div style="{R.POP}font-style:italic;font-weight:300;font-size:36px;color:#e6dfd3;line-height:1.35;text-wrap:balance">{baj}</div>'
@@ -82,6 +82,8 @@ POST2=[
  lambda: L('Exámenes','con propósito.','Cada orden lleva su porqué. Y una fecha de control para volver a medir y ajustar lo que haga falta.',F('real-consultorio-2-puerta.jpg','bw',(0.56,0,1,0.62),6),al='left',y=.34,veil="linear-gradient(90deg,rgba(14,18,26,.9),rgba(14,18,26,.72) 70%,rgba(14,18,26,.5))"),
  lambda: L('Tu primera valoración','te espera.','Escribe VALORACIÓN en los comentarios y te ayudamos a agendar tu primera consulta.',VD_('real-salas-terapia-dobles.jpg','calido'),al='center',y=.34,cap=170,veil="radial-gradient(85% 55% at 50% 45%,rgba(14,18,26,.78),rgba(14,18,26,.30))"),
 ]
+import json
+AJ={1:(['¿Con qué sales','de una primera','valoración?'],'Lo que te llevas'),2:(['Una lectura','de tu historia.'],'Te explico qué'),3:(['Un plan','por escrito.'],'Alimentación'),4:(['Exámenes','con propósito.'],'Cada orden'),5:(['Tu primera valoración','te espera.'],'Escribe VALORACIÓN')}
 BASE='/home/user/lci-brand-system/feed-2026/perfil-CR/'
 async def main():
     async with async_playwright() as p:
@@ -97,6 +99,7 @@ async def main():
                 try: await pg.wait_for_function('window.__lci_listo===true', timeout=6000)
                 except Exception: await pg.wait_for_timeout(600)
                 await pg.wait_for_timeout(150)
+                if nom=='03-ene': print(nom,i,await pg.evaluate('('+open('/home/user/lci-brand-system/feed-2026/build/medir_tit.js').read()+')(%s,%s,22,40)'%(json.dumps(AJ[i][0]),json.dumps(AJ[i][1]))))
                 await pg.locator('#lienzo').screenshot(path=f'{BASE}{nom}/0{i}.png')
         await b.close()
 sys.path.insert(0,A)
