@@ -61,7 +61,7 @@ SLIDES=[
  # 4 centrado: estrella gigante · vidrio estriado cálido
  lambda: V(R.r_centrado('Por eso no pido','un paquete.','Cada examen tiene que responder una pregunta que salió de tu historia. Si el resultado no cambia una decisión, no lo pido.',fondo=VD_('real-gafas-pared.jpg','calido'),logo=("terciario","blanco","tc"),y=0.30),(80,30,50,32,.60),(30,14,50,6,.85)),
  # 5 (29-dic) la otra se mide: texto directo sobre foto real B/N (sin panel), tinte distinto al de la 04 (cálida) y la 06 (azul); sin equipos ni pantallas
- lambda: V(r_historia_medida('Lo que sientes es una parte de la historia.','La otra<br>se mide.','Con pruebas de precisión, incluidas las cognitivas.','¿Cuáles te haría a ti?<br>Eso me lo dice tu historia.',M.foto(R.tratar(FOT+'real-sala-terapia-sillon.jpg','bw',(0,0.075,0.87,0.88)),None)),(95,60,40,40,.78)),
+ lambda: V(r_historia_medida('Lo que sientes es una parte de la historia.','La otra<br>se mide.','Con pruebas de precisión, incluidas las cognitivas.','¿Cuáles te haría a ti?<br>Eso me lo dice tu historia.',M.foto(R.tratar('/home/user/lci-brand-system/feed-2026/fotos/clinica-retocadas/sala-terapia-sillon-pared-limpia.jpg','bw',(0,0.04,1,1)),None)),(95,60,40,40,.78)),
  # 5 cierre: portada limpia · movimiento azul
  lambda: V(R.r_portada_limpia('¿Empezamos por','tu historia?','Escribe HISTORIA en los comentarios<br>y te ayudamos a agendar tu primera consulta.',fondo=M.foto(R.movimiento(FOT+'real-wellness-room.jpg','azul'),None),logo=("sello","blanco","tr"),y=0.42),(85,40,35,55,.75),(30,16,90,7,.95)).replace('font-size:118px','font-size:96px',1),
 ]
