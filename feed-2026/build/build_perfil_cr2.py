@@ -66,24 +66,26 @@ def cover(pre1,hook,pre2,baj,fondo,crop=None):
     body=(R._veil("linear-gradient(0deg,rgba(8,10,14,.9) 0%,rgba(8,10,14,.3) 48%,rgba(8,10,14,.45) 100%)")+R._logo("principal","blanco","tl")
       +f'<div style="position:absolute;left:{m}px;right:{m}px;bottom:260px">{blk}<div style="margin-top:34px">{ba}</div></div>'+R._pill())
     return R._doc(body,fondo)
-def DRAF(modo,crop): return M.foto(R.tratar(DRA,modo,crop),None)
+DB='/home/user/lci-brand-system/plugins/lci-fotos/skills/lci-banco-fotos/fotos/dra-carolina/'
+def DRAF(modo,crop,ph=None): return M.foto(R.tratar(ph or DRA,modo,crop),None)
 
 POST1=[
- lambda: cover('Las','tres preguntas','que más me hicieron en 2026.','Y lo que respondo en consulta.',DRAF('bw',(0,0,1,1))),
+ lambda: cover('Las','tres preguntas','que más me hicieron en 2026.','Y lo que respondo en consulta.',DRAF('bw',(0.03,0,1,0.97),DB+'dra-sentada.jpg')),
  lambda: L('01 · ¿Los péptidos','son seguros?','Depende del péptido. Algunos tienen ensayos clínicos y aprobación; otros, solo estudios en animales. Por eso reviso cada uno por su evidencia, su origen y su dosis, y siempre con seguimiento.',F('real-consultorio-camilla-nichos.jpg','frio',None,4),al='center',y=.30,veil="radial-gradient(80% 60% at 50% 45%,rgba(14,18,26,.75),rgba(14,18,26,.35))"),
  lambda: L('02 · ¿Qué examen','me hago primero?','No hay uno igual para todos. Primero tu historia, y después los exámenes que cambian una decisión. Hacerse de todo no es lo mismo que medir bien.',F('real-sala-medicion-escritorio.jpg','claro'),light=True,y=.30,barra=True,cap=120),
  lambda: L('03 · ¿En cuánto tiempo','veo un cambio?','Lo que se siente, como el sueño y la energía, suele cambiar antes que lo que se mide. Por eso fijamos una fecha de control: para medir el cambio, no para suponerlo.',VD_('real-terapia-cabinas-dobles.jpg','azul'),al='right',y=.30,veil="linear-gradient(270deg,rgba(14,18,26,.80),rgba(14,18,26,.45) 70%,rgba(14,18,26,.2))"),
  lambda: L('¿Cuál es','la tuya?','Mándame tu pregunta en los comentarios. Las que más se repitan serán los temas de enero.',M.foto(R.movimiento(FOT+'real-recepcion-sala.jpg','calido'),None),al='center',y=.36,cap=190,veil="radial-gradient(85% 55% at 50% 45%,rgba(14,18,26,.78),rgba(14,18,26,.30))"),
 ]
 POST2=[
- lambda: cover('¿Con qué sales<br>de una primera','valoración?',None,'Lo que te llevas de mi consulta, por escrito.',DRAF('azul',(0.05,0,1,0.95))),
- lambda: L('Una lectura','de tu historia.','Te explico qué creo que está pasando y por qué, con tus síntomas y tus datos. Sales entendiendo tu cuerpo, no solo con una lista.',F('real-sala-espera-sofa.jpg','claro'),light=True,al='center',y=.30,cap=150),
+ lambda: cover('¿Con qué sales<br>de una primera','valoración?',None,'Lo que te llevas de mi consulta, por escrito.',DRAF('azul',(0,0,1,1),DB+'dra-de-pie-fondo.jpg')),
+ lambda: L('Una lectura','de tu historia.','Te explico qué creo que está pasando y por qué, con tus síntomas y tus datos. Sales entendiendo tu cuerpo, no solo con una lista.',F('../dra-carolina/atendiendo/consulta-tablet.jpg','natural',(0.24,0,0.84,1)),al='center',y=.56,cap=150,veil="linear-gradient(0deg,rgba(14,18,26,.88) 0%,rgba(14,18,26,.70) 35%,rgba(14,18,26,.0) 58%)"),
  lambda: V(R.r_natural('Un plan','por escrito.',None,fondo=F('real-barra-cafe.jpg','frio',(0.30,0,1,0.62),9),logo=("principal","blanco","tl"),soporte_='linea',bottom=0.16,acc_col='#FFFFFF',escala=1.12,vinetas=['<b>Alimentación:</b> qué comer y cómo, para tu caso.','<b>Sueño:</b> horarios y hábitos que sí puedes sostener.','<b>Movimiento:</b> fuerza y cardio según tu punto de partida.','<b>Suplementos:</b> solo si hacen falta, con dosis y marca.']).replace('font-style:normal;font-weight:400;line-height:1.28','font-style:normal;font-weight:400;line-height:1.28').replace('font-style:italic;font-weight:400;line-height:1.28','font-style:normal;font-weight:400;line-height:1.28').replace('font-weight:700;font-size:99px','font-weight:700;font-size:54px'),(80,55,40,58,.85)),
  lambda: L('Exámenes','con propósito.','Cada orden lleva su porqué. Y una fecha de control para volver a medir y ajustar lo que haga falta.',F('real-consultorio-2-puerta.jpg','bw',(0.56,0,1,0.62),6),al='left',y=.34,veil="linear-gradient(90deg,rgba(14,18,26,.9),rgba(14,18,26,.72) 70%,rgba(14,18,26,.5))"),
  lambda: L('Tu primera valoración','te espera.','Escribe VALORACIÓN en los comentarios y te ayudamos a agendar tu primera consulta.',VD_('real-salas-terapia-dobles.jpg','calido'),al='center',y=.34,cap=170,veil="radial-gradient(85% 55% at 50% 45%,rgba(14,18,26,.78),rgba(14,18,26,.30))"),
 ]
 import json
 AJ={1:(['¿Con qué sales','de una primera','valoración?'],'Lo que te llevas'),2:(['Una lectura','de tu historia.'],'Te explico qué'),3:(['Un plan','por escrito.'],'Alimentación'),4:(['Exámenes','con propósito.'],'Cada orden'),5:(['Tu primera valoración','te espera.'],'Escribe VALORACIÓN')}
+AJ31={1:(['Las','tres preguntas','que más me hicieron en 2026.'],'Y lo que respondo'),2:(['01 · ¿Los péptidos','son seguros?'],'Depende del péptido'),3:(['02 · ¿Qué examen','me hago primero?'],'No hay uno igual'),4:(['03 · ¿En cuánto tiempo','veo un cambio?'],'Lo que se siente'),5:(['¿Cuál es','la tuya?'],'Mándame tu pregunta')}
 BASE='/home/user/lci-brand-system/feed-2026/perfil-CR/'
 async def main():
     async with async_playwright() as p:
@@ -99,7 +101,7 @@ async def main():
                 try: await pg.wait_for_function('window.__lci_listo===true', timeout=6000)
                 except Exception: await pg.wait_for_timeout(600)
                 await pg.wait_for_timeout(150)
-                if nom=='03-ene': print(nom,i,await pg.evaluate('('+open('/home/user/lci-brand-system/feed-2026/build/medir_tit.js').read()+')(%s,%s,22,40)'%(json.dumps(AJ[i][0]),json.dumps(AJ[i][1]))))
+                print(nom,i,await pg.evaluate('('+open('/home/user/lci-brand-system/feed-2026/build/medir_tit.js').read()+')(%s,%s,22,40)'%(json.dumps((AJ if nom=='03-ene' else AJ31)[i][0]),json.dumps((AJ if nom=='03-ene' else AJ31)[i][1]))))
                 await pg.locator('#lienzo').screenshot(path=f'{BASE}{nom}/0{i}.png')
         await b.close()
 sys.path.insert(0,A)
