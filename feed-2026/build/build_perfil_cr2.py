@@ -79,7 +79,7 @@ POST1=[
 POST2=[
  lambda: cover('¿Con qué sales<br>de una primera','valoración?',None,'Lo que te llevas de mi consulta, por escrito.',DRAF('azul',(0,0,1,1),DB+'dra-de-pie-fondo.jpg')),
  lambda: L('Una lectura','de tu historia.','Te explico qué creo que está pasando y por qué, con tus síntomas y tus datos. Sales entendiendo tu cuerpo, no solo con una lista.',F('../dra-carolina/atendiendo/consulta-tablet.jpg','natural',(0.24,0,0.84,1)),al='center',y=.56,cap=150,veil="linear-gradient(180deg,rgba(14,18,26,.92) 0%,rgba(14,18,26,.80) 16%,rgba(14,18,26,.35) 26%,rgba(14,18,26,0) 36%),linear-gradient(0deg,rgba(14,18,26,.88) 0%,rgba(14,18,26,.70) 35%,rgba(14,18,26,.0) 58%)"),
- lambda: V(R.r_natural('Un plan','por escrito.',None,fondo=F('real-barra-cafe.jpg','frio',(0.30,0,1,0.62),9),logo=("principal","blanco","tl"),soporte_='linea',bottom=0.16,acc_col='#FFFFFF',escala=1.12,vinetas=['<b>Alimentación:</b> qué comer y cómo, para tu caso.','<b>Sueño:</b> horarios y hábitos que sí puedes sostener.','<b>Movimiento:</b> fuerza y cardio según tu punto de partida.','<b>Suplementos:</b> solo si hacen falta, con dosis y marca.']).replace('font-style:normal;font-weight:400;line-height:1.28','font-style:normal;font-weight:400;line-height:1.28').replace('font-style:italic;font-weight:400;line-height:1.28','font-style:normal;font-weight:400;line-height:1.28').replace('font-weight:700;font-size:99px','font-weight:700;font-size:54px'),(80,55,40,58,.85)),
+ lambda: V(R.r_natural('Un plan','por escrito.',None,fondo=F('real-barra-cafe.jpg','frio',(0.30,0,1,0.62),9),logo=("principal","blanco","tl"),soporte_='linea',bottom=0.16,acc_col='#FFFFFF',escala=1.12,vin_fs=38,vin_col=18,vinetas=['<b>Alimentación:</b> qué comer y cómo, para tu caso.','<b>Sueño:</b> horarios y hábitos que sí puedes sostener.','<b>Movimiento:</b> fuerza y cardio según tu punto de partida.','<b>Suplementos:</b> solo si hacen falta, con dosis y marca.']).replace('font-style:normal;font-weight:400;line-height:1.28','font-style:normal;font-weight:400;line-height:1.28').replace('font-style:italic;font-weight:400;line-height:1.28','font-style:normal;font-weight:400;line-height:1.28').replace('font-weight:700;font-size:99px','font-weight:700;font-size:54px'),(80,55,40,58,.85)),
  lambda: L('Exámenes','con propósito.','Cada orden lleva su porqué. Y una fecha de control para volver a medir y ajustar lo que haga falta.',F('real-consultorio-2-puerta.jpg','bw',(0.56,0,1,0.62),6),al='left',y=.34,veil="linear-gradient(90deg,rgba(14,18,26,.9),rgba(14,18,26,.72) 70%,rgba(14,18,26,.5))"),
  lambda: L('Tu primera valoración','te espera.','Escribe VALORACIÓN en los comentarios y te ayudamos a agendar tu primera consulta.',VD_('real-salas-terapia-dobles.jpg','calido'),al='center',y=.34,cap=170,veil="radial-gradient(85% 55% at 50% 45%,rgba(14,18,26,.78),rgba(14,18,26,.30))"),
 ]
@@ -101,7 +101,8 @@ async def main():
                 try: await pg.wait_for_function('window.__lci_listo===true', timeout=6000)
                 except Exception: await pg.wait_for_timeout(600)
                 await pg.wait_for_timeout(150)
-                print(nom,i,await pg.evaluate('('+open('/home/user/lci-brand-system/feed-2026/build/medir_tit.js').read()+')(%s,%s,22,40)'%(json.dumps((AJ if nom=='03-ene' else AJ31)[i][0]),json.dumps((AJ if nom=='03-ene' else AJ31)[i][1]))))
+                _bg='66' if (nom,i)==('03-ene',3) else '40'; _A=(AJ if nom=='03-ene' else AJ31)[i]
+                print(nom,i,await pg.evaluate('('+open('/home/user/lci-brand-system/feed-2026/build/medir_tit.js').read()+')('+json.dumps(_A[0])+','+json.dumps(_A[1])+',22,'+_bg+')'))
                 await pg.locator('#lienzo').screenshot(path=f'{BASE}{nom}/0{i}.png')
         await b.close()
 sys.path.insert(0,A)
