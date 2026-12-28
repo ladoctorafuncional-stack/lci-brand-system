@@ -197,6 +197,17 @@ async def _audit_async(html, out_png, pg):
         if bajo:
             t0 = min(bajo, key=lambda t: t['it']); g = t0['it'] - (lg['y']+lg['h'])
             if g < lg['h']: fallos.append(f"F10 logo {lg['kind']} muy cerca del texto «{t0['t'][:18]}»: {g/k:.0f}px < alto del logo ({lg['h']/k:.0f}px)")
+    # F11 — regla 13 (28-dic-2026): el logo y el texto nunca van sobre una cara. Se detecta sobre la foto limpia (sin texto ni logo).
+    try:
+        import caras as _c
+        if _c.DISPONIBLE:
+            _cs = _c.caras(Image.fromarray(B.astype('uint8')))
+            for lg in info.get('logos', []):
+                if any(_c.toca((lg['x']*sx, lg['y']*sy, (lg['x']+lg['w'])*sx, (lg['y']+lg['h'])*sy), cr) for cr in _cs): fallos.append(f"F11 logo {lg['kind']} sobre una cara: mover o reencuadrar la foto")
+            for t in info['texts']:
+                if t['pill']: continue
+                if any(_c.toca((t['x']*sx, t['it']*sy, (t['x']+t['w'])*sx, t['ib']*sy), cr) for cr in _cs): fallos.append(f"F11 texto «{t['t'][:22]}» sobre una cara: mover o reencuadrar la foto")
+    except Exception: pass
     # F6 — aprovechamiento (aviso)
     main = [z for z in lines if z[4]['fs']/k >= 24]
     if main:

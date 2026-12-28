@@ -51,3 +51,9 @@ Se leen antes de diseñar, junto con `REGLAS-10-OCT-2026.md` y el bloque «Antes
 - **La foto llega a los cuatro bordes**, sin franjas ni bloque liso arriba (una foto con barras o relleno propio no sirve: se cambia por otra).
 - **Ningún [n] ni palabra sola en el último renglón del párrafo**; si ocurre, se reajusta el ancho del bloque. Aire entre titular, párrafo y referencia; la referencia va en zona limpia (sin caer sobre el rojo/objetos ni con sombra).
 - Texto de 30 px o más, bibliografía de 20 px o más (en LAI el piso del auditor es 27 px). No mostrar equipos de la clínica en las piezas de su perfil: una persona o una escena de consulta. Foto que dice otra cosa que el texto (p. ej. letreros «Insulin 1921» en un tema de antiarrítmicos) se cambia.
+
+## 13. El logo y el texto nunca van sobre una cara (28-dic, Encargo 4, última ronda)
+- **El logo nunca va sobre una cara ni sobre una zona donde se pierda** (ventana clara, pantalla, camisa clara); ningún texto sobre ojos, nariz o boca. Se mueve o reencuadra la foto (voltearla, subirla/bajarla, acercar el encuadre): no se pone mancha ni recuadro detrás del logo.
+- Una foto que ya trae letreros legibles que dicen otra cosa que el texto (p. ej. «Insulin 1921»), o dos personas sonriendo en un tema grave, se cambia por otra sobria (trazo de ECG, manos revisando un papel, objeto).
+- Remates: ninguna palabra sola ni «[n]» en el último renglón de un pie o aclaratorio. Contacto/pie en navy sobre zona clara y limpia cuando la foto es blanca.
+- Auditor: F11 (caras bajo logo o texto) en `brand.py` (LAI) y `auditar_pieza.py` (LCI), con `caras.py`; requiere `opencv-python-headless<5` (p. ej. 4.10.0.84); con OpenCV 5.x se omite el chequeo.

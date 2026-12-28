@@ -7,6 +7,9 @@ from PIL import ImageFilter
 import auditar_pieza as AP
 NAVY = (24, 33, 47)
 GAPX = {}
+def shiftr(im, dy):
+    a = np.asarray(im).astype(float)/255.; top = a[1:dy+1][::-1]
+    return np.concatenate([top, a[:H-dy]], 0)
 def shift(im, dy):
     """corre la foto hacia abajo dy px y prolonga su borde superior con su propia fila (sin IA)"""
     a = np.asarray(im).astype(float)/255.; top = np.repeat(a[:1], dy, 0)
@@ -17,7 +20,7 @@ def refx(txt, col='#fff', bottom=196, shadow=True):
     return f'<div style="position:absolute;left:{m}px;right:{m}px;bottom:{bottom}px;{R.POP}font-weight:400;font-size:25px;line-height:1.34;color:{col};{sd}">{txt}</div>'
 def q1():
     im = put(dec(R.tratar(CI+'dra-carolina/atendiendo/consulta-ejecutivo-resultados.jpg', 'frio')), (0.5, 0.5))
-    a = shift(im, 90); a = sh(a, .0, .40, .90, NAVY, up=True); a = sh(a, .88, 1.0, .35, NAVY); bg = out(a)
+    a = shiftr(im, 170); a = sh(a, .0, .42, .88, NAVY, up=True); a = sh(a, .90, 1.0, .30, NAVY); bg = out(a)
     t = blk(f'<div id="tit">{conn("«Salieron normales.»", 54, "#fff")}<div style="height:16px"></div>{hook("¿Y óptimos?", 112, "#fff")}</div>', 'top:272px')
     return doc(bg, t)
 def q2():
@@ -26,15 +29,17 @@ def q2():
     t = blk(f'<div id="tit">{conn("Normal quiere decir", 56, "#fff")}<div style="height:18px"></div>{hook("frecuente.", 172, "#CAD3DD")}{sp("El rango del laboratorio suele reunir al 95 % central de una población. No dice que ese valor sea el mejor para ti [1].", "#fff", 34, 76, 880)}</div>', 'top:540px')
     return doc(bg, t + refx(REF))
 def q3():
-    im = put(Image.open(CI+'cientificas/ia-globulo-rojo-corte-hemoglobina.jpg').convert('RGB'), (0.5, 0.4))
-    a = arr(im); dy = 640; a = np.concatenate([np.ones((dy, W, 3)), a[:H-dy]], 0); bg = out(a)
-    t = blk(f'<div id="tit"><div style="display:flex;align-items:baseline;gap:20px">{conn("De 17 a", 70, NV)}{hook("13.", 230, NV)}</div>{sp("Una hemoglobina de 13 g/dL en un hombre cabe en el rango. Si antes tenía 17, algo cambió [1].", NV, 34, 40, 760)}</div>', 'top:190px')
-    r = f'<div style="position:absolute;left:{m}px;right:{m}px;top:670px;{R.POP}font-weight:400;font-size:25px;line-height:1.34;color:{NV}">{REF}</div>'
-    return doc(bg, t + r, False, 'navy')
+    src = Image.open('/home/user/lci-brand-system/feed-2026/fotos/pacientes/Gemini_Generated_Image_qg402aqg402aqg40.jpg').convert('RGB'); k = 0.72; r = max(W / src.width, H / src.height) * k
+    sm = np.asarray(src.resize((round(src.width*r), round(src.height*r)), Image.LANCZOS)).astype(float)
+    fade = np.clip(np.arange(sm.shape[1]) / 170.0, 0, 1)[None, :, None]; sm = 255 - (255 - sm) * fade       # el borde izquierdo se funde en el blanco
+    can = np.ones((H, W, 3)) * 255; xo = 220 + W - sm.shape[1]; sw = sm[:H - 350, :W - xo]; can[350:350 + sw.shape[0], xo:xo + sw.shape[1]] = sw; bg = out(can / 255.)
+    t = blk(f'<div id="tit"><div style="display:flex;align-items:baseline;gap:20px">{conn("De 17 a", 70, NV)}{hook("13.", 230, NV)}</div>{sp("Una hemoglobina de 13 g/dL en un hombre cabe en el rango. Si antes tenía 17, algo cambió [1].", NV, 34, 40, 520)}</div>', 'top:190px')
+    r2 = f'<div style="position:absolute;left:{m}px;width:450px;top:950px;{R.POP}font-weight:400;font-size:25px;line-height:1.34;color:{NV}">{REF}</div>'
+    return doc(bg, t + r2, True, 'navy')
 def q4():
     im = put(Image.open(GE+'NC-wearable-muneca.jpg').convert('RGB'), (0.5, 0.5))
-    a = arr(im); a = sh(a, .55, .82, .72, (20, 27, 38)); a = sh(a, .0, .20, .35, (20, 27, 38), up=True); bg = out(a)
-    t = blk(f'<div id="tit">{conn("Compárate", 58, "#fff")}<div style="height:16px"></div>{hook("contigo.", 190, "#fff")}{sp("Guarda tus exámenes viejos y llévalos a tu próxima consulta.", "#fff", 36, 40, 880)}</div>', 'top:780px')
+    a = arr(im); a = sh(a, .0, .46, .55, (20, 27, 38), up=True); a = sh(a, .86, 1.0, .35, (20, 27, 38)); bg = out(a)
+    t = blk(f'<div id="tit">{conn("Compárate", 54, "#fff")}<div style="height:14px"></div>{hook("contigo.", 140, "#fff")}{sp("Guarda tus exámenes viejos y llévalos a tu próxima consulta.", "#fff", 34, 40, 400)}</div>', 'top:290px')
     return doc(bg, t)
 REF8 = '[1] Califf RM. Exp Biol Med (Maywood). 2018;243(3):213-21. doi:10.1177/1535370217750088'
 def w1():
@@ -43,12 +48,12 @@ def w1():
     t = blk(f'<div id="tit">{hook("Biomarcador", 132, "#fff")}{sp("Una característica del cuerpo que se mide y sirve como señal: de cómo funciona, de una enfermedad o de la respuesta a un tratamiento [1].", "#fff", 34, 40, 880)}</div>', 'top:276px')
     return doc(bg, t + refx(REF8, '#fff', 196).replace(f'bottom:196px', 'top:690px'))
 def w2():
-    im = put(dec(R.tratar(CI+'dra-carolina/atendiendo/consulta-tablet.jpg', 'frio')), (0.5, 0.5))
-    a = shift(im, 60); a = sh(a, .0, .40, .92, NAVY, up=True); a = sh(a, .52, .74, .88, NAVY); bg = out(a)
-    t = blk(f'<div id="tit">{conn("Un número solo", 58, "#fff")}<div style="height:14px"></div>{hook("no es una respuesta.", 84, "#fff")}</div>', 'top:270px')
-    p = f'<div style="position:absolute;left:{m}px;right:{m}px;bottom:330px;{R.POP}font-weight:300;font-size:34px;line-height:1.36;color:#fff;text-wrap:balance">Un biomarcador puede diagnosticar, avisar un riesgo o mostrar si un tratamiento funciona. Antes de pedirlo, hay que saber para cuál de las tres [1].</div>'
-    return doc(bg, t + p + refx(REF8, '#fff', 196))
-SL = {'4/01': q1, '4/02': q2, '4/03': q3, '4/04': q4, '8/01': w1, '8/02': w2}
+    im = put(Image.open('/home/user/lci-brand-system/feed-2026/fotos/pacientes/Gemini_Generated_Image_7lixfs7lixfs7lix (1).jpg').convert('RGB'), (0.5, 0.5))
+    a = sh(arr(im), .52, .84, .88, NAVY); a = sh(a, .0, .24, .84, NAVY, up=True); bg = out(a)
+    t = blk(f'<div id="tit">{conn("Un número solo", 50, "#fff")}<div style="height:14px"></div>{hook("no es una respuesta.", 84, "#fff")}</div>', 'top:755px')
+    p = f'<div style="position:absolute;left:{m}px;right:{m}px;top:940px;{R.POP}font-weight:300;font-size:34px;line-height:1.36;color:#fff;text-wrap:balance">Un biomarcador puede diagnosticar, avisar un riesgo o mostrar si un tratamiento funciona. Antes de pedirlo, hay que saber para cuál de las tres [1].</div>'
+    return doc(bg, t + p + refx(REF8, '#fff', 160))
+SL = {'4/01': q1, '4/03': q3, '4/04': q4, '8/02': w2}
 async def main2():
     async with async_playwright() as p:
         import _navegador; b = await _navegador.lanzar(p); pg = await b.new_page(viewport={'width': W, 'height': H})
