@@ -15,7 +15,7 @@ CFG = {
  ('31-dic',5): dict(conn=[('¿Cuál es',None,96,W_)], hook=('la tuya?',None,C_), dy=-40),
  ('03-ene',1): dict(conn=[('¿Con qué sales',None,96,W_),('de una primera',None,96,W_)], hook=('valoración?',140,C_), dy=-110),
  ('03-ene',2): dict(conn=[('Una lectura',None,96,W_)], hook=('de tu historia.',118,A_), dy=-50),
- ('03-ene',3): dict(conn=[('Un plan',None,84,W_)], hook=('por escrito.',None,W_), dy=-30),
+ ('03-ene',3): dict(conn=[('Un plan',None,72,W_)], hook=('por escrito.',None,W_), k=1.0),
  ('03-ene',4): dict(conn=[('Exámenes',None,96,W_)], hook=('con propósito.',128,A_), dy=-40),
  ('03-ene',5): dict(conn=[('Tu primera valoración',['Tu primera','valoración'],96,W_)], hook=('te espera.',None,C_), dy=-60),
 }

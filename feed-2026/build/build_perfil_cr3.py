@@ -66,7 +66,7 @@ def cover10():
     fs = 160
     blk = (f'<div style="{R.POP}font-weight:300;font-size:96px;line-height:1.0;color:#fff">Por qué fundé</div>'
            f'<div style="{M.it_css("hero_oscuro",fs,HC())}line-height:1;margin-top:22px;white-space:nowrap">mi clínica.</div>')
-    body = (R._veil("linear-gradient(0deg,rgba(14,22,38,.92) 0%,rgba(14,22,38,.78) 34%,rgba(14,22,38,0) 54%)") + R._logo("principal", "blanco", "tl")
+    body = (R._veil("linear-gradient(180deg,rgba(14,22,38,.74) 0%,rgba(14,22,38,.46) 13%,rgba(14,22,38,0) 26%),linear-gradient(0deg,rgba(14,22,38,.92) 0%,rgba(14,22,38,.78) 34%,rgba(14,22,38,0) 54%)") + R._logo("principal", "blanco", "tl")
             + f'<div style="position:absolute;left:{m}px;right:{m}px;top:690px">{blk}</div>' + R._pill())
     return R._doc(body, M.foto(R.tratar(CARP, 'natural'), None))
 W7 = BANK + 'lifestyle/'
@@ -85,7 +85,7 @@ POST4 = [
  lambda: L('Quería', 'comprobarlo.', 'Medicina funcional que se pudiera medir, no solo creer.', B(BANK + 'clinica/pasillo-luces-doradas.jpg', 'azul', None, 6), al='left', y=.30, cap=150, bw=48,
            veil="linear-gradient(90deg,rgba(14,18,26,.9),rgba(14,18,26,.72) 70%,rgba(14,18,26,.5))"),
  lambda: L('Ciencia, rigor y', 'tiempo para ti.', '', B(BANK + 'clinica-real/real-recepcion-logo.jpg', 'claro', None, 16), light=True, al='left', y=.34, barra=True, cap=130),
- lambda: L('Evidencia sin<br>individualidad<br>biológica', 'no alcanza<br>la excelencia.', '', B(BANK + 'clinica-real/real-sala-espera-amplia.jpg', 'azul', None, 8), al='left', y=.20, hs=128,
+ lambda: L('Evidencia sin<br>individualidad<br>biológica', 'no alcanza<br>la excelencia.', '', B(BANK + 'clinica-real/real-sala-espera-amplia.jpg', 'azul', None, 8), al='left', y=.265, hs=128,
            veil="linear-gradient(90deg,rgba(14,18,26,.9),rgba(14,18,26,.75) 70%,rgba(14,18,26,.55))"),
 ]
 HOOKC = {('07-ene', 1): '#FFFFFF', ('07-ene', 2): '#CAD3DD', ('07-ene', 4): '#AFCAE4', ('07-ene', 5): '#FFFFFF', ('10-ene', 1): '#CAD3DD', ('10-ene', 2): '#FFFFFF', ('10-ene', 4): '#AFCAE4'}
