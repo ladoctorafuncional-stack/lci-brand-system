@@ -657,7 +657,7 @@ def t_story(eyebrow_txt, head_spans, sub=None, cta_pill=True, fondo=None, format
     rows.append(pilldiv)
     pt = 250 if (logo_top and formato == 'story') else 108   # HISTORIA §17: logo desde y=250; la barra de contacto termina a ~109 px del borde (y=1811)
     col=('<div style="display:flex;flex-direction:column;height:100%;box-sizing:border-box;'
-         'padding:%dpx 108px 109px;">'%pt+''.join(rows)+'</div>')
+         'padding:'+str(pt)+'px 108px 109px;">'+''.join(rows)+'</div>')
     html=lienzo(formato, col, fondo=fondo, theme=theme)
     # Interlineado del titular FIJO: la itálica Mencken Head no debe agrandar su línea (la Dra.: «Los exosomas
     # muy alejado de son mensajeros»). Acento itálico fuera del dorado. Subhead grande y legible.
