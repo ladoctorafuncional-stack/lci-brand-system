@@ -184,6 +184,19 @@ async def _audit_async(html, out_png, pg):
             fallos.append(f"F5 interlineado desigual «{c[0][4]['t'][:18]}…»: aires de tinta {[round(g) for g in gaps]} px")
             marcas.append((min(z[2] for z in c), c[0][0], max(z[3] for z in c)-min(z[2] for z in c), c[-1][1]-c[0][0]))
 
+    # F10 — correcciones 23-28 dic (la Dra.): (a) aire de tinta entre renglones de un título ≤ 0,30 × el cuerpo menor (+8 px);
+    # (b) del logo al primer texto, como mínimo la altura del logo.
+    tit = sorted([t for t in info['texts'] if not t['pill'] and t['rol'] not in ('ref', 'pie') and t['fs']/k >= 60], key=lambda t: t['it'])
+    for a_, b_ in zip(tit, tit[1:]):
+        if min(a_['x']+a_['w'], b_['x']+b_['w']) - max(a_['x'], b_['x']) > 4:
+            g = b_['it'] - a_['ib']; lim = 0.30*min(a_['fs'], b_['fs']) + 8*k
+            if -2 < g < 1.2*max(a_['fs'], b_['fs']) and g > lim:
+                fallos.append(f"F10 renglones del título separados de más: «{a_['t'][:16]}» / «{b_['t'][:16]}» aire {g/k:.0f}px > {lim/k:.0f}px (0,30 × cuerpo menor)")
+    for lg in info.get('logos', []):
+        bajo = [t for t in info['texts'] if not t['pill'] and t['it'] >= lg['y']+lg['h']-2]
+        if bajo:
+            t0 = min(bajo, key=lambda t: t['it']); g = t0['it'] - (lg['y']+lg['h'])
+            if g < lg['h']: fallos.append(f"F10 logo {lg['kind']} muy cerca del texto «{t0['t'][:18]}»: {g/k:.0f}px < alto del logo ({lg['h']/k:.0f}px)")
     # F6 — aprovechamiento (aviso)
     main = [z for z in lines if z[4]['fs']/k >= 24]
     if main:
