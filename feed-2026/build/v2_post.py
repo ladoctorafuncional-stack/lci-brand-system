@@ -46,7 +46,7 @@ JS = r'''(cfg)=>{
    if(!(cfg.conn||[]).some(c=>t.indexOf(c[0].slice(0,6))>=0) && fs>=28 && fs<=56 && fs<hookSz*0.6 && !el.dataset.ok){el.style.fontSize=Math.min(Math.round(fs*(cfg.k||1.2)),56)+'px'; el.dataset.ok=1}
  }
  // 4) desplazar el bloque principal
- if(cfg.supdy){const n=walker().find(x=>x.textContent.indexOf('Te explico')>=0); if(n){n.parentElement.style.position='relative'; n.parentElement.style.top=cfg.supdy+'px';}}
+ if(cfg.supdy){const n=walker().find(x=>x.textContent.indexOf(cfg.supt||'Te explico')>=0); if(n){let e=n.parentElement; const abs=(x)=>getComputedStyle(x).position==='absolute'; let t=abs(e)?e:(abs(e.parentElement)&&e.parentElement.children.length===1?e.parentElement:null); if(t){t.style.top=(parseFloat(getComputedStyle(t).top)+cfg.supdy)+'px';} else {e.style.position='relative'; e.style.top=cfg.supdy+'px';}}}
  if(cfg.top!=null){const n=walker().find(x=>x.textContent.indexOf(((cfg.conn||[[cfg.hook&&cfg.hook[0]]])[0][0]))>=0); if(n){let a=n.parentElement; while(a&&a!==L&&getComputedStyle(a).position!=='absolute')a=a.parentElement; if(a&&a!==L){a.style.top=cfg.top+'px'; a.style.bottom='auto';}}}
  if(cfg.dy){const n=walker().find(x=>x.textContent.indexOf(((cfg.conn||[[cfg.hook&&cfg.hook[0]]])[0][0]))>=0); if(n){let a=n.parentElement; while(a&&a!==L&&getComputedStyle(a).position!=='absolute')a=a.parentElement; if(a&&a!==L){const cs=getComputedStyle(a); if(cs.top!=='auto'&&cs.bottom==='auto'||a.style.top) a.style.top=(parseFloat(cs.top)+cfg.dy)+'px'; else a.style.bottom=(parseFloat(cs.bottom)-cfg.dy)+'px';}}}
  return 1}'''
@@ -78,11 +78,14 @@ MED = {
 }
 _aj = AJUSTE
 async def AJUSTE(pg,nom,i):
+    import os
+    if os.environ.get('V1B') and (nom,i)==('29-dic',1):
+        MED[(nom,i)]=(['Antes de pedirte','exámenes,'],'quiero entender')
     await _aj(pg,nom,i)
     if (nom,i) in MED:
         l,b = MED[(nom,i)]
         js = open('/home/user/lci-brand-system/feed-2026/build/medir_tit.js').read()
-        r = await pg.evaluate('('+js+')('+json.dumps(l)+','+json.dumps(b)+',22,40)')
+        r = await pg.evaluate('('+js+')('+json.dumps(l)+','+json.dumps(b)+',22,'+str(18 if (os.environ.get('V1B') and (nom,i)==('29-dic',1)) else 40)+')')
         print(nom,i,r)
 
 

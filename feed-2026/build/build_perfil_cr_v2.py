@@ -79,7 +79,7 @@ async def main():
             except Exception: await pg.wait_for_timeout(600)
             await pg.wait_for_timeout(150)
             await AJUSTE(pg,'29-dic',i)
-            await pg.locator('#lienzo').screenshot(path=f'{OUT}0{i}.png')
+            await pg.locator('#lienzo').screenshot(path=f'{OUT}0{i}'+os.environ.get('SUF','')+'.png')
         await b.close()
 sys.path.insert(0,A)
 asyncio.run(main())
