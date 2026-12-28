@@ -45,3 +45,9 @@ Se leen antes de diseñar, junto con `REGLAS-10-OCT-2026.md` y el bloque «Antes
 ## Historias
 - Logo en una esquina superior, desde y=250, nunca sobre el texto.
 - Foto completa con texto encima: ni mitad y mitad, ni portadas inclinadas «como revista».
+
+## 12. Fotos claras y con su color; foto a los cuatro bordes; remates de texto (28-dic, Encargo 4)
+- **Fotos más claras y con su color**, no casi en blanco y negro ni todo oscuro: el degradado oscuro va solo bajo el texto, nunca como bloque. Alternar piezas claras y oscuras.
+- **La foto llega a los cuatro bordes**, sin franjas ni bloque liso arriba (una foto con barras o relleno propio no sirve: se cambia por otra).
+- **Ningún [n] ni palabra sola en el último renglón del párrafo**; si ocurre, se reajusta el ancho del bloque. Aire entre titular, párrafo y referencia; la referencia va en zona limpia (sin caer sobre el rojo/objetos ni con sombra).
+- Texto de 30 px o más, bibliografía de 20 px o más (en LAI el piso del auditor es 27 px). No mostrar equipos de la clínica en las piezas de su perfil: una persona o una escena de consulta. Foto que dice otra cosa que el texto (p. ej. letreros «Insulin 1921» en un tema de antiarrítmicos) se cambia.
