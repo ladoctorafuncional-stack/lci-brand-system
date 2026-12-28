@@ -40,6 +40,8 @@ Con poco texto se sube todo un escalón y se mantienen las proporciones; nunca s
 Si una pieza tiene poco texto, se usa el espacio. Se suben 1 o 2 tamaños manteniendo la jerarquía, o se suma un recuadro, una tarjeta u otro elemento. Nunca deben quedar textos pequeños con espacio vacío alrededor (02, 03, 07, 08).
 
 ## 3. Interlineado de bloque: aire de tinta igual arriba y abajo
+> ⛔ REEMPLAZADA (28-dic-2026) por la REGLA ÚNICA DE ESPACIADO de SKILL.md (23 / 42 / 14 px): no aplicar las medidas de este apartado a posts ni carruseles. (Punto 3 reemplazado.)
+
 Un bloque de líneas de distinto tamaño, como «Even after adjusting for BMI / up to 2× / the risk of death…», es **un solo bloque**. El aire entre la tinta de cada línea y la siguiente, de los descendentes de la de arriba a los ascendentes de la de abajo, es **el mismo** en todo el bloque. Nunca un aire enorme arriba y una línea montada abajo (11, el «ERROR gigante»).
 
 En el motor se resuelve con `data-pila="0.30"` en el contenedor; el JS iguala los aires a 0.30 × el cuerpo más pequeño.

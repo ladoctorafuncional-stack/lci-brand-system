@@ -1,5 +1,7 @@
 # INTERLINEADO BLINDADO LCI (regla dura, oct 2026) — piezas, brochures, documentos, presentaciones
 
+> ⛔ REEMPLAZADA (28-dic-2026) por la REGLA ÚNICA DE ESPACIADO de SKILL.md (23 / 42 / 14 px): no aplicar las medidas de este apartado a posts ni carruseles. Sigue vigente para documentos, brochures y presentaciones.
+
 La Dra. lo pidió explícitamente: los textos no pueden quedar "ni muy separados ni muy cerca". Estas son las
 medidas de las piezas APROBADAS (`INTERLINEADO-ejemplos-aprobados.jpg`: Exosomes, What is social jet lag?,
 Word of the day / Inflammaging, Timeline of creatine, Dr. Carolina Rodríguez Morales, Thousand supplements),

@@ -19,7 +19,7 @@ Se leen antes de diseñar, junto con `REGLAS-10-OCT-2026.md` y el bloque «Antes
 # Correcciones de la Dra. Carolina · 23 al 28 dic 2026 (regla dura; si choca con una vieja, vale esta)
 
 ## Todas las marcas
-- **Renglones de un título juntos:** aire de tinta = 0,30 × el cuerpo menor del bloque (REGLAS-10-OCT, punto 3). `titulo2()` ya no puede sumar 30–50 px fijos. **Lo comprueba el auditor (F10).**
+- ⛔ **REEMPLAZADA por la REGLA ÚNICA DE ESPACIADO de SKILL.md (23 px entre renglones, 42 al párrafo, 14 entre renglones del párrafo).** ~~Renglones de un título juntos: aire de tinta = 0,30 × el cuerpo menor del bloque (REGLAS-10-OCT, punto 3).~~ `titulo2()` ya no puede sumar 30–50 px fijos. **Lo comprueba el auditor (F10).**
 - **Del logo al título, como mínimo la altura del logo (o del escudo).** **Lo comprueba el auditor (F10).**
 - El texto va cerca de su título y lejos del logo.
 - Ninguna palabra suelta ni descentrada en su cápsula o franja: mismo aire arriba y abajo.
@@ -72,6 +72,6 @@ Se leen antes de diseñar, junto con `REGLAS-10-OCT-2026.md` y el bloque «Antes
 ## 16. Títulos de carrusel: artículo + palabra gancho en UNA línea, todo en Mencken (28-dic, PLAN ES v5)
 - El artículo y la palabra gancho van en una sola línea y en Mencken itálica («El péptido», «La rutina», «La dieta»); el conector queda en Poppins light debajo, pegado al énfasis y lejos del logo. Con resaltado (M.barra) el texto va navy sobre #CAD3DD, con la tinta alineada con el renglón de arriba.
 - Cuando la línea debe medir lo mismo que antes la palabra sola, se mide la TINTA (canvas actualBoundingBox) y se calcula el cuerpo; no se estima a ojo.
-- Espaciados medidos en px de tinta, chequeo OBLIGATORIO del auditor (F10 + F12; el auditor guarda la tabla en `auditar_pieza.MEDIDAS`): (a) logo→título ≥ alto del logo; (b) entre renglones ≤ 0,30 × cuerpo menor + 8 px, parejo (con resaltado se mide desde el borde de la barra, aire ≥ 16 px); (c) título→párrafo claramente mayor que (b) (≥ máx(36 px; 1,5 × b)); (d) párrafo→referencia/pie ≥ 36 px. Si una falla, la lámina no se entrega.
+- ⛔ Las medidas (b), (c) y (d) de esta viñeta quedan REEMPLAZADAS por la REGLA ÚNICA DE ESPACIADO de SKILL.md (23 / 42 / 14 px); solo sigue vigente (a). Texto original: Espaciados medidos en px de tinta, chequeo OBLIGATORIO del auditor (F10 + F12; el auditor guarda la tabla en `auditar_pieza.MEDIDAS`): (a) logo→título ≥ alto del logo; (b) entre renglones ≤ 0,30 × cuerpo menor + 8 px, parejo (con resaltado se mide desde el borde de la barra, aire ≥ 16 px); (c) título→párrafo claramente mayor que (b) (≥ máx(36 px; 1,5 × b)); (d) párrafo→referencia/pie ≥ 36 px. Si una falla, la lámina no se entrega.
 - El HTML que se audita es el ya ajustado (después de medir y corregir espaciados), no el de partida.
 - caras.py descarta cajas grandes que contienen otra detección mucho menor (falso positivo de torso/hombro).

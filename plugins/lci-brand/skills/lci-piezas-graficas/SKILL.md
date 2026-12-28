@@ -5,8 +5,21 @@ description: "Motor de DISEÑO GRÁFICO y diagramación del Longevity Clinical I
 
 # LCI — Piezas Gráficas (clon de Diana Paola Londoño)
 
+## ⭐⭐⭐ REGLA ÚNICA DE ESPACIADO — posts y carruseles de la clínica y de su perfil (28-dic-2026, medida en piezas aprobadas por la Dra.)
+Medida en TINTA a 1080 px (del borde inferior de la tinta —descendentes incluidos— al borde superior de la siguiente tinta) en las piezas que ella aprobó: «Individualidad biológica», «Este año, mide una cosa.», «Por qué fundé mi clínica» 01 y 02 (perfil). Todas dan lo mismo:
+| Qué | Medida de tinta | Tolerancia |
+|---|---|---|
+| Entre renglones del título, conector incluido (también con resaltado y con palabra gancho de otro tamaño) | **23 px** | ±3 (20–26) |
+| Último renglón del título → primer renglón del párrafo | **42 px** | ±4 (38–46) |
+| Entre renglones del párrafo | **14 px** | ±4 (10–18) |
+| Logo → primer renglón del título | mínimo **el alto del logo** | sin máximo fijo |
+- Se mide siempre en el render (PNG o `auditar_pieza.MEDIDAS`), nunca a ojo ni con line-height. Se comprueba también desde la LÍNEA BASE: una «g», «p» o «y» no puede esconder un hueco (el aire desde la base de la línea de arriba no puede superar el de tinta más el descendente).
+- Esta regla es la ÚNICA para posts y carruseles de la clínica (ES/EN) y de su perfil (Carolina Rodríguez MD). Documentos, brochures e historias tienen sus propias reglas.
+- El auditor la BLOQUEA (F10 + F12 + F13): títulos de dos o más renglones con conector de cualquier tamaño, con mínimo y máximo. Ninguna pieza se entrega a la Dra. sin pasarla.
+- Con resaltado (M.barra), el aire de 23 px se mide en tinta entre los textos; la barra además deja ≥ 16 px a la tinta vecina (F9).
+
 ## ⭐⭐ CORRECCIONES DE LA DRA. 28-dic-2026 (manda sobre lo anterior si choca)
-Leer `references/CORRECCIONES-28-DIC-2026.md` (incluye las del 23 al 28; el auditor ya bloquea el aire entre renglones y la distancia logo–título, F10): logo de historia en esquina superior con márgenes (nunca en el centro ni sobre el texto), foto a sangre sin panel a media pieza (`mitad` no se usa en historias), sin portadas inclinadas «como revista», renglones de titular juntos y parejos (22 px de aire de tinta), menos degradados.
+Leer `references/CORRECCIONES-28-DIC-2026.md` (incluye las del 23 al 28; el auditor ya bloquea el aire entre renglones y la distancia logo–título, F10): logo de historia en esquina superior con márgenes (nunca en el centro ni sobre el texto), foto a sangre sin panel a media pieza (`mitad` no se usa en historias), sin portadas inclinadas «como revista», renglones de titular juntos y parejos (⛔ medida reemplazada: ver REGLA ÚNICA DE ESPACIADO, 23 px), menos degradados.
 
 ## ⭐ PIEZAS ES GEMELAS DE UNA EN + FOTOS FUENTE (la Dra., 25-oct-2026 — «errores de principiante» que NO se repiten)
 Al producir la versión ES de una pieza EN ya aprobada, el español es más largo y descuadra la pieza; **que el EN pase NO garantiza el ES**. Mirar el PNG de CADA pieza ES contra el original de Paola (`references/estandar-visual-2026/posts/NN-*.jpg`) antes de entregar o subir. Reglas duras:
@@ -66,6 +79,7 @@ motivos firma de Paola. La doctrina de marca completa está en
 tipografía, logo o foto.
 
 ## REGLA INQUEBRANTABLE — aire homogéneo entre las líneas de un titular (24-dic-2026, la Dra.)
+⛔ REEMPLAZADA (28-dic-2026) por la REGLA ÚNICA DE ESPACIADO de SKILL.md (23 / 42 / 14 px): no aplicar las medidas de este apartado a posts ni carruseles. (Sigue vigente solo la idea de aire parejo; las cifras ≈ 20–24 px y 22 px son las reemplazadas.)
 En todo bloque de titular de varias líneas con tamaños distintos (línea pequeña + gancho gigante + línea pequeña…), el aire de TINTA entre líneas consecutivas es el MISMO en todo el bloque: ni una línea pegada a la de arriba ni otra alejada. Se mide en el render (bandas de tinta, de borde inferior de una línea a borde superior de la siguiente, incluidos ascendentes/descendentes) y se ajusta con márgenes hasta igualarlas (≈ 20–24 px en post 1080×1350, diferencia máx. 3 px). Aplica también al hueco entre el último renglón del titular y el cuerpo. Caso aprobado: «Back to / training, / with a personalized / plan.» (NB-recuperación EN, 22 px entre las cuatro). Las líneas «ajustadas al ancho» del gancho se escalan por JS (`document.fonts.ready`) y se mide después de ese ajuste.
 
 ## REGLA INQUEBRANTABLE — interlineado con resaltado (10-oct-2026)
@@ -203,7 +217,7 @@ Estos criterios los exigió la Dra. y son mandatorios; no basta ejecutar, hay qu
     de arriba tiene descendentes (p, g, y, paréntesis…), separar con `M.aire_desc(palabra, fs)` para que no toque la
     barra (caso 'Lp(a)').
 
-12. **INTERLINEADO BLINDADO (regla dura oct-2026):** leer `references/estandar-visual-2026/INTERLINEADO-BLINDADO.md` y
+12. ⛔ **REEMPLAZADA para posts y carruseles por la REGLA ÚNICA DE ESPACIADO (28-dic-2026; sigue vigente para documentos).** **INTERLINEADO BLINDADO (regla dura oct-2026):** leer `references/estandar-visual-2026/INTERLINEADO-BLINDADO.md` y
     ver `INTERLINEADO-ejemplos-aprobados.jpg`. Titular display: line-height 1.0 y 0 de margen entre sus líneas;
     eyebrow/estrella/sub-barra PEGADOS a su titular (0.06–0.25 × fs titular); párrafos Poppins 1.32 (itálica) – 1.40
     (recta); aire ENTRE bloques 1.2–1.5 × cuerpo (con filete: 1.2 arriba / 0.9 abajo). Siempre con `M.ritmo(fs_tit, fs_cuerpo)`,
@@ -368,7 +382,7 @@ En fotos de LCI y de la Dra. Carolina las personas se ven SERIAS, ELEGANTES y AS
 - **Historias: aire entre bloques** (Dra., 10-oct-2026, «los textos demasiado pegados»): en story (H>1500) `r_centrado` usa pila 0.95 × cuerpo menor, interlineado 1.16 en la línea serif y 1.5 en la nota. Si una foto tiene un elemento importante (ala, plato, cara), se desplaza la foto (extender cielo/mesa arriba) antes que montar texto encima.
 - **Cápsula de contacto en historias** (Dra., 11-oct-2026): 1 cm más abajo → top = H − 190 (antes H − 310); referencias a 210 px del borde. Mismo criterio en LAI (handle a H − 165).
 
-- **`r_circulos` — título y aire (Dra., 25-dic-2026, «no me gusta cómo se ve ese título ahí; ya te lo había dicho»):** el titular nunca va pegado al logo — ≥ 50 px bajo el wordmark (top .197 H, 64 px) y ≥ 50 px sobre el círculo. Con refs (compact) el círculo blanco queda ≥ 30 px sobre la bibliografía. Si el logo va a la derecha, progreso y sección pasan a la izquierda. Aplica a P28-3 y P41-3 (EN+ES).
+- ⛔ La medida «≥ 50 px bajo el wordmark» queda reemplazada por la REGLA ÚNICA (logo→título ≥ alto del logo). **`r_circulos` — título y aire (Dra., 25-dic-2026, «no me gusta cómo se ve ese título ahí; ya te lo había dicho»):** el titular nunca va pegado al logo — ≥ 50 px bajo el wordmark (top .197 H, 64 px) y ≥ 50 px sobre el círculo. Con refs (compact) el círculo blanco queda ≥ 30 px sobre la bibliografía. Si el logo va a la derecha, progreso y sección pasan a la izquierda. Aplica a P28-3 y P41-3 (EN+ES).
 - **`r_circulos` — titular con la jerarquía del repo (Dra., 25-dic-2026, «así no es como se maneja la jerarquización»):** el titular ya NO es Poppins light + palabras en negrita. Es la regla 15: línea 1 Mencken bold navy + línea 2 acento Mencken itálica acero, mismo tamaño (68 px), lh 1.0, vía `titulos_lci.hd(..., v='plain')`. Textos de los círculos a 27 px; el del círculo navy arranca más arriba (−.52 r) para no invadir la intersección.
 
 - (26-dic-2026, la Dra.) MISMAS reglas en ES que en EN, siempre: `r_articulo` compacta y se desplaza para dejar ≥ 40 px sobre la cápsula; `r_derecha` con `top` sube si llega a la cápsula; `r_red` con rótulos alineados al nodo (usar `radio=250` cuando el rótulo es largo) y título ≥ 50 px bajo el logo; viñetas de `r_natural 'linea'` con `vin_fs`/`vin_col` (≥ 31 px, MÁX. 2 líneas por viñeta); al re-renderizar una lámina `r_marco` sobre foto perdida, rellenar toda la zona antigua (no dejar texto fantasma) y NO partir una frase en dos viñetas.
