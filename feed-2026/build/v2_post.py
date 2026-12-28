@@ -3,7 +3,7 @@ import json
 W_,C_,A_ = '#FFFFFF','#CAD3DD','#AFCAE4'
 # (nom,i): conectores [(texto, [líneas] o None, px)], gancho (texto, px o None, color), dy del bloque
 CFG = {
- ('29-dic',1): dict(conn=[('Antes de pedirte',None,96,W_)], hook=('exámenes,',150,C_), dy=10),
+ ('29-dic',1): dict(conn=[('Antes de pedirte',None,72,W_)], hook=('exámenes,',120,C_), top=900, k=1.0),
  ('29-dic',3): dict(hook=None, k=1.0),
  ('29-dic',4): dict(conn=[('Por eso no pido',None,96,W_)], hook=('un paquete.',150,A_), dy=-30),
  ('29-dic',5): dict(hook=('La otra',None,C_), hlh='0.93'),
@@ -14,7 +14,7 @@ CFG = {
  ('31-dic',4): dict(conn=[('03 · ¿En cuánto tiempo',['03 · ¿En cuánto','tiempo'],96,W_)], hook=('veo un cambio?',None,A_), dy=-90),
  ('31-dic',5): dict(conn=[('¿Cuál es',None,96,W_)], hook=('la tuya?',None,C_), dy=-40),
  ('03-ene',1): dict(conn=[('¿Con qué sales',None,96,W_),('de una primera',None,96,W_)], hook=('valoración?',140,C_), dy=-110),
- ('03-ene',2): dict(conn=[('Una lectura',None,96,W_)], hook=('de tu historia.',118,A_), dy=-50),
+ ('03-ene',2): dict(conn=[('Una lectura',None,72,W_)], hook=('de tu historia.',100,A_), top=715, k=1.0, supdy=100),
  ('03-ene',3): dict(conn=[('Un plan',None,72,W_)], hook=('por escrito.',None,W_), k=1.0),
  ('03-ene',4): dict(conn=[('Exámenes',None,96,W_)], hook=('con propósito.',128,A_), dy=-40),
  ('03-ene',5): dict(conn=[('Tu primera valoración',['Tu primera','valoración'],96,W_)], hook=('te espera.',None,C_), dy=-60),
@@ -23,7 +23,7 @@ def POST(nom,i,h): return h
 
 JS = r'''(cfg)=>{
  const L=document.getElementById('lienzo');
- const st=document.createElement('style'); st.textContent='.pill,.pill span{font-size:22px !important}'; document.head.appendChild(st);
+ const st=document.createElement('style'); st.textContent='.pill{font-size:20px !important;gap:12px !important;padding:0 20px !important;white-space:nowrap} .pill span{font-size:20px !important;white-space:nowrap} .pill .wa,.pill .sep{flex:none !important}'; document.head.appendChild(st);
  const walker=()=>{const a=[];const w=document.createTreeWalker(L,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode()){if(n.textContent.trim()&&!/__bfix/.test(n.textContent))a.push(n)}return a};
  const rgb=(c)=>c.match(/\d+/g).map(Number);
  const beige=(c)=>{const [r,g,b]=rgb(c);return (r>200&&g>185&&r-b>=8)||(r>190&&r-b>=40&&g>150)};
@@ -46,6 +46,8 @@ JS = r'''(cfg)=>{
    if(!(cfg.conn||[]).some(c=>t.indexOf(c[0].slice(0,6))>=0) && fs>=28 && fs<=56 && fs<hookSz*0.6 && !el.dataset.ok){el.style.fontSize=Math.min(Math.round(fs*(cfg.k||1.2)),56)+'px'; el.dataset.ok=1}
  }
  // 4) desplazar el bloque principal
+ if(cfg.supdy){const n=walker().find(x=>x.textContent.indexOf('Te explico')>=0); if(n){n.parentElement.style.position='relative'; n.parentElement.style.top=cfg.supdy+'px';}}
+ if(cfg.top!=null){const n=walker().find(x=>x.textContent.indexOf(((cfg.conn||[[cfg.hook&&cfg.hook[0]]])[0][0]))>=0); if(n){let a=n.parentElement; while(a&&a!==L&&getComputedStyle(a).position!=='absolute')a=a.parentElement; if(a&&a!==L){a.style.top=cfg.top+'px'; a.style.bottom='auto';}}}
  if(cfg.dy){const n=walker().find(x=>x.textContent.indexOf(((cfg.conn||[[cfg.hook&&cfg.hook[0]]])[0][0]))>=0); if(n){let a=n.parentElement; while(a&&a!==L&&getComputedStyle(a).position!=='absolute')a=a.parentElement; if(a&&a!==L){const cs=getComputedStyle(a); if(cs.top!=='auto'&&cs.bottom==='auto'||a.style.top) a.style.top=(parseFloat(cs.top)+cfg.dy)+'px'; else a.style.bottom=(parseFloat(cs.bottom)-cfg.dy)+'px';}}}
  return 1}'''
 
@@ -62,7 +64,7 @@ def TR(path, crop=None):
     if crop:
         w, h = im.size; im = im.crop((int(crop[0]*w), int(crop[1]*h), int(crop[2]*w), int(crop[3]*h)))
     a = R._arr(im); L = (0.299*a[..., 0] + 0.587*a[..., 1] + 0.114*a[..., 2])[..., None]
-    a = (0.42*a + 0.58*L) * np.array([0.90, 0.98, 1.12]); a = np.clip(a ** 0.78 * 1.04, 0, 1)
+    a = (0.40*a + 0.60*L) * np.array([0.86, 0.97, 1.15]); a = np.clip(a ** 0.78 * 1.04, 0, 1)
     im2 = R._img(a); b = io.BytesIO(); im2.save(b, 'JPEG', quality=90); return 'data:image/jpeg;base64,' + base64.b64encode(b.getvalue()).decode()
 
 MED = {
@@ -71,7 +73,7 @@ MED = {
  ('31-dic',1):(['Las','tres preguntas'],'que más me hicieron'), ('31-dic',2):(['01 · ¿Los péptidos','son seguros?'],'Depende del'),
  ('31-dic',3):(['02 · ¿Qué examen','me hago primero?'],'No hay uno'), ('31-dic',4):(['03 · ¿En cuánto','tiempo','veo un cambio?'],'Lo que se siente'),
  ('31-dic',5):(['¿Cuál es','la tuya?'],'Mándame'), ('03-ene',1):(['¿Con qué sales','de una primera','valoración?'],'Lo que te llevas'),
- ('03-ene',2):(['Una lectura','de tu historia.'],'Te explico'), ('03-ene',3):(['Un plan','por escrito.'],''),
+ ('03-ene',2):(['Una lectura','de tu historia.'],''), ('03-ene',3):(['Un plan','por escrito.'],''),
  ('03-ene',4):(['Exámenes','con propósito.'],'Cada orden'), ('03-ene',5):(['Tu primera','valoración','te espera.'],'Escribe VALORACI'),
 }
 _aj = AJUSTE
@@ -82,3 +84,19 @@ async def AJUSTE(pg,nom,i):
         js = open('/home/user/lci-brand-system/feed-2026/build/medir_tit.js').read()
         r = await pg.evaluate('('+js+')('+json.dumps(l)+','+json.dumps(b)+',22,40)')
         print(nom,i,r)
+
+
+def TRB(path, crop=None, y0=0.55, y1=1.0, fuerza=0.45, claro=True):
+    """tinte azul-gris + rampa suave de oscurecimiento vertical (y0→y1) hecha EN la foto, para que el titular se lea sobre prendas blancas"""
+    import io, base64, numpy as np
+    from PIL import Image
+    import recetas_feed as R
+    im = Image.open(path).convert('RGB')
+    if crop:
+        w, h = im.size; im = im.crop((int(crop[0]*w), int(crop[1]*h), int(crop[2]*w), int(crop[3]*h)))
+    a = R._arr(im); L = (0.299*a[..., 0] + 0.587*a[..., 1] + 0.114*a[..., 2])[..., None]
+    mix = 0.38 if claro else 0.0
+    a = (mix*a + (1-mix)*L) * (np.array([0.86, 0.97, 1.15]) if claro else np.array([0.90, 0.98, 1.13])); a = np.clip(a ** (0.78 if claro else 1.0) * 1.04, 0, 1)
+    h = a.shape[0]; y = np.linspace(0, 1, h)[:, None, None]; t = np.clip((y - y0) / max(1e-6, y1 - y0), 0, 1); t = t*t*(3-2*t)
+    a = a * (1 - fuerza * t) * (1 - 0.0)
+    im2 = R._img(a); b = io.BytesIO(); im2.save(b, 'JPEG', quality=90); return 'data:image/jpeg;base64,' + base64.b64encode(b.getvalue()).decode()

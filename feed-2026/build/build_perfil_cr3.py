@@ -109,6 +109,10 @@ async def main():
                 try: await pg.wait_for_function('window.__lci_listo===true', timeout=6000)
                 except Exception: await pg.wait_for_timeout(600)
                 await pg.wait_for_timeout(150)
+                if (nom, i) == ('10-ene', 1):
+                    g = (await pg.evaluate('(' + open('/home/user/lci-brand-system/feed-2026/build/medir_tit.js').read() + ')(["Por qué fundé","mi clínica."],"",0,null)'))['gaps'][0]
+                    await pg.evaluate('(d)=>{const w=document.createTreeWalker(document.getElementById("lienzo"),NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode()){if(n.textContent.indexOf("Por qué fundé")>=0){n.parentElement.style.position="relative";n.parentElement.style.top=d+"px";}}}', g - 22)
+                    print('10-ene 1 gap tinta antes', g, 'despues', (await pg.evaluate('(' + open('/home/user/lci-brand-system/feed-2026/build/medir_tit.js').read() + ')(["Por qué fundé","mi clínica."],"",0,null)'))['gaps'])
                 if i in AJX: print(nom, i, await pg.evaluate('(' + open('/home/user/lci-brand-system/feed-2026/build/medir_tit.js').read() + ')(' + json.dumps(AJX[i][0]) + ',' + json.dumps(AJX[i][1]) + ',22,40)'))
                 await pg.locator('#lienzo').screenshot(path=f'{BASE}{nom}/0{i}.png'); print(nom, i, 'ok')
         await b.close()
