@@ -3,11 +3,12 @@
 Se leen antes de diseñar, junto con `REGLAS-10-OCT-2026.md` y el bloque «Antes de diseñar». Si chocan con algo anterior, manda esta.
 
 1. **Historias: el logo va en una esquina superior**, con sus márgenes (108 px del lado, desde y=250), sobre una zona limpia y con aire hasta el titular. Nunca en la mitad de la pieza ni encima del texto.
-2. **Historias: foto completa (a sangre), sin partirla** con un panel en la otra mitad. Reemplaza lo que permitía «panel de vidrio a media pieza» como soporte de historias: en historias, el soporte se resuelve con tarjeta, blur, línea, velo suave o texto directo sobre la zona limpia de la foto.
+2. **Historias: foto completa (a sangre), sin partirla** con un panel en la otra mitad. Reemplaza lo que permitía «panel de vidrio a media pieza» como soporte de historias: en historias el texto va directo sobre la zona limpia de la foto, con un velo suave si hace falta; sin recuadro, tarjeta ni blur.
 3. **Nada de portada del post o del libro inclinada sobre un fondo, «como una revista».** Si hay que mostrar el libro o el producto, va dentro de una composición fotográfica real, no pegado e inclinado.
 4. **Titulares con los renglones juntos y parejos** (aire de tinta igual entre renglones; la pregunta y su gancho forman un solo bloque), sin separarlos de más.
 5. **Academia (LAI): menos fondos en degradado.** Foto a sangre con el texto encima; el degradado queda como excepción.
-6. Cada corrección nueva de la Dra. se agrega aquí el mismo día.
+6. **Estilo de fotografía de Longevity (28-dic, historias):** «Acuérdate cómo es el estilo de fotografía de Longevity… te estás desviando mucho de la marca». Foto a sangre SIEMPRE con `R.tratar()` (frío, azul, B/N, cálido, ámbar o claro; nunca cruda), texto directo donde la foto deja aire, texto y foto llenando la pieza, logo en una esquina con aire hasta el titular. Antes de construir: releer `references/brief-fotografia-lci.md`, `CATALOGO-EFECTOS.jpg` y poner cada pieza al lado de una de Paola; si no parecen de la misma marca, se rehace. Sin foto no se entrega (se marca PENDIENTE-foto). Si una foto ya fue portada del feed, otra de la misma familia. El ADN no está prohibido; solo se evita repetirlo en el mismo día.
+7. Cada corrección nueva de la Dra. se agrega aquí el mismo día.
 
 ---
 
