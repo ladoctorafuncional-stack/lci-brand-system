@@ -3,6 +3,10 @@ import base64, io, json
 src = open('/home/user/lci-brand-system/feed-2026/build/build_perfil_cr2.py').read()
 HSC={'cero.':250}
 src=src.replace('fs=fit(hook,140)','fs=HSC.get(hook) or fit(hook,140)')
+CUR={'c':'#FFFFFF'}
+HC=lambda: CUR['c']
+assert src.count('fs,CREAM)')==1 and src.count('else CREAM)')==1
+src=src.replace('fs,CREAM)','fs,HC())').replace('else CREAM)','else HC())')
 exec(src[:src.index('POST1=[')])          # reutiliza el motor y los helpers (L, cover, F, V, fit, contador…)
 from PIL import Image, ImageDraw
 BANK = '/home/user/lci-brand-system/plugins/lci-fotos/skills/lci-banco-fotos/fotos/'
@@ -66,6 +70,7 @@ POST4 = [
  lambda: L('Evidencia sin individualidad biológica', 'no alcanza<br>la excelencia.', '', FXB('mesh_oscuro'), al='left', y=.34, hs=112,
            veil="linear-gradient(0deg,rgba(14,18,26,.0),rgba(14,18,26,.0))"),
 ]
+HOOKC = {('07-ene', 1): '#FFFFFF', ('07-ene', 2): '#CAD3DD', ('07-ene', 4): '#AFCAE4', ('07-ene', 5): '#FFFFFF', ('10-ene', 1): '#CAD3DD', ('10-ene', 2): '#FFFFFF', ('10-ene', 4): '#AFCAE4'}
 POSTS = [('07-ene', POST3, 5, {1: (['«No hago ejercicio»', 'no significa', 'cero.'], ''), 5: (['¿Dónde están', 'tus tres?'], 'Con síntomas')}),
          ('10-ene', POST4, 4, {2: (['Quería', 'comprobarlo.'], 'Medicina')})]
 async def main():
@@ -75,6 +80,7 @@ async def main():
             os.makedirs(BASE + nom, exist_ok=True)
             for i, f in enumerate(S, 1):
                 if os.environ.get('ONLY') and f'{nom}:{i}' not in os.environ['ONLY'].split(','): continue
+                CUR['c'] = HOOKC.get((nom, i), '#FFFFFF')
                 h = f()
                 if i > 1: h = contador_n(h, i, tot)
                 if (nom, i) == ('07-ene', 5): h = h.replace('font-size:46px;line-height:1.2', 'font-size:96px;line-height:1.0', 1)
