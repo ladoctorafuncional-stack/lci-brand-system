@@ -6,7 +6,7 @@ items = []
 def bg_bandb(path, y0, ph, crop=None, off=(0.5, 0.5), panel=(250, 252, 255), f=100):
     a = np.ones((H, W, 3))*np.array(panel)/255.; a[y0:y0+ph] = arr(cover(path, crop, off, (W, ph)))
     t = np.linspace(0, 1, f)[:, None, None]; t = t*t*(3-2*t); pn = np.array(panel)/255.
-    a[y0:y0+f] = a[y0:y0+f]*t + pn*(1-t); a[y0+ph-f:y0+ph] = a[y0+ph-f:y0+ph]*(1-t[::-1]) + pn*t[::-1]; return a
+    a[y0:y0+f] = a[y0:y0+f]*t + pn*(1-t); a[y0+ph-f:y0+ph] = a[y0+ph-f:y0+ph]*t[::-1] + pn*(1-t[::-1]); return a
 def add(day, n, lang, S): items.append((f"{O}{lang}/{day}-{n}.png", lang, S))
 # ───── 28 dic ─────
 # LCI-28-1 Pregunta · trucha (foto horizontal: banda superior a ancho completo, sin estirar)
