@@ -62,3 +62,9 @@ Se leen antes de diseñar, junto con `REGLAS-10-OCT-2026.md` y el bloque «Antes
 - El producto va grande y nítido a un lado (arriba/derecha) y el bloque de texto en el otro; el texto nunca pisa el vidrio. Etiqueta en blanco: sin nombre, texto ni logo.
 - Si la foto de estudio es más angosta que el lienzo, el fondo liso se prolonga con su propio borde (replicado y desenfocado, sin IA); la foto llega a los cuatro bordes.
 - Tratamiento de la clínica: frío suave, claro y con su color (vidrio y metal legibles); el degradado navy va solo bajo el texto, fundido en diagonal, sin corte ni bloque. Logo navy sobre zona clara. No repetir el tratamiento índigo/moléculas de LAI.
+
+## 15. Antes de voltear una foto (28-dic, Encargo 4 retoques finales)
+- Revisar que la foto no tenga letras, logos, nombres ni pantallas. Si los tiene, NO se voltea (se reencuadra o se cambia). Caso: la foto de la sala con la pantalla «…GUEZ, MD» quedó con el nombre al revés.
+- El logo se revisa COMPLETO, de la primera a la última letra (incluida «ACADEMIC INSTITUTE» / «LONGEVITY MEDICINE»): debe caer entero sobre una zona oscura y pareja (o usar el logo navy si el fondo es claro); no sobre bata blanca, ventana clara ni cara.
+- Sin mancha, recuadro ni halo detrás del logo: se reencuadra la foto o se oscurece el degradado de la zona, nunca un parche.
+- Si una foto debe correrse y queda una franja vacía, se prolonga reflejando su borde y se cubre con el degradado de la columna de texto, sin que se note el espejo.

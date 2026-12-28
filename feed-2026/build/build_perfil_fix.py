@@ -15,6 +15,10 @@ def shift(im, dy):
     a = np.asarray(im).astype(float)/255.; top = np.repeat(a[:1], dy, 0)
     top = np.asarray(Image.fromarray((top*255).astype('uint8')).filter(ImageFilter.GaussianBlur(4))).astype(float)/255.
     return np.concatenate([top, a[:H-dy]], 0)
+def shiftx(im, dx):
+    """corre la foto a la derecha dx px; el borde izquierdo se prolonga reflejando su propia franja (sin IA)"""
+    a = np.asarray(im).astype(float)/255.; left = a[:, 1:dx+1][:, ::-1]
+    return np.concatenate([left, a[:, :W-dx]], 1)
 def refx(txt, col='#fff', bottom=196, shadow=True):
     sd = f'text-shadow:0 1px 8px rgba(9,14,24,.55);' if shadow else ''
     return f'<div style="position:absolute;left:{m}px;right:{m}px;bottom:{bottom}px;{R.POP}font-weight:400;font-size:25px;line-height:1.34;color:{col};{sd}">{txt}</div>'
@@ -32,13 +36,16 @@ def q3():
     src = Image.open('/home/user/lci-brand-system/feed-2026/fotos/pacientes/Gemini_Generated_Image_qg402aqg402aqg40.jpg').convert('RGB'); k = 0.72; r = max(W / src.width, H / src.height) * k
     sm = np.asarray(src.resize((round(src.width*r), round(src.height*r)), Image.LANCZOS)).astype(float)
     fade = np.clip(np.arange(sm.shape[1]) / 170.0, 0, 1)[None, :, None]; sm = 255 - (255 - sm) * fade       # el borde izquierdo se funde en el blanco
-    can = np.ones((H, W, 3)) * 255; xo = 220 + W - sm.shape[1]; sw = sm[:H - 350, :W - xo]; can[350:350 + sw.shape[0], xo:xo + sw.shape[1]] = sw; bg = out(can / 255.)
+    can = np.ones((H, W, 3)) * 255; xo = 220 + W - sm.shape[1]; sw = sm[:H - 350, :W - xo]; can[350:350 + sw.shape[0], xo:xo + sw.shape[1]] = sw;     sat = can.max(2) - can.min(2); yy, xx = np.mgrid[0:H, 0:W]
+    box = np.clip(1 - np.maximum(np.abs(xx - 580) - 90, 0) / 40, 0, 1) * np.clip(1 - np.maximum(np.abs(yy - 860) - 105, 0) / 40, 0, 1)
+    pale = np.clip((150 - sat) / 60, 0, 1) * box; can = can * (1 - pale[..., None]) + 255 * pale[..., None]       # borra la celula palida cortada; la celula grande y la pequena de abajo quedan
+    bg = out(can / 255.)
     t = blk(f'<div id="tit"><div style="display:flex;align-items:baseline;gap:20px">{conn("De 17 a", 70, NV)}{hook("13.", 230, NV)}</div>{sp("Una hemoglobina de 13 g/dL en un hombre cabe en el rango. Si antes tenía 17, algo cambió [1].", NV, 34, 40, 520)}</div>', 'top:190px')
     r2 = f'<div style="position:absolute;left:{m}px;width:450px;top:950px;{R.POP}font-weight:400;font-size:25px;line-height:1.34;color:{NV}">{REF}</div>'
     return doc(bg, t + r2, True, 'navy')
 def q4():
     im = put(Image.open(GE+'NC-wearable-muneca.jpg').convert('RGB'), (0.5, 0.5))
-    a = arr(im); a = sh(a, .0, .46, .55, (20, 27, 38), up=True); a = sh(a, .86, 1.0, .35, (20, 27, 38)); bg = out(a)
+    a = shift(im, 150); a = sh(a, .0, .46, .55, (20, 27, 38), up=True); a = sh(a, .86, 1.0, .35, (20, 27, 38)); bg = out(a)
     t = blk(f'<div id="tit">{conn("Compárate", 54, "#fff")}<div style="height:14px"></div>{hook("contigo.", 140, "#fff")}{sp("Guarda tus exámenes viejos y llévalos a tu próxima consulta.", "#fff", 34, 40, 400)}</div>', 'top:290px')
     return doc(bg, t)
 REF8 = '[1] Califf RM. Exp Biol Med (Maywood). 2018;243(3):213-21. doi:10.1177/1535370217750088'
@@ -49,11 +56,11 @@ def w1():
     return doc(bg, t + refx(REF8, '#fff', 196).replace(f'bottom:196px', 'top:690px'))
 def w2():
     im = put(Image.open('/home/user/lci-brand-system/feed-2026/fotos/pacientes/Gemini_Generated_Image_7lixfs7lixfs7lix (1).jpg').convert('RGB'), (0.5, 0.5))
-    a = sh(arr(im), .52, .84, .88, NAVY); a = sh(a, .0, .24, .84, NAVY, up=True); bg = out(a)
-    t = blk(f'<div id="tit">{conn("Un número solo", 50, "#fff")}<div style="height:14px"></div>{hook("no es una respuesta.", 84, "#fff")}</div>', 'top:755px')
-    p = f'<div style="position:absolute;left:{m}px;right:{m}px;top:940px;{R.POP}font-weight:300;font-size:34px;line-height:1.36;color:#fff;text-wrap:balance">Un biomarcador puede diagnosticar, avisar un riesgo o mostrar si un tratamiento funciona. Antes de pedirlo, hay que saber para cuál de las tres [1].</div>'
-    return doc(bg, t + p + refx(REF8, '#fff', 160))
-SL = {'4/01': q1, '4/03': q3, '4/04': q4, '8/02': w2}
+    a = shiftx(im, 170); xg = np.clip(1 - np.arange(W)/ (W*.48), 0, 1)[None, :, None]; a = a*(1-.9*xg) + np.array(NAVY)/255.*.9*xg; a = sh(a, .55, .86, .88, NAVY); a = sh(a, .0, .30, .95, NAVY, up=True); bg = out(a)
+    t = blk(f'<div id="tit">{conn("Un número solo", 50, "#fff")}<div style="height:14px"></div>{hook("no es una", 84, "#fff")}{hook("respuesta.", 84, "#fff")}</div>', 'top:640px')
+    p = f'<div style="position:absolute;left:{m}px;right:{m}px;top:938px;{R.POP}font-weight:300;font-size:34px;line-height:1.36;color:#fff;text-wrap:balance">Un biomarcador puede diagnosticar, avisar un riesgo o mostrar si un tratamiento funciona. Antes de pedirlo, hay que saber para cuál de las tres [1].</div>'
+    return doc(bg, t + p + refx(REF8, '#fff', 150))
+SL = {k: v for k, v in {'4/01': q1, '4/03': q3, '4/04': q4, '8/02': w2}.items() if k in os.environ.get('ONLY', '4/03,4/04,8/02').split(',')}
 async def main2():
     async with async_playwright() as p:
         import _navegador; b = await _navegador.lanzar(p); pg = await b.new_page(viewport={'width': W, 'height': H})
