@@ -30,6 +30,9 @@ Al producir la versión ES de una pieza EN ya aprobada, el español es más larg
 5. **Fotos: usar la FUENTE limpia del banco/carpeta de marca, NUNCA reconstruir el fondo por inpaint** (deja franjas grises y bordes azules borrosos). Fondos limpios confirmados en `…04.LINEA GRAFICA/…_Carpeta/Links/`: Exosomas → `AdobeStock_516988423.jpeg`; ADN «Tu cuerpo sabe» → `AdobeStock_1640564733.jpeg`; fuerza/músculo (espalda) → `AdobeStock_130404751.jpeg`.
 6. **Contraste sobre foto con VIÑETEADO radial en coordenadas de la pieza** (como Paola en Músculo y ADN), no bajando la luz de toda la foto: inyectar `radial-gradient(ellipse W% H% at x% y%, rgba(oscuro,.9) 0%, …, rgba(oscuro,0) ~75%)` como PRIMERA capa del `fondo`, antes de la `url('…')` (`_bg` admite capas apiladas: `"radial-…, linear-…, url('…')|cover|center|1.0"`). Oscurece solo detrás del texto/sello.
 
+## ⭐ HISTORIAS DE LCI Y DE CAROLINA RODRÍGUEZ MD — jerarquía y bloque anclado abajo (la Dra., 28-dic-2026; detalle en `references/CORRECCIONES-28-DIC-2026.md` §17)
+1080×1920. (1) Bloque de texto anclado abajo: barra de contacto y=1755–1811 (~109 px del borde); titular arranca entre y=860 y 1240 según el largo; arriba, foto y logo. (2) Orden: titular grande Mencken 60–78 px → frase en recuadro de línea fina o cursiva 37–48 → apoyo Poppins 28–31 unido con línea y punto → llamado Poppins cursiva 31–37 → barra de contacto. (3) Interlineado 1,02–1,1 titular, 1,2–1,26 apoyo; 38–58 px entre bloques. (4) Nada de «Mito/Myth» con etiqueta crema y titular Poppins bold: «MITO» pequeño, espaciado, azul claro; titular Mencken; frase Mencken cursiva dorada en recuadro. (5) Logo en esquina superior desde y=250, zona limpia, sin recuadro. ⛔ Reemplaza, solo para historias, las reglas de logo a 108 px, cápsula en H−190, «aire entre bloques» 0.95×/1.16/1.5 y la jerarquía Mito/Myth de más abajo.
+
 ## ⭐ FOTO PROTAGONISTA EN UNA HISTORIA (la Dra., 28-dic-2026)
 Cuando la foto es la protagonista de una historia (1080×1920), va **completa y a sangre** por los cuatro lados, con **un solo titular** y **nada encima del objeto**: sin franja, panel, recuadro, desenfoque ni degradado, y nada sobre el objeto principal. Si la foto es corta, se prolonga su propio fondo (sin estirarla ni outpainting de IA). Se conservan los tonos de la foto tal como están en la pieza de origen (sin baño de color). Logo en esquina superior sobre fondo limpio (desde y=250 px en historias); el titular respeta la regla única de espaciado y no hay bajada, contacto ni bibliografía. Si la foto no está en el repo, se pide: no se sustituye por otra parecida.
 
@@ -74,8 +77,8 @@ Este bloque manda sobre todo lo demás. Se relee COMPLETO al empezar cada tanda,
    zona libre es arriba → panel crema arriba; si es abajo → panel o tarjeta abajo.
 3. **Aire sobre la cabeza:** la cabeza nunca toca el borde superior ni la zona del logo; si la foto viene justa, se
    prolonga el fondo arriba (cielo, pared, niebla) antes de montar la pieza.
-4. **Logo y sello CR al margen de 108 px** (posts e historias), alineados a un margen, solos en su esquina, sobre zona limpia.
-5. **Cápsula en historias:** top = H − 190; referencias justo encima.
+4. **Logo y sello CR al margen de 108 px** (posts; ⛔ en historias REEMPLAZADO el 28-dic por: desde y=250), alineados a un margen, solos en su esquina, sobre zona limpia.
+5. **Cápsula en historias:** ⛔ REEMPLAZADO (28-dic): barra y=1755–1811. Antes: top = H − 190; referencias justo encima.
 6. **Mirar cada PNG** (no solo el auditor) y revisar: caras libres, logo, aire entre bloques, que EN y ES sean idénticas.
 
 Motor para producir piezas de redes/marketing idénticas al estándar de marca de LCI. **No se
@@ -383,10 +386,10 @@ En fotos de LCI y de la Dra. Carolina las personas se ven SERIAS, ELEGANTES y AS
 - El texto NUNCA pasa por encima de la cara, la cabeza ni el pelo de la persona protagonista. Antes de ubicar el bloque, mirar dónde está la cara y poner el texto en la zona libre (regazo, fondo, lado contrario) con su soporte.
 - El logo nunca va pegado ni al lado de un bloque de texto: va solo en su esquina, con aire alrededor.
 - Si la comida, el objeto o la persona es la protagonista, el texto va donde no la tape (p. ej. panel arriba y el plato abajo, completo).
-- Historias (1080×1920): logo y sello CR al MARGEN de 108 px arriba (11-oct-2026; antes 210, «demasiado abajo»); cápsula con top = H − 190. Recetas y fotos de los posts también sirven de fondo.
+- ⛔ REEMPLAZADO 28-dic (historias: logo desde y=250) — Historias (1080×1920): logo y sello CR al MARGEN de 108 px arriba (11-oct-2026; antes 210, «demasiado abajo»); cápsula con top = H − 190. Recetas y fotos de los posts también sirven de fondo.
 
-- **Historias: aire entre bloques** (Dra., 10-oct-2026, «los textos demasiado pegados»): en story (H>1500) `r_centrado` usa pila 0.95 × cuerpo menor, interlineado 1.16 en la línea serif y 1.5 en la nota. Si una foto tiene un elemento importante (ala, plato, cara), se desplaza la foto (extender cielo/mesa arriba) antes que montar texto encima.
-- **Cápsula de contacto en historias** (Dra., 11-oct-2026): 1 cm más abajo → top = H − 190 (antes H − 310); referencias a 210 px del borde. Mismo criterio en LAI (handle a H − 165).
+- ⛔ REEMPLAZADO 28-dic (§17) — **Historias: aire entre bloques** (Dra., 10-oct-2026, «los textos demasiado pegados»): en story (H>1500) `r_centrado` usa pila 0.95 × cuerpo menor, interlineado 1.16 en la línea serif y 1.5 en la nota. Si una foto tiene un elemento importante (ala, plato, cara), se desplaza la foto (extender cielo/mesa arriba) antes que montar texto encima.
+- ⛔ REEMPLAZADO 28-dic (barra y=1755–1811) — **Cápsula de contacto en historias** (Dra., 11-oct-2026): 1 cm más abajo → top = H − 190 (antes H − 310); referencias a 210 px del borde. Mismo criterio en LAI (handle a H − 165).
 
 - ⛔ La medida «≥ 50 px bajo el wordmark» queda reemplazada por la REGLA ÚNICA (logo→título ≥ alto del logo). **`r_circulos` — título y aire (Dra., 25-dic-2026, «no me gusta cómo se ve ese título ahí; ya te lo había dicho»):** el titular nunca va pegado al logo — ≥ 50 px bajo el wordmark (top .197 H, 64 px) y ≥ 50 px sobre el círculo. Con refs (compact) el círculo blanco queda ≥ 30 px sobre la bibliografía. Si el logo va a la derecha, progreso y sección pasan a la izquierda. Aplica a P28-3 y P41-3 (EN+ES).
 - **`r_circulos` — titular con la jerarquía del repo (Dra., 25-dic-2026, «así no es como se maneja la jerarquización»):** el titular ya NO es Poppins light + palabras en negrita. Es la regla 15: línea 1 Mencken bold navy + línea 2 acento Mencken itálica acero, mismo tamaño (68 px), lh 1.0, vía `titulos_lci.hd(..., v='plain')`. Textos de los círculos a 27 px; el del círculo navy arranca más arriba (−.52 r) para no invadir la intersección.
