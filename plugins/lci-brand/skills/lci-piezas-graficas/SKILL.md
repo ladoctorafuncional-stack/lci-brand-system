@@ -5,6 +5,9 @@ description: "Motor de DISEÑO GRÁFICO y diagramación del Longevity Clinical I
 
 # LCI — Piezas Gráficas (clon de Diana Paola Londoño)
 
+## ⭐⭐ CORRECCIONES DE LA DRA. 28-dic-2026 (manda sobre lo anterior si choca)
+Leer `references/CORRECCIONES-28-DIC-2026.md`: logo de historia en esquina superior con márgenes (nunca en el centro ni sobre el texto), foto a sangre sin panel a media pieza (`mitad` no se usa en historias), sin portadas inclinadas «como revista», renglones de titular juntos y parejos (22 px de aire de tinta), menos degradados.
+
 ## ⭐ PIEZAS ES GEMELAS DE UNA EN + FOTOS FUENTE (la Dra., 25-oct-2026 — «errores de principiante» que NO se repiten)
 Al producir la versión ES de una pieza EN ya aprobada, el español es más largo y descuadra la pieza; **que el EN pase NO garantiza el ES**. Mirar el PNG de CADA pieza ES contra el original de Paola (`references/estandar-visual-2026/posts/NN-*.jpg`) antes de entregar o subir. Reglas duras:
 1. **Una sola línea de alineación izquierda:** titular, statement y body caen en el MISMO borde; solo el filete/borde-acento sobresale a la izquierda. Nunca tres sangrías distintas.
