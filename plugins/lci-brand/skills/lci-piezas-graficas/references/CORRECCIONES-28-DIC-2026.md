@@ -9,6 +9,7 @@ Se leen antes de diseñar, junto con `REGLAS-10-OCT-2026.md` y el bloque «Antes
 5. **Academia (LAI): menos fondos en degradado.** Foto a sangre con el texto encima; el degradado queda como excepción.
 6. **Estilo de fotografía de Longevity (28-dic, historias):** «Acuérdate cómo es el estilo de fotografía de Longevity… te estás desviando mucho de la marca». Foto a sangre SIEMPRE con `R.tratar()` (frío, azul, B/N, cálido, ámbar o claro; nunca cruda), texto directo donde la foto deja aire, texto y foto llenando la pieza, logo en una esquina con aire hasta el titular. Antes de construir: releer `references/brief-fotografia-lci.md`, `CATALOGO-EFECTOS.jpg` y poner cada pieza al lado de una de Paola; si no parecen de la misma marca, se rehace. Sin foto no se entrega (se marca PENDIENTE-foto). Si una foto ya fue portada del feed, otra de la misma familia. El ADN no está prohibido; solo se evita repetirlo en el mismo día.
 7. Cada corrección nueva de la Dra. se agrega aquí el mismo día.
+8. **Uso del espacio (28-dic, historias):** «¿Por qué estás utilizando los espacios tan mal usados?… todo ese texto arriba y el resto de la historia abajo. ¿Y dónde están las imágenes?». Texto y foto llenan la pieza con equilibrio: el bloque va donde la foto deja aire (arriba, al centro o abajo), nunca todo el texto arriba y el resto vacío, y nunca una historia con fondo blanco o solo degradado: la foto a sangre es obligatoria (en LAI, con el tratamiento índigo). Si falta la foto, se avisa y no se entrega.
 
 ---
 
