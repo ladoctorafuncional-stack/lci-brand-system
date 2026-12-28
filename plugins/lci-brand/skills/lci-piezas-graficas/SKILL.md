@@ -30,6 +30,9 @@ Al producir la versión ES de una pieza EN ya aprobada, el español es más larg
 5. **Fotos: usar la FUENTE limpia del banco/carpeta de marca, NUNCA reconstruir el fondo por inpaint** (deja franjas grises y bordes azules borrosos). Fondos limpios confirmados en `…04.LINEA GRAFICA/…_Carpeta/Links/`: Exosomas → `AdobeStock_516988423.jpeg`; ADN «Tu cuerpo sabe» → `AdobeStock_1640564733.jpeg`; fuerza/músculo (espalda) → `AdobeStock_130404751.jpeg`.
 6. **Contraste sobre foto con VIÑETEADO radial en coordenadas de la pieza** (como Paola en Músculo y ADN), no bajando la luz de toda la foto: inyectar `radial-gradient(ellipse W% H% at x% y%, rgba(oscuro,.9) 0%, …, rgba(oscuro,0) ~75%)` como PRIMERA capa del `fondo`, antes de la `url('…')` (`_bg` admite capas apiladas: `"radial-…, linear-…, url('…')|cover|center|1.0"`). Oscurece solo detrás del texto/sello.
 
+## ⭐ GUSTO APROBADO PARA LA CLÍNICA (la Dra., 28-dic-2026) — convive con las reglas de fotografía de abajo, no las reemplaza
+Contrastes bonitos e imágenes limpias, impactantes, de lujo y *high style*. Longevidad y wellness se muestran **aspiracionales** (cuerpos, luz, espacios y momentos que dan ganas de vivir así), nunca clínicos fríos ni catálogo de stock. Es un criterio de gusto que se suma a la guía oficial 6.1–6.2, al banco de fotos y a las reglas de caras/cuerpos/producto: si una foto cumple las reglas pero se ve plana, sucia o genérica, no se usa.
+
 ## ⭐ ESTILO FOTOGRÁFICO DE LA MARCA (guía oficial 6.1–6.2, la Dra. 25-oct-2026) — OBLIGATORIO en TODA foto y TODO prompt de IA
 Un consultorio claro, con ropa casual y sonrisas NO es la marca. Toda foto —de banco o generada— sigue este estilo:
 - **Expresiones neutras:** rostros tranquilos, SIN sonrisas ni gestos fuertes; iluminación neutra o dramática, nunca plana.
