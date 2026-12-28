@@ -7,6 +7,16 @@ CUR={'c':'#FFFFFF'}
 HC=lambda: CUR['c']
 assert src.count('fs,CREAM)')==1 and src.count('else CREAM)')==1
 src=src.replace('fs,CREAM)','fs,HC())').replace('else CREAM)','else HC())')
+PRE={'s':96}
+def _rep(a,b):
+    global src
+    assert a in src,a[:60]; src=src.replace(a,b)
+_rep("bc='#3a4352' if light else '#e9e4da'","bc='#2A3649' if light else '#CAD3DD'")
+_rep("blk=(f'<div style=\"{R.POP}font-weight:300;font-size:46px;line-height:1.2;color:{tc}\">{pre}</div>' if pre else '')",
+     "blk=''.join(f'<div style=\"{R.POP}font-weight:300;font-size:{PRE[\"s\"]}px;line-height:1.0;color:{tc}\">{t}</div>' for t in pre.split('<br>')) if pre else ''")
+_rep("bw or 38","bw or 46")
+_rep("font-style:italic;font-weight:300;font-size:40px;letter-spacing:.12em;text-transform:uppercase;line-height:1;color:#f1ede6","font-weight:300;font-size:96px;line-height:1.0;color:#fff")
+_rep("color:#e6dfd3","color:#CAD3DD")
 exec(src[:src.index('POST1=[')])          # reutiliza el motor y los helpers (L, cover, F, V, fit, contador…)
 from PIL import Image, ImageDraw
 BANK = '/home/user/lci-brand-system/plugins/lci-fotos/skills/lci-banco-fotos/fotos/'
@@ -39,7 +49,7 @@ def creds(bottom):
             f'display:flex;align-items:center;justify-content:center;gap:44px;z-index:5;box-shadow:0 10px 40px rgba(0,0,0,.25)">{row}</div>')
 def refs(txt, bottom):
     return (f'<div style="position:absolute;left:{m}px;right:{m}px;bottom:{bottom}px;z-index:5;font-family:Poppins,sans-serif;font-weight:300;font-size:21px;'
-            f'line-height:1.35;color:#d9d3c7">{txt}</div>')
+            f'line-height:1.35;color:#CAD3DD">{txt}</div>')
 def add(h, extra):
     return re.sub(r'(<[^>]*id="lienzo"[^>]*>)', lambda mm: mm.group(1) + extra, h, 1)
 
@@ -51,28 +61,36 @@ def retrato_fondo():
         t = y / R.H; d.line([(0, y), (R.W, y)], fill=(round(52 - 30 * t), round(66 - 38 * t), round(86 - 50 * t)))
     bg = bg.convert('RGBA'); bg.alpha_composite(ph, ((R.W - ph.width) // 2, 0)); p = SC + 'retrato_dra.jpg'; bg.convert('RGB').save(p, quality=95); return p
 
+CARP = SC + 'carpeta.jpg'
+def cover10():
+    fs = 160
+    blk = (f'<div style="{R.POP}font-weight:300;font-size:96px;line-height:1.0;color:#fff">Por qué fundé</div>'
+           f'<div style="{M.it_css("hero_oscuro",fs,HC())}line-height:1;margin-top:22px;white-space:nowrap">mi clínica.</div>')
+    body = (R._veil("linear-gradient(0deg,rgba(14,22,38,.92) 0%,rgba(14,22,38,.78) 34%,rgba(14,22,38,0) 54%)") + R._logo("principal", "blanco", "tl")
+            + f'<div style="position:absolute;left:{m}px;right:{m}px;top:690px">{blk}</div>' + R._pill())
+    return R._doc(body, M.foto(R.tratar(CARP, 'natural'), None))
 W7 = BANK + 'lifestyle/'
 POST3 = [
- lambda: cover('«No hago ejercicio»<br>no significa', 'cero.', None, '', B(W7 + 'ia-corredor-presidenta-v.jpg', 'azul')),
- lambda: L('', '25.241', 'personas que no hacían ejercicio, con acelerómetro, 6,9 años [1].', FXB('mesh_oscuro'), al='left', y=.30, hs=250, bw=42,
-           veil="linear-gradient(0deg,rgba(14,18,26,.0),rgba(14,18,26,.0))"),
- lambda: L('', '3', 'ráfagas intensas al día, de 1 o 2 minutos.', B(W7 + 'ia-corredora-terraza-poblado.jpg', 'claro', (0.2, 0, 1, 1), 16), light=True, al='left', y=.26, hs=380, bw=46),
- lambda: L('', '38 a 40 %', 'menos riesgo de muerte.<br>Es una asociación, no prueba causa.', B(W7 + 'ia-corredor-presidenta-h1.jpg', 'bw', (0.25, 0, 0.95, 1), 10), al='left', y=.30, hs=190, bw=42,
+ lambda: cover('«No hago<br>ejercicio»<br>no significa', 'cero.', None, '', B(W7 + 'ia-corredor-presidenta-v.jpg', 'azul')),
+ lambda: L('', '25.241', 'personas que no hacían ejercicio, con acelerómetro, 6,9 años [1].', B(W7 + 'cuerdas-entrenamiento.jpg', 'azul', None, 8), al='left', y=.30, hs=250, bw=50,
+           veil="linear-gradient(90deg,rgba(14,18,26,.78),rgba(14,18,26,.55) 70%,rgba(14,18,26,.3))"),
+ lambda: L('', '3', 'ráfagas intensas al día, de 1 o 2 minutos.', B(W7 + 'ia-corredora-terraza-poblado.jpg', 'claro', (0.2, 0, 1, 1), 16), light=True, al='left', y=.26, hs=380, bw=50),
+ lambda: L('', '38 a 40 %', 'menos riesgo de muerte.<br>Es una asociación,<br>no prueba causa.', B(W7 + 'ia-corredor-presidenta-h1.jpg', 'bw', (0.25, 0, 0.95, 1), 10), al='left', y=.30, hs=190, bw=50,
            veil="linear-gradient(90deg,rgba(14,18,26,.9),rgba(14,18,26,.75) 70%,rgba(14,18,26,.55))"),
- lambda: L('¿Dónde están', 'tus tres?', 'Con síntomas o enfermedad del corazón, consulta antes.', FXB('mesh_oscuro'), al='left', y=.34, hs=170, bw=40,
-           veil="linear-gradient(0deg,rgba(14,18,26,.0),rgba(14,18,26,.0))"),
+ lambda: L('¿Dónde están', 'tus tres?', 'Con síntomas o enfermedad del corazón, consulta antes.', B(W7 + 'ia-corredor-presidenta-h2.jpg', 'bw', (0.2, 0, 1, 1), 10), al='left', y=.30, hs=170, bw=48,
+           veil="linear-gradient(90deg,rgba(14,18,26,.8),rgba(14,18,26,.58) 70%,rgba(14,18,26,.32))"),
 ]
 POST4 = [
- lambda: cover('Por qué fundé', 'mi clínica.', None, '', M.foto(R.tratar(retrato_fondo(), 'natural'), None)),
- lambda: L('Quería', 'comprobarlo.', 'Medicina funcional que se pudiera medir, no solo creer.', B(BANK + 'clinica/pasillo-luces-doradas.jpg', 'calido', None, 6), al='left', y=.34, cap=150,
+ lambda: cover10(),
+ lambda: L('Quería', 'comprobarlo.', 'Medicina funcional que se pudiera medir, no solo creer.', B(BANK + 'clinica/pasillo-luces-doradas.jpg', 'azul', None, 6), al='left', y=.30, cap=150, bw=48,
            veil="linear-gradient(90deg,rgba(14,18,26,.9),rgba(14,18,26,.72) 70%,rgba(14,18,26,.5))"),
- lambda: L('Ciencia, rigor y', 'tiempo para ti.', '', B(BANK + 'clinica-real/real-recepcion-logo.jpg', 'claro', None, 16), light=True, al='left', y=.36, barra=True, cap=130),
- lambda: L('Evidencia sin individualidad biológica', 'no alcanza<br>la excelencia.', '', FXB('mesh_oscuro'), al='left', y=.34, hs=112,
-           veil="linear-gradient(0deg,rgba(14,18,26,.0),rgba(14,18,26,.0))"),
+ lambda: L('Ciencia, rigor y', 'tiempo para ti.', '', B(BANK + 'clinica-real/real-recepcion-logo.jpg', 'claro', None, 16), light=True, al='left', y=.34, barra=True, cap=130),
+ lambda: L('Evidencia sin<br>individualidad<br>biológica', 'no alcanza<br>la excelencia.', '', B(BANK + 'clinica-real/real-sala-espera-amplia.jpg', 'azul', None, 8), al='left', y=.20, hs=128,
+           veil="linear-gradient(90deg,rgba(14,18,26,.9),rgba(14,18,26,.75) 70%,rgba(14,18,26,.55))"),
 ]
 HOOKC = {('07-ene', 1): '#FFFFFF', ('07-ene', 2): '#CAD3DD', ('07-ene', 4): '#AFCAE4', ('07-ene', 5): '#FFFFFF', ('10-ene', 1): '#CAD3DD', ('10-ene', 2): '#FFFFFF', ('10-ene', 4): '#AFCAE4'}
-POSTS = [('07-ene', POST3, 5, {1: (['«No hago ejercicio»', 'no significa', 'cero.'], ''), 5: (['¿Dónde están', 'tus tres?'], 'Con síntomas')}),
-         ('10-ene', POST4, 4, {2: (['Quería', 'comprobarlo.'], 'Medicina')})]
+POSTS = [('07-ene', POST3, 5, {1: (['«No hago', 'ejercicio»', 'no significa', 'cero.'], ''), 5: (['¿Dónde están', 'tus tres?'], 'Con síntomas')}),
+         ('10-ene', POST4, 4, {2: (['Quería', 'comprobarlo.'], 'Medicina'), 3: (['Ciencia, rigor y', 'tiempo para ti.'], ''), 4: (['Evidencia sin', 'individualidad', 'biológica', 'no alcanza', 'la excelencia.'], '')})]
 async def main():
     async with async_playwright() as p:
         import _navegador; b = await _navegador.lanzar(p); pg = await b.new_page(viewport={'width': 1080, 'height': 1350})
@@ -80,10 +98,11 @@ async def main():
             os.makedirs(BASE + nom, exist_ok=True)
             for i, f in enumerate(S, 1):
                 if os.environ.get('ONLY') and f'{nom}:{i}' not in os.environ['ONLY'].split(','): continue
+                PRE['s'] = 84 if (nom, i) in (('10-ene', 3), ('10-ene', 4)) else 96
                 CUR['c'] = HOOKC.get((nom, i), '#FFFFFF')
                 h = f()
+                if (nom, i) == ('10-ene', 4): h = h.replace('line-height:1.02;white-space:nowrap">no alcanza', 'line-height:.945;white-space:nowrap">no alcanza')
                 if i > 1: h = contador_n(h, i, tot)
-                if (nom, i) == ('07-ene', 5): h = h.replace('font-size:46px;line-height:1.2', 'font-size:96px;line-height:1.0', 1)
                 if (nom, i) == ('07-ene', 5): h = add(h, refs('[1] doi:10.1038/s41591-022-02100-x', 275))
                 open(f'{SC}cr3_{nom}_{i}.html', 'w').write(h)
                 await pg.set_content(h)
