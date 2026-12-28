@@ -36,7 +36,7 @@ def P3():
     a = np.asarray(cover(G + 'mujer-kettlebell-dramatica.jpg', off=(0.5, 0.0))).astype(float)/255.
     a = ramp(a, .46, .68, .86); return uri(Image.fromarray((a*255).astype('uint8')))
 def P4():
-    a = np.asarray(cover(PA + 'Gemini_Generated_Image_u9pda2u9pda2u9pd.jpg', (0.16, 0.10, 0.82, 1), (0.5, 0.0))).astype(float)/255.
+    a = np.asarray(cover(PA + 'Gemini_Generated_Image_u9pda2u9pda2u9pd.jpg', (0.16, 0.16, 0.82, 1), (0.5, 0.0))).astype(float)/255.
     a = ramp(a, .0, .30, .66, True); a = ramp(a, .68, .88, .80); return uri(Image.fromarray((a*255).astype('uint8')))
 def P5():
     a = np.asarray(cover(PA + 'Gemini_Generated_Image_o5kzhoo5kzhoo5kz.jpg', None, (0.5, 0.0))).astype(float)/255.
@@ -73,7 +73,7 @@ SL = {
  1: lambda: build(1, P1(), [conn('El plan de otra', 80, WH), conn('persona no es', 80, WH), hook('tu plan.', 150, C_)], 'Péptidos, ejercicio y alimentación: lo mismo no funciona igual en todos.', bottom=180, logo_col='blanco'),
  2: lambda: build(2, P2(), [conn('El', 96, WH), hook('péptido', 170, C_), conn('del que todos hablan.', 72, WH)], 'Que le haya servido a alguien no significa que sea para ti. Es medicina, y se formula después de una consulta.', bottom=225),
  3: lambda: build(3, P3(), [conn('La', 96, WH), hook('rutina', 170, A_), conn('que viste en redes.', 72, WH)], 'Dos personas pueden entrenar igual y responder muy distinto. [1]', ref='[1] Bouchard C, et al. J Appl Physiol. 1999;87(3):1003-8.<br>doi:10.1152/jappl.1999.87.3.1003', bottom=300, sup_col=C_),
- 4: lambda: build(4, P4(), [conn('La', 96, WH), hook('dieta', 170, C_), conn('de tu amiga.', 72, WH)], 'El mismo plato puede subirle el azúcar mucho más a una persona que a otra. [2]', ref='[2] Berry SE, et al. Nat Med. 2020;26(6):964-73.<br>doi:10.1038/s41591-020-0934-0', top=200, sup_below=300, sup_col=WH),
+ 4: lambda: build(4, P4(), [conn('La', 96, WH), hook('dieta', 140, C_), conn('de tu amiga.', 72, WH)], 'El mismo plato puede subirle el azúcar mucho más a una persona que a otra. [2]', ref='[2] Berry SE, et al. Nat Med. 2020;26(6):964-73.<br>doi:10.1038/s41591-020-0934-0', top=240, sup_below=300, sup_col=WH),
  5: lambda: build(5, P5(), [conn('¿Y', 96, WH), hook('el tuyo?', 150, C_)], 'Escribe PLAN en los comentarios y te ayudamos a agendar tu primera consulta.', bottom=225, sup_col=C_),
 }
 MED = {1: (['El plan de otra', 'persona no es', 'tu plan.'], 'Péptidos'), 2: (['El', 'péptido', 'del que todos hablan.'], 'Que le haya'), 3: (['La', 'rutina', 'que viste en redes.'], 'Dos personas'), 4: (['La', 'dieta', 'de tu amiga.'], ''), 5: (['¿Y', 'el tuyo?'], 'Escribe')}
