@@ -211,7 +211,8 @@ def _logo(kind, theme, pos, size=None, xl=None):
     if theme == 'auto':   # se resuelve en _doc() según la luminancia real del fondo detrás del logo
         return f'§LOGOAUTO§{kind}§{pos}§{h}§{xl or ""}§'
     img = M.logo(kind, theme, h=h)
-    y_top = M.margen(W, H)   # story también al margen de 108 px (la Dra., 11-oct-2026: el logo a 210 quedaba «demasiado abajo»)
+    y_top = 250 if H > 1500 else M.margen(W, H)   # HISTORIAS (§17, 28-dic-2026): logo en esquina superior desde y=250 sobre zona limpia. Posts/carruseles: margen (108)
+    # (antes) story también al margen de 108 px (la Dra., 11-oct-2026: el logo a 210 quedaba «demasiado abajo»)
     x_l = round(W*xl) if xl else M.margen(W, H)   # logo alineado al margen (10-oct-2026)   # logo dentro de la zona segura (10-oct-2026)
     if pos == "tl": return _abs(x_l, y_top, img)
     if pos == "tr": return f'<div style="position:absolute;right:{x_l}px;top:{y_top}px;">{img}</div>'
@@ -228,7 +229,8 @@ def _pill(light=False, top=None, vidrio=False):
     """Cápsula de contacto: dentro de los márgenes laterales (10 % del lado corto) y centrada en la banda del
     margen inferior — es lo único que vive fuera de la zona segura (guía de márgenes de la Dra., 10-oct-2026)."""
     m = M.margen(W, H); ph = 58
-    y = round(H*top) if top else (H - round(m*1.2) if H < 1500 else H - 190)   # story: por encima de la barra de respuesta (250 px)   # misma altura que la cápsula de Paola en «Reclaim» (≈0.905 H), no pegada al borde
+    y = round(H*top) if top else (H - round(m*1.2) if H < 1500 else 1755)   # HISTORIAS (§17): barra de contacto de y=1755 a 1811 (~109 px del borde)
+    # (antes: H - 190)   # story: por encima de la barra de respuesta (250 px)   # misma altura que la cápsula de Paola en «Reclaim» (≈0.905 H), no pegada al borde
     vd = ('backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);background:rgba(20,26,37,.58);border-radius:20px;'
           if vidrio else '')   # cápsula sobre foto cargada: también lleva soporte de vidrio
     return (f'<div data-rol="pie" style="position:absolute;left:{m}px;right:{m}px;'
@@ -245,7 +247,7 @@ def _resolver_logos(body, fondo):
     import re
     def rep(mt):
         kind, pos, h, xl = mt.group(1), mt.group(2), int(mt.group(3)), (float(mt.group(4)) if mt.group(4) else None)
-        w = round(h * (2.35 if kind == 'principal' else 1.0)); m = M.margen(W, H); y = m
+        w = round(h * (2.35 if kind == 'principal' else 1.0)); m = M.margen(W, H); y = 250 if H > 1500 else m
         x = (W - m - w) if pos == 'tr' else (W - w)//2 if pos in ('tc', 'bc') else (round(W*xl) if xl else m)
         if pos in ('bl', 'bc'): y = round(H*0.74)
         L = _lum_fondo(fondo, (x, y, x + w, y + h))
@@ -331,15 +333,16 @@ def r_centrado(pre, estrella, reg=None, nota=None, fondo=None, logo=("terciario"
     crema + línea serif regular + nota entre paréntesis. Contraste de tamaños extremo."""
     if light: color = NAVY if color == CREAM else color
     c_pre, c_reg, c_not = ("#3a4352", NAVY, "#4f5a68") if light else ("#e9e4da", "#fff", "#d8d2c6")
-    st = H > 1500   # historia: más aire entre bloques (Dra., 10-oct-2026: «los textos demasiado pegados»)
-    g_est, g_reg, g_not, lh_reg, lh_not = (30, 62, 46, 1.16, 1.5) if st else (10, 44, 26, 1.05, 1.3)
-    blk = (f'<div style="{POP}font-weight:300;font-size:40px;color:{c_pre};line-height:1.25;text-wrap:balance">{pre}</div>'
+    st = H > 1500   # HISTORIA (§17, 28-dic-2026): bloque anclado abajo; titular Mencken 78, frase 48, apoyo 31; interlineado 1,06 / 1,2 / 1,24; 38–58 px entre bloques. Posts/carruseles: igual que antes
+    g_est, g_reg, g_not, lh_reg, lh_not = (38, 48, 48, 1.2, 1.24) if st else (10, 44, 26, 1.05, 1.3)
+    fs_pre, fs_est, fs_reg, fs_not, lh_est = (40, 78, 48, 31, 1.06) if st else (40, 132, 56, 34, 1.02)
+    blk = (f'<div style="{POP}font-weight:300;font-size:{fs_pre}px;color:{c_pre};line-height:1.25;text-wrap:balance">{pre}</div>'
            + (f'<div style="margin-top:22px">{M.barra(estrella, 104, M.it_css("acento", 104, "#26313f"), fondo="rgba(202,211,221,.92)", alinear=False)}</div>' if resaltar else
-              f'<div style="{M.it_css("hero_oscuro",132,color)}line-height:1.02;margin-top:{g_est}px">{estrella}</div>'))
-    if reg: blk += f'<div style="{MEN}font-weight:400;font-size:56px;color:{c_reg};line-height:{lh_reg};margin-top:{g_reg}px;text-wrap:balance">{_fl(reg)}</div>'
-    if nota: blk += f'<div style="{POP}font-weight:300;font-size:34px;color:{c_not};line-height:{lh_not};margin-top:{g_not}px;text-wrap:balance">{_fl(nota)}</div>'
+              f'<div style="{M.it_css("hero_oscuro",fs_est,color)}line-height:{lh_est};margin-top:{g_est}px">{estrella}</div>'))
+    if reg: blk += f'<div style="{MEN}font-weight:400;font-size:{fs_reg}px;color:{c_reg};line-height:{lh_reg};margin-top:{g_reg}px;text-wrap:balance">{_fl(reg)}</div>'
+    if nota: blk += f'<div style="{POP}font-weight:300;font-size:{fs_not}px;color:{c_not};line-height:{lh_not};margin-top:{g_not}px;text-wrap:balance">{_fl(nota)}</div>'
     vl = "" if (light or not velo) else _veil("radial-gradient(85% 60% at 50% 45%,rgba(10,12,16,.68) 0%,rgba(10,12,16,.22) 72%),linear-gradient(0deg,rgba(10,12,16,.85) 0%,rgba(10,12,16,0) 30%)")
-    body = (vl + (_logo(*logo) if logo else '') + f'<div data-pila="{"0.95" if st else "0.30"}" style="position:absolute;left:{M.margen(W,H)}px;right:{M.margen(W,H)}px;top:{round(H*y)}px;text-align:center">{blk}</div>' + _pill(light=light))
+    body = (vl + (_logo(*logo) if logo else '') + f'<div data-pila="{"0.95" if st else "0.30"}" style="position:absolute;left:{M.margen(W,H)}px;right:{M.margen(W,H)}px;{("bottom:" + str(H - 1755 + 48)) if st else ("top:" + str(round(H*y)))}px;text-align:center">{blk}</div>' + _pill(light=light))
     return _doc(body, fondo, light=light)
 
 def r_marco(bold, it, reg=None, lista=None, fondo=None, logo=("principal", "blanco", "tl"), lista_fs=36, solo_texto=False):
@@ -367,7 +370,7 @@ def r_derecha(bold, it, nota=None, bullets=None, fondo=None, logo=("sello", "cla
     if nota: blk += f'<div style="{POP}font-style:italic;font-weight:300;font-size:37px;color:{STEEL};line-height:1.4;text-wrap:balance">{_fl(nota)}</div>'
     if bullets: blk += "".join(f'<div style="{POP}font-style:italic;font-size:28px;letter-spacing:.06em;color:#fff;margin:8px 0 0 34px;text-transform:uppercase"><span style="margin-right:14px"><svg width="16" height="16" viewBox="0 0 16 16" style="vertical-align:-1px"><path d="M8 0 L9.6 6.4 L16 8 L9.6 9.6 L8 16 L6.4 9.6 L0 8 L6.4 6.4 Z" fill="{GOLD}"/></svg></span>{b}</div>' for b in bullets)
     body = (_veil("linear-gradient(0deg,rgba(8,12,22,.9) 0%,rgba(8,12,22,.4) 45%,rgba(8,12,22,0) 70%)")
-            + (_logo(*logo) if logo else '') + f'<div id="blk-der" style="position:absolute;left:{round(W*.36)}px;right:{round(W*.09)}px;{('top:' + str(round(H*top))) if top else ('bottom:' + str((round(M.margen(W, H)*1.2) + 58 + 62 + (refs_n*30 + 24 if refs_n else 0)) if H < 1500 else 300))}px">{blk}</div>' + _pill() + (f'<script>document.fonts.ready.then(function(){{var e=document.getElementById("blk-der");if(!e)return;var lim={H-188-50},b=e.getBoundingClientRect().bottom;if(b>lim)e.style.top=(e.offsetTop-(b-lim))+"px";}});</script>' if top else ''))   # 26-dic: con top fijo, si el bloque llega a la cápsula SUBE hasta dejar ≥ 50 px. 25-dic-2026 (la Dra.): el bloque se ancla ARRIBA de la cápsula con ≥ 60 px de aire (antes top fijo → «that is the treatment» pegado a la cápsula)
+            + (_logo(*logo) if logo else '') + f'<div id="blk-der" style="position:absolute;left:{round(W*.36)}px;right:{round(W*.09)}px;{('top:' + str(round(H*top))) if top else ('bottom:' + str((round(M.margen(W, H)*1.2) + 58 + 62 + (refs_n*30 + 24 if refs_n else 0)) if H < 1500 else 213))}px">{blk}</div>' + _pill() + (f'<script>document.fonts.ready.then(function(){{var e=document.getElementById("blk-der");if(!e)return;var lim={H-188-50},b=e.getBoundingClientRect().bottom;if(b>lim)e.style.top=(e.offsetTop-(b-lim))+"px";}});</script>' if top else ''))   # 26-dic: con top fijo, si el bloque llega a la cápsula SUBE hasta dejar ≥ 50 px. 25-dic-2026 (la Dra.): el bloque se ancla ARRIBA de la cápsula con ≥ 60 px de aire (antes top fijo → «that is the treatment» pegado a la cápsula)
     return _doc(body, fondo)
 
 def r_titulo_arriba(it1, it2=None, sub=None, fondo=None, logo=("principal", "gold", "bl"), color=CREAM, refs=None):
@@ -497,7 +500,7 @@ def r_natural(bold, it=None, sub=None, fondo=None, logo=("principal", "blanco", 
                     f'<div data-caja style="display:inline-block;text-align:left;padding:34px 44px 30px 34px;'
                     f'border:1.2px solid rgba(202,211,221,.42);background:rgba(12,20,34,.46)">{blk}</div></div>')
         elif soporte_ == 'mitad':   # panel de vidrio AJUSTADO al texto (no tapa media foto si el texto es corto) — 10-oct-2026
-            ytop_pill = H - round(m*1.2) if H < 1500 else H - 190
+            ytop_pill = H - round(m*1.2) if H < 1500 else 1755
             cont = (f'<div style="position:absolute;left:0;right:0;bottom:0;padding:{round(m*0.62*escala)}px {m}px {H - ytop_pill + round(m*0.45*escala)}px;'
                     f'backdrop-filter:blur(26px) saturate(.85);-webkit-backdrop-filter:blur(26px);'
                     f'background:linear-gradient(180deg,rgba(26,33,46,.62),rgba(20,26,37,.78));border-top:1.2px solid rgba(202,211,221,.35);'
@@ -975,7 +978,7 @@ def r_panel_claro(bold, acc, cuerpo, fondo, lado="der", logo=("principal", "navy
            f'<div style="margin-top:{round(84*.27)}px">{M.barra(acc, 84, M.it_css("acento", 84, NAVY), fondo="rgba(202,211,221,.95)", alinear=("der" if lado == "der" else True))}</div>'
            f'<div style="width:120px;height:4px;background:#C9A570;margin:34px {"0 26px auto" if lado == "der" else "0 26px 0"}"></div>'
            f'<div style="{POP}font-style:italic;font-weight:300;font-size:36px;line-height:1.3;color:#3a4352;{"" if lado == "der" else "margin-left:-4px"}">{cuerpo}</div></div>')
-    panel = (f'<div style="position:absolute;left:-{X}px;right:-{X}px;top:-{X}px;padding:{(m+150 if H < 1500 else 300)+X}px {m+X}px {round(m*0.62)}px;'   # story: el logo baja a 210 px → el titular arranca debajo
+    panel = (f'<div style="position:absolute;left:-{X}px;right:-{X}px;top:-{X}px;padding:{(m+150 if H < 1500 else 400)+X}px {m+X}px {round(m*0.62)}px;'   # story: el logo baja a 210 px → el titular arranca debajo
              f'backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);'
              f'background:linear-gradient(180deg,rgba(241,236,228,.90),rgba(237,229,218,.84));border-bottom:1.2px solid rgba(210,181,138,.6)">{blk}</div>')
     body = (_veil("linear-gradient(0deg,rgba(14,18,26,.84) 0%,rgba(14,18,26,.45) 12%,rgba(14,18,26,0) 26%)") + panel + (_logo(*logo) if logo else '') + _pill())

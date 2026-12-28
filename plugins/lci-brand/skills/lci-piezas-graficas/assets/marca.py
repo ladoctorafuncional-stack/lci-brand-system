@@ -619,7 +619,7 @@ def _eye_story(txt, estilo="blue"):
 
 def t_story(eyebrow_txt, head_spans, sub=None, cta_pill=True, fondo=None, formato="story",
             theme="navy", sello="principal", sello_theme="blanco", eye="blue", acc=None,
-            pos="bottom", align="left", logo_pos=None, font="mencken", size=86):
+            pos="bottom", align="left", logo_pos=None, font="mencken", size=78):
     """Story editorial con EJES DE VARIACIÓN para que el feed no se vea igual (la Dra., 25-oct-2026:
     «no todas con el mismo alineado, mismo lado, misma tipografía; variar logos, su posición, y el texto
     arriba/centro/abajo»).
@@ -640,8 +640,8 @@ def t_story(eyebrow_txt, head_spans, sub=None, cta_pill=True, fondo=None, format
     else:
         tit=titular(head_spans,size=size)
     al={'left':'left','right':'right','center':'center'}[align]
-    blk=_eye_story(eyebrow_txt,eye)+'<div style="height:24px;"></div>'+tit
-    if sub: blk+='<div style="height:24px;"></div>'+subhead(sub)
+    blk=_eye_story(eyebrow_txt,eye)+'<div style="height:38px;"></div>'+tit     # §17: 38–58 px entre bloques
+    if sub: blk+='<div style="height:38px;"></div>'+subhead(sub)
     blk+='<div style="height:38px;"></div>'+hairline()
     blkdiv=f'<div style="text-align:{al};">{blk}</div>'
     pilldiv=(f'<div style="margin-top:44px;text-align:{al};">{pill()}</div>' if cta_pill else '')
@@ -655,16 +655,17 @@ def t_story(eyebrow_txt, head_spans, sub=None, cta_pill=True, fondo=None, format
     if pos=='bottom': rows.append(blkdiv)
     if not logo_top: rows.append('<div style="height:44px;"></div>'+lgdiv)
     rows.append(pilldiv)
+    pt = 250 if (logo_top and formato == 'story') else 108   # HISTORIA §17: logo desde y=250; la barra de contacto termina a ~109 px del borde (y=1811)
     col=('<div style="display:flex;flex-direction:column;height:100%;box-sizing:border-box;'
-         'padding:108px;">'+''.join(rows)+'</div>')
+         'padding:%dpx 108px 109px;">'%pt+''.join(rows)+'</div>')
     html=lienzo(formato, col, fondo=fondo, theme=theme)
     # Interlineado del titular FIJO: la itálica Mencken Head no debe agrandar su línea (la Dra.: «Los exosomas
     # muy alejado de son mensajeros»). Acento itálico fuera del dorado. Subhead grande y legible.
     ov=("<style>"
-        "h1.dh{line-height:1.0;}"
+        "h1.dh{line-height:1.04;}"
         "h1.dh .it{line-height:1.0;display:inline-block;}"
         f"#lienzo .it{{color:{acc};}}"
-        ".subhead{font-size:42px;font-weight:400;line-height:1.32;color:#eaeff4;}"
+        ".subhead{font-size:42px;font-weight:400;line-height:1.24;color:#eaeff4;}"
         ".theme-light .subhead{color:#3a4352;}</style>")
     return html.replace("</head>", ov+"</head>", 1)
 

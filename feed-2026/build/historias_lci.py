@@ -45,7 +45,7 @@ def bg_thumb(path, tw, cy, ang=-5, panel=PANEL):
 # ── texto ──
 def conn(t, px, col): return f'<div class="ln" style="{R.POP}font-weight:300;font-size:{px}px;line-height:1.0;color:{col};white-space:nowrap">{t}</div>'
 def hook(t, px, col): return f'<div class="ln hk" style="{M.it_css("hero_oscuro", px, col)}line-height:1.02;white-space:nowrap">{t}</div>'
-def body(t, col, px=42): return f'<div class="bd" style="{R.POP}font-weight:300;font-size:{px}px;line-height:1.34;color:{col};margin-top:46px;text-wrap:balance">{t}</div>'
+def body(t, col, px=42): return f'<div class="bd" style="{R.POP}font-weight:300;font-size:{px}px;line-height:1.24;color:{col};margin-top:48px;text-wrap:balance">{t}</div>'
 def ref(t, col, bottom): return f'<div style="position:absolute;left:{m}px;right:{m}px;top:{bottom}px;{R.POP}font-weight:300;font-size:26px;line-height:1.3;color:{col}">{t}</div>'
 def make_html(S, lang):
     M.IDIOMA = 'en' if lang == 'EN' else 'es'
@@ -54,16 +54,16 @@ def make_html(S, lang):
     else:
         R._logo = _logo_lci; M.pill = _pill0
     light = S.get('light', False); tc = NVH if light else WH; hc = S.get('hc') or (NVH if light else C_); cc = S.get('cc') or tc; bc = S.get('bc') or tc
-    px = S.get('hpx', 118); cpx = S.get('cpx', 80)
+    px = S.get('hpx', 78); cpx = S.get('cpx', 48)   # §17 (28-dic-2026): titular Mencken 60–78, frase 37–48; las piezas ya hechas conservan sus tamaños explícitos
     cl = ''.join(conn(t, cpx, cc) for t in S['c']); hl = ''.join(hook(t, px, hc) for t in S['h'])
-    bd = body(S['b'], bc, S.get('bpx', 42)) if S.get('b') else ''
-    pos = f"top:{S['top']}px" if 'top' in S else f"bottom:{S['bot']}px"
-    if S.get('bsep'): bd2 = f'<div style="position:absolute;left:{m}px;right:{m}px;bottom:{S["bsep"]}px">{bd.replace("margin-top:46px;","")}</div>'; bd = ''
+    bd = body(S['b'], bc, S.get('bpx', 31)) if S.get('b') else ''
+    pos = f"top:{S['top']}px" if 'top' in S else f"bottom:{S.get('bot', 213)}px"   # bloque anclado abajo: termina 48 px sobre la barra (y=1755)
+    if S.get('bsep'): bd2 = f'<div style="position:absolute;left:{m}px;right:{m}px;bottom:{S["bsep"]}px">{bd.replace("margin-top:48px;","")}</div>'; bd = ''
     else: bd2 = ''
     blk = f'<div id="tit" style="position:absolute;left:{m}px;right:{m}px;{pos}">{cl}{hl}{bd}</div>'
     rf = ref(S['ref'], bc, S['refy']) if S.get('ref') else ''
     lg = R._logo("principal", S.get('logo', 'navy' if light else 'blanco'), S.get('lpos', 'tl'))
-    lg = lg.replace('top:108px', f"top:{S.get('ly', 250)}px")
+    lg = lg.replace('top:250px', f"top:{S['ly']}px") if 'ly' in S else lg   # el logo ya sale desde y=250 (R._logo en historia)
     body_html = lg + blk + bd2 + rf + R._pill(light)
     bgd = M.foto(uri(img(S['bg']())), None)
     return R._doc(body_html, bgd, light)
