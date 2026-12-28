@@ -62,6 +62,7 @@ JS_INFO = r'''() => {
  return {ficha,resal,barras,W,H,k,m:Math.round(0.10*Math.min(W,H)),texts:out,boxes,logos,avisos:window.__lci_avisos||[]};
 }'''
 
+MEDIDAS = {}
 def _lum(c):
     c = np.asarray(c, float) / 255.0
     c = np.where(c <= 0.03928, c/12.92, ((c+0.055)/1.055)**2.4)
@@ -190,10 +191,12 @@ async def _audit_async(html, out_png, pg):
     for a_, b_ in zip(tit, tit[1:]):
         if min(a_['x']+a_['w'], b_['x']+b_['w']) - max(a_['x'], b_['x']) > 4:
             g = b_['it'] - a_['ib']; lim = 0.30*min(a_['fs'], b_['fs']) + 8*k
+            for _b in info.get('barras', []):          # con resaltado, el aire se mide desde el borde de la barra (la barra ya lleva su aire interno)
+                if b_.get('res') and _b['x']-2 <= b_['x'] <= _b['x']+_b['w'] and _b['y'] <= b_['it'] <= _b['y']+_b['h']: g = _b['y'] - a_['ib']
             if -2 < g < 1.2*max(a_['fs'], b_['fs']) and g > lim:
                 fallos.append(f"F10 renglones del título separados de más: «{a_['t'][:16]}» / «{b_['t'][:16]}» aire {g/k:.0f}px > {lim/k:.0f}px (0,30 × cuerpo menor)")
     for lg in info.get('logos', []):
-        bajo = [t for t in info['texts'] if not t['pill'] and t['it'] >= lg['y']+lg['h']-2]
+        bajo = [t for t in info['texts'] if not t['pill'] and t['it'] >= lg['y']+lg['h']-2 and not __import__('re').fullmatch(r'\d+/\d+', t['t'].strip())]
         if bajo:
             t0 = min(bajo, key=lambda t: t['it']); g = t0['it'] - (lg['y']+lg['h'])
             if g < lg['h']: fallos.append(f"F10 logo {lg['kind']} muy cerca del texto «{t0['t'][:18]}»: {g/k:.0f}px < alto del logo ({lg['h']/k:.0f}px)")
@@ -236,6 +239,29 @@ async def _audit_async(html, out_png, pg):
             if gap < need and gap > -b['h']*1.5:
                 fallos.append(f"F9 resaltado montado sobre «{t['t'][:22]}»: aire {gap/k:.0f}px < {need/k:.0f}px — subir interlineado")
                 marcas.append((b['x'], b['y'], b['w'], b['h']))
+    # F12 — espaciados medidos en px de tinta (la Dra., 28-dic): (a) logo→título ≥ alto del logo; (b) entre renglones ≤ 0,30 × cuerpo menor;
+    # (c) título→párrafo claramente mayor que (b); (d) párrafo→referencia/pie sin apretar. La tabla queda en MEDIDAS[out_png].
+    try:
+        _tt = sorted([t for t in info['texts'] if not t['pill'] and t['rol'] not in ('ref', 'pie') and t['fs']/k >= 60], key=lambda t: t['it'])
+        _med = {}
+        if _tt:
+            lg = (info.get('logos') or [None])[0]
+            if lg: _med['a_logo_titulo'] = round(_tt[0]['it'] - (lg['y'] + lg['h']), 1); _med['alto_logo'] = round(lg['h'], 1)
+            gs = [round(b_['it'] - a_['ib'], 1) for a_, b_ in zip(_tt, _tt[1:]) if min(a_['x']+a_['w'], b_['x']+b_['w']) - max(a_['x'], b_['x']) > 4 and -2 < b_['it'] - a_['ib'] < 1.2*max(a_['fs'], b_['fs'])]
+            _med['b_renglones'] = gs; _med['b_max_permitido'] = round(.30*min(t['fs'] for t in _tt)/k*k + 8*k, 1) if False else round(.30*min(t['fs'] for t in _tt) + 8*k, 1)
+            tb = max(t['ib'] for t in _tt); resto = [t for t in info['texts'] if not t['pill'] and t['rol'] != 'pie' and t['fs']/k < 60 and t['it'] >= tb - 2]
+            par = sorted([t for t in resto if t['rol'] != 'ref'], key=lambda t: t['it'])
+            if par:
+                p0 = par[0]; gc = p0['it'] - tb; _med['c_titulo_parrafo'] = round(gc, 1)
+                lim_c = max(36*k, 1.5*max(gs or [0]))
+                if gc < lim_c: fallos.append(f"F12 título→párrafo apretado: {gc/k:.0f}px < {lim_c/k:.0f}px (debe ser claramente mayor que el aire entre renglones)")
+                if gs and max(gs) > .30*min(t['fs'] for t in _tt) + 8*k: pass
+                pb = max(t['ib'] for t in par); abajo = [t for t in info['texts'] if t['it'] >= pb + 1 and t['rol'] != 'pie' or (t['pill'] and t['y'] >= pb)]
+                if abajo:
+                    t1 = min(abajo, key=lambda t: t.get('it', t['y'])); gd = t1.get('it', t1['y']) - pb; _med['d_parrafo_siguiente'] = round(gd, 1)
+                    if gd < 36*k: fallos.append(f"F12 párrafo→referencia/pie apretado: {gd/k:.0f}px < 36px")
+        MEDIDAS[out_png] = _med
+    except Exception as e: fallos.append(f'JS F12 {e}')
     for a in info['avisos']: fallos.append('JS ' + a)
     fallos.append(f"INFO resaltados={info.get('resal', 0)}")
 

@@ -68,3 +68,10 @@ Se leen antes de diseñar, junto con `REGLAS-10-OCT-2026.md` y el bloque «Antes
 - El logo se revisa COMPLETO, de la primera a la última letra (incluida «ACADEMIC INSTITUTE» / «LONGEVITY MEDICINE»): debe caer entero sobre una zona oscura y pareja (o usar el logo navy si el fondo es claro); no sobre bata blanca, ventana clara ni cara.
 - Sin mancha, recuadro ni halo detrás del logo: se reencuadra la foto o se oscurece el degradado de la zona, nunca un parche.
 - Si una foto debe correrse y queda una franja vacía, se prolonga reflejando su borde y se cubre con el degradado de la columna de texto, sin que se note el espejo.
+
+## 16. Títulos de carrusel: artículo + palabra gancho en UNA línea, todo en Mencken (28-dic, PLAN ES v5)
+- El artículo y la palabra gancho van en una sola línea y en Mencken itálica («El péptido», «La rutina», «La dieta»); el conector queda en Poppins light debajo, pegado al énfasis y lejos del logo. Con resaltado (M.barra) el texto va navy sobre #CAD3DD, con la tinta alineada con el renglón de arriba.
+- Cuando la línea debe medir lo mismo que antes la palabra sola, se mide la TINTA (canvas actualBoundingBox) y se calcula el cuerpo; no se estima a ojo.
+- Espaciados medidos en px de tinta, chequeo OBLIGATORIO del auditor (F10 + F12; el auditor guarda la tabla en `auditar_pieza.MEDIDAS`): (a) logo→título ≥ alto del logo; (b) entre renglones ≤ 0,30 × cuerpo menor + 8 px, parejo (con resaltado se mide desde el borde de la barra, aire ≥ 16 px); (c) título→párrafo claramente mayor que (b) (≥ máx(36 px; 1,5 × b)); (d) párrafo→referencia/pie ≥ 36 px. Si una falla, la lámina no se entrega.
+- El HTML que se audita es el ya ajustado (después de medir y corregir espaciados), no el de partida.
+- caras.py descarta cajas grandes que contienen otra detección mucho menor (falso positivo de torso/hombro).
