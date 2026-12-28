@@ -55,7 +55,7 @@ POST3 = [
  lambda: L('', '3', 'ráfagas intensas al día, de 1 o 2 minutos.', B(W7 + 'ia-corredora-terraza-poblado.jpg', 'claro', (0.2, 0, 1, 1), 16), light=True, al='left', y=.26, hs=380, bw=46),
  lambda: L('', '38 a 40 %', 'menos riesgo de muerte.<br>Es una asociación, no prueba causa.', B(W7 + 'ia-corredor-presidenta-h1.jpg', 'bw', (0.25, 0, 0.95, 1), 10), al='left', y=.30, hs=190, bw=42,
            veil="linear-gradient(90deg,rgba(14,18,26,.9),rgba(14,18,26,.75) 70%,rgba(14,18,26,.55))"),
- lambda: L('¿Dónde están', 'tus tres?', 'Con síntomas o enfermedad del corazón, consulta antes.', FXB('mesh_oscuro'), al='left', y=.25, hs=170, bw=40,
+ lambda: L('¿Dónde están', 'tus tres?', 'Con síntomas o enfermedad del corazón, consulta antes.', FXB('mesh_oscuro'), al='left', y=.34, hs=170, bw=40,
            veil="linear-gradient(0deg,rgba(14,18,26,.0),rgba(14,18,26,.0))"),
 ]
 POST4 = [
@@ -63,10 +63,10 @@ POST4 = [
  lambda: L('Quería', 'comprobarlo.', 'Medicina funcional que se pudiera medir, no solo creer.', B(BANK + 'clinica/pasillo-luces-doradas.jpg', 'calido', None, 6), al='left', y=.34, cap=150,
            veil="linear-gradient(90deg,rgba(14,18,26,.9),rgba(14,18,26,.72) 70%,rgba(14,18,26,.5))"),
  lambda: L('Ciencia, rigor y', 'tiempo para ti.', '', B(BANK + 'clinica-real/real-recepcion-logo.jpg', 'claro', None, 16), light=True, al='left', y=.36, barra=True, cap=130),
- lambda: L('Evidencia sin individualidad biológica', 'no alcanza<br>la excelencia.', '', FXB('mesh_oscuro'), al='left', y=.24, hs=112,
+ lambda: L('Evidencia sin individualidad biológica', 'no alcanza<br>la excelencia.', '', FXB('mesh_oscuro'), al='left', y=.34, hs=112,
            veil="linear-gradient(0deg,rgba(14,18,26,.0),rgba(14,18,26,.0))"),
 ]
-POSTS = [('07-ene', POST3, 5, {5: (['¿Dónde están', 'tus tres?'], 'Con síntomas')}),
+POSTS = [('07-ene', POST3, 5, {1: (['«No hago ejercicio»', 'no significa', 'cero.'], ''), 5: (['¿Dónde están', 'tus tres?'], 'Con síntomas')}),
          ('10-ene', POST4, 4, {2: (['Quería', 'comprobarlo.'], 'Medicina')})]
 async def main():
     async with async_playwright() as p:
@@ -77,8 +77,8 @@ async def main():
                 if os.environ.get('ONLY') and f'{nom}:{i}' not in os.environ['ONLY'].split(','): continue
                 h = f()
                 if i > 1: h = contador_n(h, i, tot)
-                if (nom, i) == ('07-ene', 5): h = add(h, creds(330) + refs('[1] doi:10.1038/s41591-022-02100-x', 275))
-                if (nom, i) == ('10-ene', 4): h = add(h, creds(330))
+                if (nom, i) == ('07-ene', 5): h = h.replace('font-size:46px;line-height:1.2', 'font-size:96px;line-height:1.0', 1)
+                if (nom, i) == ('07-ene', 5): h = add(h, refs('[1] doi:10.1038/s41591-022-02100-x', 275))
                 open(f'{SC}cr3_{nom}_{i}.html', 'w').write(h)
                 await pg.set_content(h)
                 try: await pg.wait_for_function('window.__lci_listo===true', timeout=6000)
