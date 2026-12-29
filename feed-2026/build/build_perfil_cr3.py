@@ -15,6 +15,7 @@ _rep("bc='#3a4352' if light else '#e9e4da'","bc='#2A3649' if light else '#CAD3DD
 _rep("blk=(f'<div style=\"{R.POP}font-weight:300;font-size:46px;line-height:1.2;color:{tc}\">{pre}</div>' if pre else '')",
      "blk=''.join(f'<div style=\"{R.POP}font-weight:300;font-size:{PRE[\"s\"]}px;line-height:1.0;color:{tc}\">{t}</div>' for t in pre.split('<br>')) if pre else ''")
 _rep("bw or 38","bw or 46")
+_rep("line-height:1.38;color:{bc}","line-height:1.23;color:{bc}")
 _rep("font-style:italic;font-weight:300;font-size:40px;letter-spacing:.12em;text-transform:uppercase;line-height:1;color:#f1ede6","font-weight:300;font-size:96px;line-height:1.0;color:#fff")
 _rep("color:#e6dfd3","color:#CAD3DD")
 exec(src[:src.index('POST1=[')])          # reutiliza el motor y los helpers (L, cover, F, V, fit, contador…)
@@ -48,8 +49,8 @@ def creds(bottom):
     return (f'<div style="position:absolute;left:{m}px;right:{m}px;bottom:{bottom}px;height:190px;border-radius:24px;background:rgba(237,229,218,.96);'
             f'display:flex;align-items:center;justify-content:center;gap:44px;z-index:5;box-shadow:0 10px 40px rgba(0,0,0,.25)">{row}</div>')
 def refs(txt, bottom):
-    return (f'<div style="position:absolute;left:{m}px;right:{m}px;bottom:{bottom}px;z-index:5;font-family:Poppins,sans-serif;font-weight:300;font-size:21px;'
-            f'line-height:1.35;color:#CAD3DD">{txt}</div>')
+    return (f'<div style="position:absolute;left:{m}px;right:{m}px;bottom:{bottom}px;z-index:5;font-family:Poppins,sans-serif;font-weight:400;font-size:28px;'
+            f'line-height:1.3;color:#FFFFFF">{txt}</div>')
 def add(h, extra):
     return re.sub(r'(<[^>]*id="lienzo"[^>]*>)', lambda mm: mm.group(1) + extra, h, 1)
 
@@ -72,13 +73,14 @@ def cover10():
 W7 = BANK + 'lifestyle/'
 POST3 = [
  lambda: cover('«No hago<br>ejercicio»<br>no significa', 'cero.', None, '', B(W7 + 'ia-corredor-presidenta-v.jpg', 'azul')),
- lambda: L('', '25.241', 'personas que no hacían ejercicio, con acelerómetro, 6,9 años [1].', B(W7 + 'cuerdas-entrenamiento.jpg', 'azul', None, 8), al='left', y=.30, hs=250, bw=50,
-           veil="linear-gradient(90deg,rgba(14,18,26,.78),rgba(14,18,26,.55) 70%,rgba(14,18,26,.3))"),
- lambda: L('', '3', 'ráfagas intensas al día, de 1 o 2 minutos.', B(W7 + 'ia-corredora-terraza-poblado.jpg', 'claro', (0.2, 0, 1, 1), 16), light=True, al='left', y=.26, hs=380, bw=50),
- lambda: L('', '38 a 40 %', 'menos riesgo de muerte.<br>Es una asociación,<br>no prueba causa.', B(W7 + 'ia-corredor-presidenta-h1.jpg', 'bw', (0.25, 0, 0.95, 1), 10), al='left', y=.30, hs=190, bw=50,
-           veil="linear-gradient(90deg,rgba(14,18,26,.9),rgba(14,18,26,.75) 70%,rgba(14,18,26,.55))"),
- lambda: L('¿Dónde están', 'tus tres?', 'Con síntomas o enfermedad del corazón, consulta antes.', B(W7 + 'ia-corredor-presidenta-h2.jpg', 'bw', (0.2, 0, 1, 1), 10), al='left', y=.30, hs=170, bw=48,
-           veil="linear-gradient(90deg,rgba(14,18,26,.8),rgba(14,18,26,.58) 70%,rgba(14,18,26,.32))"),
+ lambda: L('', '25.241', 'personas que no hacían ejercicio, con acelerómetro, 6,9 años [1].', B(W7 + 'cuerdas-entrenamiento.jpg', 'natural', None, 0), al='left', y=.30, hs=250, bw=50,
+           veil="linear-gradient(90deg,rgba(14,18,26,.70),rgba(14,18,26,.46) 66%,rgba(14,18,26,.1))"),
+ lambda: L('', '3', 'ráfagas intensas al día, de 1 o 2 minutos.', B(W7 + 'ia-corredora-terraza-poblado.jpg', 'natural', (0.2, 0, 1, 1), 0), light=True, al='left', y=.26, hs=380, bw=50,
+           veil="linear-gradient(90deg,rgba(236,241,246,.88),rgba(236,241,246,.66) 64%,rgba(236,241,246,.12))"),
+ lambda: L('', '38 a 40 %', 'menos riesgo de muerte.<br>Es una asociación,<br>no prueba causa.', B(W7 + 'ia-corredor-presidenta-h1.jpg', 'natural', (0.25, 0, 0.95, 1), 0), al='left', y=.30, hs=190, bw=50,
+           veil="linear-gradient(90deg,rgba(14,18,26,.72),rgba(14,18,26,.48) 70%,rgba(14,18,26,.1))"),
+ lambda: L('¿Dónde están', 'tus tres?', 'Con síntomas o enfermedad del corazón, consulta antes.', B(W7 + 'ia-corredor-presidenta-h2.jpg', 'natural', (0.2, 0, 1, 1), 0), al='left', y=.30, hs=170, bw=48,
+           veil="linear-gradient(90deg,rgba(14,18,26,.72),rgba(14,18,26,.48) 70%,rgba(14,18,26,.1))"),
 ]
 POST4 = [
  lambda: cover10(),
@@ -89,7 +91,7 @@ POST4 = [
            veil="linear-gradient(90deg,rgba(14,18,26,.9),rgba(14,18,26,.75) 70%,rgba(14,18,26,.55))"),
 ]
 HOOKC = {('07-ene', 1): '#FFFFFF', ('07-ene', 2): '#CAD3DD', ('07-ene', 4): '#AFCAE4', ('07-ene', 5): '#FFFFFF', ('10-ene', 1): '#CAD3DD', ('10-ene', 2): '#FFFFFF', ('10-ene', 4): '#AFCAE4'}
-POSTS = [('07-ene', POST3, 5, {1: (['«No hago', 'ejercicio»', 'no significa', 'cero.'], ''), 5: (['¿Dónde están', 'tus tres?'], 'Con síntomas')}),
+POSTS = [('07-ene', POST3, 5, {1: (['«No hago', 'ejercicio»', 'no significa', 'cero.'], ''), 2: (['25.241'], 'personas que no'), 4: (['38 a 40 %'], 'menos riesgo'), 5: (['¿Dónde están', 'tus tres?'], 'Con síntomas')}),
          ('10-ene', POST4, 4, {2: (['Quería', 'comprobarlo.'], 'Medicina'), 3: (['Ciencia, rigor y', 'tiempo para ti.'], ''), 4: (['Evidencia sin', 'individualidad', 'biológica', 'no alcanza', 'la excelencia.'], '')})]
 async def main():
     async with async_playwright() as p:
@@ -103,7 +105,7 @@ async def main():
                 h = f()
                 if (nom, i) == ('10-ene', 4): h = h.replace('line-height:1.02;white-space:nowrap">no alcanza', 'line-height:.945;white-space:nowrap">no alcanza')
                 if i > 1: h = contador_n(h, i, tot)
-                if (nom, i) == ('07-ene', 5): h = add(h, refs('[1] doi:10.1038/s41591-022-02100-x', 275))
+                if (nom, i) == ('07-ene', 5): h = add(h, refs('[1] Stamatakis E, et al. Nat Med. 2022;28(12):2521-9. doi:10.1038/s41591-022-02100-x', 275))
                 open(f'{SC}cr3_{nom}_{i}.html', 'w').write(h)
                 await pg.set_content(h)
                 try: await pg.wait_for_function('window.__lci_listo===true', timeout=6000)
@@ -113,7 +115,14 @@ async def main():
                     g = (await pg.evaluate('(' + open('/home/user/lci-brand-system/feed-2026/build/medir_tit.js').read() + ')(["Por qué fundé","mi clínica."],"",0,null)'))['gaps'][0]
                     await pg.evaluate('(d)=>{const w=document.createTreeWalker(document.getElementById("lienzo"),NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode()){if(n.textContent.indexOf("Por qué fundé")>=0){n.parentElement.style.position="relative";n.parentElement.style.top=d+"px";}}}', g - 22)
                     print('10-ene 1 gap tinta antes', g, 'despues', (await pg.evaluate('(' + open('/home/user/lci-brand-system/feed-2026/build/medir_tit.js').read() + ')(["Por qué fundé","mi clínica."],"",0,null)'))['gaps'])
-                if i in AJX: print(nom, i, await pg.evaluate('(' + open('/home/user/lci-brand-system/feed-2026/build/medir_tit.js').read() + ')(' + json.dumps(AJX[i][0]) + ',' + json.dumps(AJX[i][1]) + ',22,40)'))
+                if (nom, i) == ('07-ene', 3):
+                    await pg.evaluate('()=>{const c=[...document.querySelectorAll("div")].find(e=>e.textContent==="3/5");if(c)c.textContent="x/5"}')
+                    mj = '(' + open('/home/user/lci-brand-system/feed-2026/build/medir_tit.js').read() + ')(["3"],"ráfagas intensas",0,null)'
+                    g0 = (await pg.evaluate(mj))['body']
+                    await pg.evaluate('(d)=>{const w=document.createTreeWalker(document.getElementById("lienzo"),NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode()){if(n.textContent.indexOf("ráfagas intensas")>=0){const e=n.parentElement;e.style.marginTop=((parseFloat(getComputedStyle(e).marginTop)||0)+d)+"px";}}}', 42 - g0)
+                    print('07-ene 3 gap antes', g0, 'despues', (await pg.evaluate(mj))['body'])
+                    await pg.evaluate('()=>{const c=[...document.querySelectorAll("div")].find(e=>e.textContent==="x/5");if(c)c.textContent="3/5"}')
+                if i in AJX: print(nom, i, await pg.evaluate('(' + open('/home/user/lci-brand-system/feed-2026/build/medir_tit.js').read() + ')(' + json.dumps(AJX[i][0]) + ',' + json.dumps(AJX[i][1]) + ',23,42)'))
                 await pg.locator('#lienzo').screenshot(path=f'{BASE}{nom}/0{i}.png'); print(nom, i, 'ok')
         await b.close()
 asyncio.run(main())
