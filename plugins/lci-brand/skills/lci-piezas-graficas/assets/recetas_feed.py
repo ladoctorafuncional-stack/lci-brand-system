@@ -223,11 +223,13 @@ def _logo(kind, theme, pos, size=None, xl=None):
     raise ValueError(pos)
 def _pill_web(x, w=None, y=None):
     """Cápsula SOLO-WEB dentro del vidrio (10-oct-2026). x = borde izquierdo del texto (dentro del vidrio)."""
+    if not M.CAPSULA_CONTACTO: return ''   # 29-dic-2026: sin cápsula de contacto
     m = M.margen(W, H); y = H - round(m*1.2) if y is None else y
     return (f'<div data-rol="pie" style="position:absolute;left:{round(x)}px;top:{y}px;">{M.pill(solo_web=True)}</div>')
 def _pill(light=False, top=None, vidrio=False):
     """Cápsula de contacto: dentro de los márgenes laterales (10 % del lado corto) y centrada en la banda del
     margen inferior — es lo único que vive fuera de la zona segura (guía de márgenes de la Dra., 10-oct-2026)."""
+    if not M.CAPSULA_CONTACTO: return ''   # 29-dic-2026: sin cápsula de contacto
     m = M.margen(W, H); ph = 58
     y = round(H*top) if top else (H - round(m*1.2) if H < 1500 else 1755)   # HISTORIAS (§17): barra de contacto de y=1755 a 1811 (~109 px del borde)
     # (antes: H - 190)   # story: por encima de la barra de respuesta (250 px)   # misma altura que la cápsula de Paola en «Reclaim» (≈0.905 H), no pegada al borde

@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.2.0 — 2026-12-29
+- Regla de la Dra.: las piezas ya NO llevan la cápsula de contacto (web/WhatsApp). `marca.pill()` devuelve vacío por defecto (`CAPSULA_CONTACTO=False`; `pill(forzar=True)` para el caso excepcional) y `recetas_feed._pill/_pill_web` también. Reglas actualizadas en CORRECCIONES-28-DIC, REGLAS-10-OCT y SKILL.md.
+
 ## 1.1.0 — 2026-10-25
 Variedad de soportes y acentos (pedido de la Dra.: el panel de vidrio a media pieza se repetía demasiado).
 - `r_natural`: nuevos soportes de Paola `linea` (texto directo + línea con nodos y viñetas), `tarjeta` (tarjeta con filo, filete y viñetas) y `blur` (desenfoque local solo detrás del titular); parámetro `vinetas=`.

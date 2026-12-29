@@ -321,7 +321,9 @@ _WA=('<svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15l-1.4 5 5.1-1.3A
 TEL={"en":"(+57) 300 002 71 15","es":"(+57) 301 512 39 91"}
 IG={"en":"@longevityclinicalinstitute","es":"@institutoclinicodelongevidad"}   # Instagram por idioma (oct 2026)
 IDIOMA="en"   # el feed LCI es en inglés; las piezas en español deben poner M.IDIOMA="es"
-def pill(institucional=True, fill=False, idioma=None, solo_web=False):
+CAPSULA_CONTACTO=False   # 29-dic-2026 (Dra.): las piezas YA NO llevan la cápsula de contacto (web + WhatsApp): ruido visual. True solo si ella la pide expresamente.
+def pill(institucional=True, fill=False, idioma=None, solo_web=False, forzar=False):
+    if not (CAPSULA_CONTACTO or forzar): return ''
     """solo_web=True (regla de la Dra., 10-oct-2026): en piezas con VIDRIO OPACO la cápsula va DENTRO del vidrio y lleva
     SOLO la página web de la clínica — así ningún elemento se sale del vidrio."""
     tel=TEL[idioma or IDIOMA]; ig=IG[idioma or IDIOMA]
