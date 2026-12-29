@@ -53,7 +53,7 @@ JS_INFO = r'''() => {
    const it=bl(e,false)-mt.actualBoundingBoxAscent-R.top, ib=bl(e,true)+mt.actualBoundingBoxDescent-R.top;
    out.push({it,ib,t:t.slice(0,60),len:t.length,fs:parseFloat(cs.fontSize),ls:parseFloat(cs.letterSpacing)||0,tt:cs.textTransform,
      rol:rr?rr.getAttribute('data-rol'):'',col:cs.color,pill:!!e.closest('.pill'),res:!!e.closest('[data-resaltado]'),pila:!!e.closest('[data-pila]'),
-     x:b.left-R.left,y:b.top-R.top,w:b.width,h:b.height});
+     aparte:!!e.closest('[data-aparte]'),x:b.left-R.left,y:b.top-R.top,w:b.width,h:b.height});
  });
  const logos=[...L.querySelectorAll('img[data-logo]')].map(i=>{const r=i.getBoundingClientRect();return {kind:i.getAttribute('data-logo'),x:r.left-R.left,y:r.top-R.top,w:r.width,h:r.height};});
  const resal=L.querySelectorAll('[data-resaltado]').length;
@@ -289,12 +289,19 @@ async def _audit_async(html, out_png, pg):
             for i, g in enumerate(gt):
                 if not (LO - 0.5 <= g <= HI + 0.5): fallos.append(f"F13 aire entre renglones del título «{bloque[i][4]}» / «{bloque[i+1][4]}»: {g/k:.0f}px, debe ser 23 ±3")
                 if gb[i] > HI + 0.30*bloque[i][3] + 1: fallos.append(f"F13 hueco escondido por un descendente entre «{bloque[i][4]}» / «{bloque[i+1][4]}»: {gb[i]/k:.0f}px desde la línea base")
+        # Separación excesiva: dos renglones de título a más de 90 px ya no se dan por «bloques distintos» en silencio.
+        # Si de verdad son dos bloques, se declara con data-aparte en el segundo.
+        _ap = [(t['it'], t['ib']) for t in tit_ if t.get('aparte')]
+        for a_, b_ in zip(tl, tl[1:]):
+            g = b_[0] - a_[1]
+            if g >= 90*k and not any(i0 - 2 <= b_[0] <= i1 + 2 for i0, i1 in _ap):
+                fallos.append(f"F13 renglones del título muy separados «{a_[4]}» / «{b_[4]}»: {g/k:.0f}px, debe ser 23 ±3 (si son dos bloques distintos: data-aparte)")
         if bloque and pl:
             sig = [p for p in pl if p[0] >= bloque[-1][1] - 2]
             if sig:
                 gc = round(sig[0][0] - bloque[-1][1], 1); med['c_titulo_parrafo'] = gc
                 if gc <= 130*k and not (38*k - .5 <= gc <= 46*k + .5): fallos.append(f"F13 título→párrafo: {gc/k:.0f}px, debe ser 42 ±4")
-                elif gc > 130*k: med['c_nota'] = 'párrafo anclado aparte (bloques separados)'
+                elif gc > 130*k: med['c_nota'] = 'párrafo anclado aparte (bloques separados)'; fallos.append(f"INFO F13 título→párrafo: {gc/k:.0f}px; confirmar que el párrafo va anclado aparte a propósito")
         if len(pl) >= 2:
             gp = [round(pl[i+1][0] - pl[i][1], 1) for i in range(len(pl)-1) if 0 <= pl[i+1][0] - pl[i][1] < 40*k]
             med['d_renglones_parrafo'] = gp
