@@ -23,9 +23,10 @@ def bloque(inner, top=None, bottom=None, left=m, right=m):
 CP = dict(c=62, h=104, p=36)     # conector, gancho, párrafo
 # ── 1 · portada: ella con el micrófono (foto 01, sin voltear: tiene letras) ──
 def l1(g=(0, 0, 0, 0)):
-    im = crop_to(FD + 'b01.jpg', (0.10, 0.0973, 0.10 + 0.705, 0.0973 + 0.66094))
-    a = arr(im); a = sh(a, .0, .22, .78, NAVY, up=True); a = sh(a, .50, .90, .93, NAVY); bg = out(a)
-    t = bloque(cn('Un congreso.', CP['c'], '#fff') + gap(g[0]) + hk('Tres', CP['h'], '#fff') + gap(g[1]) + hk('conferencias mías.', CP['h'], '#fff') + gap(g[2]) + pr('Barranquilla, septiembre de 2026.', CP['p'], '#fff', shadow=True), bottom=135)
+    y0 = 0.0973 + 0.045
+    im = crop_to(FD + 'b01.jpg', (0.10, y0, 0.10 + 0.705, y0 + 0.66094))
+    a = arr(im); a = sh(a, .0, .22, .78, NAVY, up=True); a = sh(a, .47, .74, .94, NAVY); bg = out(a)
+    t = bloque(cn('Un congreso.', CP['c'], '#fff') + gap(g[0]) + hk('Tres conferencias', CP['h'], '#fff') + gap(g[1]) + hk('mías.', CP['h'], '#fff') + gap(g[2]) + pr('Barranquilla, septiembre de 2026.', CP['p'], '#fff', shadow=True), bottom=108)
     return doc(bg, t)
 # ── 2 · clara: las cuatro uchuvas, fondo de beige a blanco azulado frío ──
 def uch():
@@ -36,38 +37,56 @@ def uch():
     cool = np.array([246, 249, 253])/255.; bgc = cool[None, None, :]*k[..., None]**1.15
     out_ = a*fr[..., None] + bgc*(1 - fr[..., None])
     return Image.fromarray((np.clip(out_, 0, 1)*255).astype('uint8'))
-def l2(g=(0, 0, 0), dy=110, esc=.64):
+def l2(g=(0, 0, 0), esc=.655):
+    """Fondo REAL de la foto (1536×2752) a escala .655; solo faltan ~36 px por lado y se completan con reflejo (continuo, sin costura)."""
     im = uch(); sw = round(im.width*esc); sh_ = round(im.height*esc); im = im.resize((sw, sh_), Image.LANCZOS)
-    canvas = np.ones((H, W, 3))*np.array([246, 249, 253])/255.
-    # fila de uchuvas: y≈1385 (en el original) → y destino ≈ 930+dy; se prolonga el borde lateral (fondo liso) hasta llenar el ancho
-    fy = round(1385*esc); oy = 930 + dy - fy; ox = (W - sw)//2
-    a = np.asarray(im).astype(float)/255.
-    big = np.ones((H, sw, 3))*0
-    # recorte vertical y relleno por réplica del borde (arriba/abajo)
-    y0 = max(0, -oy); y1 = min(sh_, H - oy)
-    big = np.concatenate([np.repeat(a[:1], max(0, oy), 0), a[y0:y1], np.repeat(a[-1:], max(0, H - (oy + sh_)), 0)], 0)[:H]
-    canvas = np.concatenate([np.repeat(big[:, :1], ox, 1), big, np.repeat(big[:, -1:], W - sw - ox, 1)], 1)
-    canvas = cv2.GaussianBlur(canvas.astype('float32'), (0, 0), 0.0001) if False else canvas
+    a = np.asarray(im).astype(float)/255.; pad = (W - sw)//2; r = W - sw - pad
+    top = 0
+    a = a[top:top + H]
+    canvas = np.concatenate([a[:, 1:pad + 1][:, ::-1], a, a[:, -r - 1:-1][:, ::-1]], 1)
     bg = out(canvas)
     t = bloque(cn('Hablé de', CP['c'], NV) + gap(g[0]) + hk('metabolismo,', 140, NV) + gap(g[1]) + pr('y de cómo lo que comes, cuánto y cuándo puede influir en la forma en que envejeces.', CP['p'], NV, 864), top=330)
     return doc(bg, t, True, 'navy')
 # ── 3 · auditorio (foto 02, 960×1280: no se acerca más del ancho completo) ──
 def l3(g=(0, 0, 0)):
-    im = Image.open(FD + 'b02.jpg').convert('RGB'); s = W/im.width; im = im.resize((W, round(im.height*s)), Image.LANCZOS)
-    y0 = 0; im = im.crop((0, y0, W, y0 + H)); a = arr(im); a = sh(a, .0, .24, .80, NAVY, up=True); a = sh(a, .52, .86, .88, NAVY); bg = out(a)
+    im = Image.open(FD + 'b03_.jpg' if False else FD + 'b02.jpg').convert('RGB'); s_ = W/im.width; im = im.resize((W, round(im.height*s_)), Image.LANCZOS)
+    im = im.crop((0, 0, W, H)); a = arr(im)
+    # blanco corregido (la sala salía verdosa): ganancia por canal hacia gris medio, sin tocar el rojo del vestido de forma local
+    mu = a.reshape(-1, 3).mean(0); a = np.clip(a*(mu.mean()/mu)[None, None, :]**.9, 0, 1)
+    yy, xx = np.mgrid[0:H, 0:W]
+    # luz sobre la tarima y la pantalla
+    lg = np.exp(-(((xx - 560)/330.)**2 + ((yy - 520)/300.)**2)); a = np.clip(a*(1 + .30*lg[..., None]), 0, 1)
+    # pendones de la izquierda (dos) más abajo de tono; el de la derecha un poco
+    for cx, cy, rx, ry, f in ((215, 780, 105, 170, .62), (865, 560, 50, 85, .35)):
+        mk = np.exp(-(((xx - cx)/rx)**4 + ((yy - cy)/ry)**4)); a = a*(1 - f*mk[..., None])
+    a = sh(a, .0, .36, .90, NAVY, up=True); a = sh(a, .60, .90, .86, NAVY); bg = out(a)
     t = bloque(cn('Hablé del', CP['c'], '#fff') + gap(g[0]) + hk('cerebro,', 150, '#fff') + gap(g[1]) + pr('y de cuidar los años en que tu mente funciona bien.', CP['p'], '#fff', 800, True), bottom=135)
     return doc(bg, t)
 # ── 4 · cierre: ella con la escarapela (foto 03, al derecho) ──
+def mask03():
+    f = FD + 'm03.png'
+    if not os.path.exists(f):
+        from rembg import remove, new_session
+        im = Image.open(FD + 'b03.jpg').convert('RGB'); im.thumbnail((1080, 1440)); remove(im, session=new_session('u2net_human_seg'), only_mask=True).save(f)
+    return np.asarray(Image.open(f).convert('L')).astype(float)/255.
 def l4(g=(0, 0, 0, 0), off=0.5):
-    im = Image.open(FD + 'b03.jpg').convert('RGB'); s = W/im.width; im = im.resize((W, round(im.height*s)), Image.LANCZOS)
-    y0 = round((im.height - H)*off); im = im.crop((0, y0, W, y0 + H)); a = arr(im)
-    a = sh(a, .0, .22, .72, NAVY, up=True)
-    # el texto va abajo a la izquierda: velo navy suave en diagonal, que también apaga las marcas de abajo (Formulabs)
-    yy, xx = np.mgrid[0:H, 0:W]; t_ = np.clip((yy/H - .38)/.26, 0, 1)*np.clip(1 - xx/W*.50, 0, 1); t_ = t_*t_*(3 - 2*t_)*.95
-    t2 = np.clip((yy/H - .76)/.20, 0, 1); t2 = t2*t2*(3 - 2*t2)*.93; t_ = np.maximum(t_, t2)
+    im = Image.open(FD + 'b03.jpg').convert('RGB'); s_ = W/im.width; im = im.resize((W, round(im.height*s_)), Image.LANCZOS)
+    y0 = round((im.height - H)*off); a0 = np.asarray(im).astype(float)/255.
+    mk = cv2.GaussianBlur(np.clip((mask03() - .55)/.3, 0, 1), (0, 0), 3)
+    yy, xx = np.mgrid[0:im.height, 0:W]
+    mk = np.maximum(mk, np.clip((xx - 500)/60., 0, 1)*np.clip((yy - 560)/60., 0, 1))      # la escarapela siempre nítida
+    bl = cv2.GaussianBlur(a0, (0, 0), 16)                                                     # solo el telón: retrato
+    a = (a0*mk[..., None] + bl*(1 - mk[..., None]))[y0:y0 + H]
+    yy, xx = np.mgrid[0:H, 0:W]
+    # arriba a la derecha (logo): caída natural, sin recuadro
+    tr = np.clip(1 - np.hypot((xx - 980)/700., (yy - 40)/330.), 0, 1); tr = tr*tr*(3 - 2*tr)*.9
+    a = a*(1 - tr[..., None]) + np.array(NAVY)/255.*tr[..., None]
+    a = sh(a, .0, .22, .45, NAVY, up=True)
+    t_ = np.clip((yy/H - .38)/.26, 0, 1)*np.clip(1 - xx/W*.50, 0, 1); t_ = t_*t_*(3 - 2*t_)*.95
+    t2 = np.clip((yy/H - .74)/.16, 0, 1); t2 = t2*t2*(3 - 2*t2)*.97; t_ = np.maximum(t_, t2)
     a = a*(1 - t_[..., None]) + np.array(NAVY)/255.*t_[..., None]; bg = out(a)
     t = bloque(cn('Y de', CP['c'], '#fff') + gap(g[0]) + hk('inflamación', 88, '#fff') + gap(g[1]) + hk('silenciosa.', 88, '#fff') + gap(g[2]) + pr('La que acompaña al<br>envejecimiento sin avisar.', CP['p'], '#fff', 460, True), bottom=135, right=500)
-    return doc(bg, t)
+    return R._doc(R._logo("principal", "blanco", "tr") + t + R._pill(False), M.foto(bg, None), False)
 SL = {'01': l1, '02': l2, '03': l3, '04': l4}
 async def render(keys=None, G=None):
     async with async_playwright() as p:
@@ -82,5 +101,5 @@ async def render(keys=None, G=None):
         await b.close(); return res
 
 
-G = {'01': (-11, -17, 37), '02': (-27, 34), '03': (-35, 34), '04': (-15, 4, 21)}
+G = {'01': (-3, 1, 17, 0), '02': (-27, 34), '03': (-35, 34), '04': (-15, 4, 21)}
 if __name__ == '__main__': asyncio.run(render(sys.argv[1:] or None, G))

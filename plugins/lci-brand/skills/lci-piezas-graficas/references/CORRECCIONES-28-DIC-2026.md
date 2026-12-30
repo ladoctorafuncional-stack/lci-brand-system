@@ -96,3 +96,10 @@ Reemplaza (solo para historias de LCI y de Carolina Rodríguez MD): SKILL.md pun
 - Fotos reales: solo encuadre, luz y velo; nunca voltear si hay letras/pantallas/insignias; no ampliar con IA; un foto de 960 px de ancho se usa a ancho completo, sin más zoom.
 - Marcas de patrocinadores (banners, fondos, «Formulabs» de la insignia) se atenúan con el velo navy, sin parches ni borrado.
 - En títulos de dos líneas gancho, cada línea es un bloque propio (el interlineado de 23 px se mide entre líneas de tinta, no con line-height).
+
+## FONDO PROLONGADO SIN RAYAS · LOGO NO SOBRE PELO NI JUNTO A OTRA MARCA (30-dic-2026)
+- Si una foto no llega al formato, se usa el fondo REAL a mayor escala; lo que falte se completa con reflejo de la propia textura (continuo), nunca replicando la última fila/columna (deja rayas y costuras). Se revisa subiendo el contraste: no debe verse ninguna raya ni costura.
+- El logo no va sobre el pelo, la cara, pantallas ni junto a la marca de otro (patrocinador, telón): se pasa a la otra esquina y el fondo se oscurece con una caída de luz amplia y natural, sin recuadro.
+- Techos con luces y vigas bajo el logo: caída de luz amplia desde arriba hasta que «LONGEVITY MEDICINE» se lea.
+- Telón con marcas de terceros detrás de un retrato: se desenfoca solo el fondo (máscara de la persona, borde del pelo intacto) hasta que no se lean; ella y la escarapela, nítidas.
+- Foto de sala verdosa/apagada: corregir blanco y subir la luz de lo principal (tarima, pantalla, vestido) antes de velar.
