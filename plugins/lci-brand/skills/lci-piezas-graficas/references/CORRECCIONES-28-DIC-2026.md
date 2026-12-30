@@ -90,3 +90,9 @@ Reemplaza (solo para historias de LCI y de Carolina Rodríguez MD): SKILL.md pun
 - **Deja de valer** todo lo que pedía esa cápsula: «cápsula de contacto a H − 1,2 × margen», la barra de contacto de historias (y=1755), la banda del margen inferior reservada para ella y «cápsula de contacto en todas las piezas». Al quitarla, el espacio se reparte entre el contenido (no se deja un hueco vacío al pie); las referencias [n] siguen en su zona.
 - **No cambia** el piso tipográfico: sigue siendo 19 px (LCI) / el mínimo que fije cada regla; solo se elimina el elemento, no el tamaño mínimo. Las cápsulas de resaltado de texto de la academia (p. ej. «CEREBROLYSIN · DEMENCIA VASCULAR») NO son la cápsula de contacto y se mantienen.
 - Excepción: solo si la Dra. la pide expresamente para una pieza concreta (documentos, firma de correo, carnet y membretes no son piezas de redes y no se tocan).
+
+## FOTOS REALES DE LA DRA. EN CARRUSELES (9-ene-2027, «Tres conferencias mías»)
+- Las fotos originales de la Dra. (congresos, selfies, insignias) NO se suben al repositorio público: el script de la pieza las lee de una carpeta externa (`FOTOS_09ENE`) y solo se commitean las láminas terminadas.
+- Fotos reales: solo encuadre, luz y velo; nunca voltear si hay letras/pantallas/insignias; no ampliar con IA; un foto de 960 px de ancho se usa a ancho completo, sin más zoom.
+- Marcas de patrocinadores (banners, fondos, «Formulabs» de la insignia) se atenúan con el velo navy, sin parches ni borrado.
+- En títulos de dos líneas gancho, cada línea es un bloque propio (el interlineado de 23 px se mide entre líneas de tinta, no con line-height).
