@@ -103,3 +103,4 @@ Reemplaza (solo para historias de LCI y de Carolina Rodríguez MD): SKILL.md pun
 - Techos con luces y vigas bajo el logo: caída de luz amplia desde arriba hasta que «LONGEVITY MEDICINE» se lea.
 - Telón con marcas de terceros detrás de un retrato: se desenfoca solo el fondo (máscara de la persona, borde del pelo intacto) hasta que no se lean; ella y la escarapela, nítidas.
 - Foto de sala verdosa/apagada: corregir blanco y subir la luz de lo principal (tarima, pantalla, vestido) antes de velar.
+- Después de desenfocar un fondo con letras, revisar AMPLIADO (400 %) el contorno del pelo y de los objetos: la máscara de la persona suele quedar holgada y deja trozos nítidos de letras pegados al borde. Solución: erosionar la máscara (~14 px, borde suave), construir el fondo desenfocado solo con píxeles de telón (convolución normalizada, sin mezcla con el pelo) y dar a objetos como la escarapela su propio polígono nítido.

@@ -72,10 +72,16 @@ def mask03():
 def l4(g=(0, 0, 0, 0), off=0.5):
     im = Image.open(FD + 'b03.jpg').convert('RGB'); s_ = W/im.width; im = im.resize((W, round(im.height*s_)), Image.LANCZOS)
     y0 = round((im.height - H)*off); a0 = np.asarray(im).astype(float)/255.
-    mk = cv2.GaussianBlur(np.clip((mask03() - .55)/.3, 0, 1), (0, 0), 3)
+    mm = mask03(); ER = int(os.environ.get('ER', 14))
+    tight = cv2.erode((mm > .5).astype('uint8'), cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2*ER + 1, 2*ER + 1))).astype(float)
+    mk = cv2.GaussianBlur(tight, (0, 0), 4)
     yy, xx = np.mgrid[0:im.height, 0:W]
-    mk = np.maximum(mk, np.clip((xx - 500)/60., 0, 1)*np.clip((yy - 560)/60., 0, 1))      # la escarapela siempre nítida
-    bl = cv2.GaussianBlur(a0, (0, 0), 16)                                                     # solo el telón: retrato
+    pm = np.zeros((im.height, W), 'uint8'); cv2.fillPoly(pm, [np.array([(752, 590 + 45), (1030, 652 + 45), (1080, 668 + 45), (1080, 1440), (520, 1440), (548, 1100 + 45)])], 1)
+    mk = np.maximum(mk, cv2.GaussianBlur(pm.astype(float), (0, 0), 2))      # la escarapela siempre nítida (polígono propio)
+    # fondo SOLO con píxeles de telón (convolución normalizada): sin mezcla con el pelo ni halo, y sin letras
+    wgt = 1 - cv2.GaussianBlur(cv2.dilate((mm > .1).astype('uint8'), np.ones((9, 9))).astype(float), (0, 0), 2)
+    num = cv2.GaussianBlur(a0*wgt[..., None], (0, 0), 16); den = cv2.GaussianBlur(wgt, (0, 0), 16)[..., None]
+    bl = num/np.maximum(den, 1e-3); far = cv2.GaussianBlur(a0, (0, 0), 16); bl = np.where(den > .08, bl, far)
     a = (a0*mk[..., None] + bl*(1 - mk[..., None]))[y0:y0 + H]
     yy, xx = np.mgrid[0:H, 0:W]
     # arriba a la derecha (logo): caída natural, sin recuadro
