@@ -53,7 +53,7 @@ JS_INFO = r'''() => {
    const it=bl(e,false)-mt.actualBoundingBoxAscent-R.top, ib=bl(e,true)+mt.actualBoundingBoxDescent-R.top;
    out.push({it,ib,t:t.slice(0,60),len:t.length,fs:parseFloat(cs.fontSize),ls:parseFloat(cs.letterSpacing)||0,tt:cs.textTransform,
      rol:rr?rr.getAttribute('data-rol'):'',col:cs.color,pill:!!e.closest('.pill'),res:!!e.closest('[data-resaltado]'),pila:!!e.closest('[data-pila]'),
-     x:b.left-R.left,y:b.top-R.top,w:b.width,h:b.height});
+     aparte:!!e.closest('[data-aparte]'),x:b.left-R.left,y:b.top-R.top,w:b.width,h:b.height});
  });
  const logos=[...L.querySelectorAll('img[data-logo]')].map(i=>{const r=i.getBoundingClientRect();return {kind:i.getAttribute('data-logo'),x:r.left-R.left,y:r.top-R.top,w:r.width,h:r.height};});
  const resal=L.querySelectorAll('[data-resaltado]').length;
@@ -62,6 +62,7 @@ JS_INFO = r'''() => {
  return {ficha,resal,barras,W,H,k,m:Math.round(0.10*Math.min(W,H)),texts:out,boxes,logos,avisos:window.__lci_avisos||[]};
 }'''
 
+MEDIDAS = {}
 def _lum(c):
     c = np.asarray(c, float) / 255.0
     c = np.where(c <= 0.03928, c/12.92, ((c+0.055)/1.055)**2.4)
@@ -78,7 +79,7 @@ async def _render(pg, html):
     await pg.wait_for_timeout(120)
 
 async def _audit_async(html, out_png, pg):
-    await _render(pg, html)
+    if html is not None: await _render(pg, html)      # html=None → audita la página YA cargada y ajustada (lo que se ve en el PNG entregado)
     info = await pg.evaluate(JS_INFO)
     W, H = int(info['W']), int(info['H'])
     await pg.set_viewport_size({'width': W, 'height': H})
@@ -184,6 +185,26 @@ async def _audit_async(html, out_png, pg):
             fallos.append(f"F5 interlineado desigual «{c[0][4]['t'][:18]}…»: aires de tinta {[round(g) for g in gaps]} px")
             marcas.append((min(z[2] for z in c), c[0][0], max(z[3] for z in c)-min(z[2] for z in c), c[-1][1]-c[0][0]))
 
+    # F10 — correcciones 23-28 dic (la Dra.): (a) aire de tinta entre renglones de un título ≤ 0,30 × el cuerpo menor (+8 px);
+    # (b) del logo al primer texto, como mínimo la altura del logo.
+    tit = sorted([t for t in info['texts'] if not t['pill'] and t['rol'] not in ('ref', 'pie') and t['fs']/k >= 60], key=lambda t: t['it'])
+    # (a) el aire entre renglones del título ya NO se mide aquí: lo mide F13 con la REGLA ÚNICA DE ESPACIADO (23 / 42 / 14 px)
+    for lg in info.get('logos', []):
+        bajo = [t for t in info['texts'] if not t['pill'] and t['it'] >= lg['y']+lg['h']-2 and not __import__('re').fullmatch(r'\d+/\d+', t['t'].strip())]
+        if bajo:
+            t0 = min(bajo, key=lambda t: t['it']); g = t0['it'] - (lg['y']+lg['h'])
+            if g < lg['h']: fallos.append(f"F10 logo {lg['kind']} muy cerca del texto «{t0['t'][:18]}»: {g/k:.0f}px < alto del logo ({lg['h']/k:.0f}px)")
+    # F11 — regla 13 (28-dic-2026): el logo y el texto nunca van sobre una cara. Se detecta sobre la foto limpia (sin texto ni logo).
+    try:
+        import caras as _c
+        if _c.DISPONIBLE:
+            _cs = _c.caras(Image.fromarray(B.astype('uint8')))
+            for lg in info.get('logos', []):
+                if any(_c.toca((lg['x']*sx, lg['y']*sy, (lg['x']+lg['w'])*sx, (lg['y']+lg['h'])*sy), cr) for cr in _cs): fallos.append(f"F11 logo {lg['kind']} sobre una cara: mover o reencuadrar la foto")
+            for t in info['texts']:
+                if t['pill']: continue
+                if any(_c.toca((t['x']*sx, t['it']*sy, (t['x']+t['w'])*sx, t['ib']*sy), cr) for cr in _cs): fallos.append(f"F11 texto «{t['t'][:22]}» sobre una cara: mover o reencuadrar la foto")
+    except Exception: pass
     # F6 — aprovechamiento (aviso)
     main = [z for z in lines if z[4]['fs']/k >= 24]
     if main:
@@ -212,6 +233,86 @@ async def _audit_async(html, out_png, pg):
             if gap < need and gap > -b['h']*1.5:
                 fallos.append(f"F9 resaltado montado sobre «{t['t'][:22]}»: aire {gap/k:.0f}px < {need/k:.0f}px — subir interlineado")
                 marcas.append((b['x'], b['y'], b['w'], b['h']))
+    # F13 — REGLA ÚNICA DE ESPACIADO (28-dic-2026; medida en piezas aprobadas: Individualidad biológica, Este año mide una cosa, Por qué fundé 01/02):
+    #   entre renglones del título (conector incluido) 23 ±3 px · último renglón del título → párrafo 42 ±4 · entre renglones del párrafo 14 ±4 · logo → título ≥ alto del logo.
+    #   Se mide en TINTA real (proyección de filas del render) a 1080 px, con descendentes; además desde la línea base (una g/p/y no puede esconder un hueco).
+    #   La tabla queda en MEDIDAS[out_png]. Títulos de cualquier tamaño de conector: pisos de 40 px de cuerpo para considerarlo título.
+    try:
+        import re as _re2
+        def _filas(t, dens=False):
+            ib_ = inkbox(t['x'], t['it'] - 1, t['w'], t['ib'] - t['it'] + 2)      # solo las filas de tinta propias del elemento (no las del vecino)
+            if not ib_: return []
+            _, _, _, _, (Y0, Y1, X0, X1, sub) = ib_
+            cnt = sub.sum(1); thr = max(2, 0.22*cnt.max()) if dens else 2
+            runs, st = [], None
+            for yy, v in enumerate(cnt >= thr):
+                if v and st is None: st = yy
+                if not v and st is not None: runs.append((Y0+st, Y0+yy-1)); st = None
+            if st is not None: runs.append((Y0+st, Y1-1))
+            return [(r0/sy, (r1+1)/sy) for r0, r1 in runs]
+        def _eslab(t): return t['tt'] == 'uppercase' or (t['ls']/max(t['fs'], 1)) > 0.06 or t['rol'] == 'label'
+        cand = [t for t in info['texts'] if not t['pill'] and t['rol'] not in ('ref', 'pie') and t['len'] > 2 and not _eslab(t) and t['fs']/k > 26 and not _re2.fullmatch(r'\d+/\d+', t['t'].strip())]      # ≤ 26 px = referencia/aclaratorio: no es título ni párrafo
+        par_ = [t for t in cand if t['rol'] == 'body' or t['len'] >= 28 or t['fs']/k < 44]
+        if par_: _pm = max(t['fs'] for t in par_); par_ = [t for t in par_ if t['fs'] >= 0.85*_pm]      # lo más chico que el párrafo es referencia/aclaratorio
+        tit_ = [t for t in cand if t not in par_ and t['fs']/k >= 44]
+        med = {}; lg = (info.get('logos') or [None])[0]
+        # líneas del título: (top, bottom, base, fs, texto)
+        tl = []
+        for t in tit_:
+            rs = _filas(t); rd = _filas(t, True)
+            for n_, (r0, r1) in enumerate(rs):
+                base = r1
+                for d0, d1 in rd:
+                    if d0 >= r0 - 2 and d1 <= r1 + 2: base = d1
+                tl.append((r0, r1, base, t['fs'], t['t'][:18]))
+        tl.sort()
+        mg = []                                                  # renglones que comparten fila (p. ej. «De 17 a» + «13.» en línea) cuentan como UNO
+        for z in tl:
+            if mg and min(z[1], mg[-1][1]) - max(z[0], mg[-1][0]) > 0.5*min(z[1]-z[0], mg[-1][1]-mg[-1][0]): p0 = mg[-1]; mg[-1] = (min(p0[0], z[0]), max(p0[1], z[1]), max(p0[2], z[2]), max(p0[3], z[3]), p0[4])
+            else: mg.append(z)
+        tl = mg
+        pl = []
+        for t in par_:
+            for (r0, r1) in _filas(t): pl.append((r0, r1, t['t'][:18]))
+        pl.sort()
+        bloque = []
+        if tl:
+            bloque = [tl[-1]]                                   # el bloque de título = cadena de renglones desde el último hacia arriba (cortes > 90 px = otro bloque)
+            for z in reversed(tl[:-1]):
+                if bloque[0][0] - z[1] < 90*k: bloque.insert(0, z)
+                else: break
+        LO, HI = 20*k, 26*k
+        if len(bloque) >= 2:
+            gt = [round(bloque[i+1][0] - bloque[i][1], 1) for i in range(len(bloque)-1)]
+            gb = [round(bloque[i+1][0] - bloque[i][2], 1) for i in range(len(bloque)-1)]
+            med['b_renglones_titulo'] = gt; med['b_desde_linea_base'] = gb
+            for i, g in enumerate(gt):
+                if not (LO - 0.5 <= g <= HI + 0.5): fallos.append(f"F13 aire entre renglones del título «{bloque[i][4]}» / «{bloque[i+1][4]}»: {g/k:.0f}px, debe ser 23 ±3")
+                if gb[i] > HI + 0.30*bloque[i][3] + 1: fallos.append(f"F13 hueco escondido por un descendente entre «{bloque[i][4]}» / «{bloque[i+1][4]}»: {gb[i]/k:.0f}px desde la línea base")
+        # Separación excesiva: dos renglones de título a más de 90 px ya no se dan por «bloques distintos» en silencio.
+        # Si de verdad son dos bloques, se declara con data-aparte en el segundo.
+        _ap = [(t['it'], t['ib']) for t in tit_ if t.get('aparte')]
+        for a_, b_ in zip(tl, tl[1:]):
+            g = b_[0] - a_[1]
+            if g >= 90*k and not any(i0 - 2 <= b_[0] <= i1 + 2 for i0, i1 in _ap):
+                fallos.append(f"F13 renglones del título muy separados «{a_[4]}» / «{b_[4]}»: {g/k:.0f}px, debe ser 23 ±3 (si son dos bloques distintos: data-aparte)")
+        if bloque and pl:
+            sig = [p for p in pl if p[0] >= bloque[-1][1] - 2]
+            if sig:
+                gc = round(sig[0][0] - bloque[-1][1], 1); med['c_titulo_parrafo'] = gc
+                if gc <= 130*k and not (38*k - .5 <= gc <= 46*k + .5): fallos.append(f"F13 título→párrafo: {gc/k:.0f}px, debe ser 42 ±4")
+                elif gc > 130*k: med['c_nota'] = 'párrafo anclado aparte (bloques separados)'; fallos.append(f"INFO F13 título→párrafo: {gc/k:.0f}px; confirmar que el párrafo va anclado aparte a propósito")
+        if len(pl) >= 2:
+            gp = [round(pl[i+1][0] - pl[i][1], 1) for i in range(len(pl)-1) if 0 <= pl[i+1][0] - pl[i][1] < 40*k]
+            med['d_renglones_parrafo'] = gp
+            for g in gp:
+                if not (10*k - .5 <= g <= 18*k + .5): fallos.append(f"F13 aire entre renglones del párrafo: {g/k:.0f}px, debe ser 14 ±4")
+        if lg and bloque:
+            ga = round(bloque[0][0] - (lg['y'] + lg['h']), 1); med['a_logo_titulo'] = ga; med['alto_logo'] = round(lg['h'], 1)
+            if ga < lg['h'] - .5: fallos.append(f"F13 logo→título: {ga/k:.0f}px < alto del logo ({lg['h']/k:.0f}px)")
+        if os.environ.get('QA_DEBUG'): print('   F13 título', [(round(z[0]), round(z[1]), z[4]) for z in bloque], '\n   F13 párrafo', [(round(z[0]), round(z[1]), z[2]) for z in pl])
+        MEDIDAS[out_png] = med
+    except Exception as e: fallos.append(f'JS F13 {e}')
     for a in info['avisos']: fallos.append('JS ' + a)
     fallos.append(f"INFO resaltados={info.get('resal', 0)}")
 
@@ -248,3 +349,7 @@ if __name__ == '__main__':
     for f, fl in zip(sys.argv[1:], auditar_lote(pares)):
         dur = [x for x in fl if not x.startswith(('F6', 'INFO'))]
         print(('OK ' if not dur else 'FALLA ') + f); [print('   ', x) for x in fl]
+
+async def auditar_pagina(pg, out_png=None):
+    """Audita la página viva de Playwright (después de medir/ajustar espaciados y de capturar el PNG): evita re-renderizar HTML guardado, donde los JS de ajuste se aplicarían dos veces."""
+    return await _audit_async(None, out_png, pg)

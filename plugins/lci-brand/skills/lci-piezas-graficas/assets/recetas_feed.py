@@ -40,10 +40,10 @@ def tratar(path, modo, crop=None, q=90, blur=0):
         g = np.clip((L - 0.08) * 1.35, 0, 1) ** 1.25
         a = _vignette(np.repeat(g, 3, 2), 0.45)
     elif modo == 'ambar':   # cálido sepia, como la corrección de 'Schedule'
-        g = L ** 1.15
-        sh = np.array([0.20, 0.13, 0.08]); hi = np.array([1.0, 0.90, 0.74])
-        a = sh + (hi - sh) * g
-        a = _vignette(a * 0.88, 0.40)
+        g = L ** 1.05   # 25-dic-2026: ámbar suave — mezcla con el color real en vez de sepia plano
+        sh = np.array([0.16, 0.11, 0.08]); hi = np.array([1.0, 0.92, 0.80])
+        a = 0.45 * a + 0.55 * (sh + (hi - sh) * g)
+        a = _vignette(a * 0.92, 0.30)
     elif modo == 'frio':    # frío desaturado (clínica)
         a = (0.25 * a + 0.75 * L) ** 1.35 * np.array([0.93, 0.98, 1.06]) * 0.80
     elif modo == 'azul':    # duotono navy→azul acero saturado (Brain/DNA)
@@ -53,8 +53,10 @@ def tratar(path, modo, crop=None, q=90, blur=0):
     elif modo == 'calido':  # Paola 'Schedule your longevity assessment': colores reales atenuados con
         # velo café translúcido (multiply ~0.55 cálido), más oscuro a la izquierda donde va el texto.
         h, w = a.shape[:2]; x = np.linspace(0, 1, w)[None, :, None]
-        a = (0.75 * a + 0.25 * L) * np.array([0.50, 0.43, 0.34]) + np.array([0.03, 0.02, 0.01])
-        a = a * (0.55 + 0.45 * np.clip(x / 0.75, 0, 1))
+        # 25-dic-2026 (la Dra.): «cálido suave» — la clínica conserva sus colores reales (crema y madera), solo un velo cálido ligero;
+        # el sepia/café anterior (×0.50/0.43/0.34) la volvía marrón. El azul/navy es de la academia, no de la clínica.
+        a = (0.90 * a + 0.10 * L) * np.array([0.80, 0.74, 0.66]) + np.array([0.02, 0.015, 0.01])
+        a = a * (0.74 + 0.26 * np.clip(x / 0.75, 0, 1))
     elif modo == 'natural': # foto real de la clínica, colores verdaderos: solo pulido suave (sin efecto)
         a = np.clip((a - 0.5) * 1.06 + 0.5, 0, 1) * 0.97
     elif modo == 'claro':   # high-key luminoso azul pálido (Exosomes)
@@ -209,23 +211,28 @@ def _logo(kind, theme, pos, size=None, xl=None):
     if theme == 'auto':   # se resuelve en _doc() según la luminancia real del fondo detrás del logo
         return f'§LOGOAUTO§{kind}§{pos}§{h}§{xl or ""}§'
     img = M.logo(kind, theme, h=h)
-    y_top = M.margen(W, H)   # story también al margen de 108 px (la Dra., 11-oct-2026: el logo a 210 quedaba «demasiado abajo»)
+    y_top = 250 if H > 1500 else M.margen(W, H)   # HISTORIAS (§17, 28-dic-2026): logo en esquina superior desde y=250 sobre zona limpia. Posts/carruseles: margen (108)
+    # (antes) story también al margen de 108 px (la Dra., 11-oct-2026: el logo a 210 quedaba «demasiado abajo»)
     x_l = round(W*xl) if xl else M.margen(W, H)   # logo alineado al margen (10-oct-2026)   # logo dentro de la zona segura (10-oct-2026)
     if pos == "tl": return _abs(x_l, y_top, img)
     if pos == "tr": return f'<div style="position:absolute;right:{x_l}px;top:{y_top}px;">{img}</div>'
     if pos == "tc": return f'<div style="position:absolute;left:0;right:0;top:{y_top}px;display:flex;justify-content:center;">{img}</div>'
     if pos == "bl": return _abs(x_l, round(H*0.74), img)
+    if pos == "blr": return _abs(x_l, round(H*0.655), img)   # 25-dic-2026: logo bajo el titular y ENCIMA de las referencias (nunca montado)
     if pos == "bc": return f'<div style="position:absolute;left:0;right:0;top:{round(H*0.74)}px;display:flex;justify-content:center;">{img}</div>'
     raise ValueError(pos)
 def _pill_web(x, w=None, y=None):
     """Cápsula SOLO-WEB dentro del vidrio (10-oct-2026). x = borde izquierdo del texto (dentro del vidrio)."""
+    if not M.CAPSULA_CONTACTO: return ''   # 29-dic-2026: sin cápsula de contacto
     m = M.margen(W, H); y = H - round(m*1.2) if y is None else y
     return (f'<div data-rol="pie" style="position:absolute;left:{round(x)}px;top:{y}px;">{M.pill(solo_web=True)}</div>')
 def _pill(light=False, top=None, vidrio=False):
     """Cápsula de contacto: dentro de los márgenes laterales (10 % del lado corto) y centrada en la banda del
     margen inferior — es lo único que vive fuera de la zona segura (guía de márgenes de la Dra., 10-oct-2026)."""
+    if not M.CAPSULA_CONTACTO: return ''   # 29-dic-2026: sin cápsula de contacto
     m = M.margen(W, H); ph = 58
-    y = round(H*top) if top else (H - round(m*1.2) if H < 1500 else H - 190)   # story: por encima de la barra de respuesta (250 px)   # misma altura que la cápsula de Paola en «Reclaim» (≈0.905 H), no pegada al borde
+    y = round(H*top) if top else (H - round(m*1.2) if H < 1500 else 1755)   # HISTORIAS (§17): barra de contacto de y=1755 a 1811 (~109 px del borde)
+    # (antes: H - 190)   # story: por encima de la barra de respuesta (250 px)   # misma altura que la cápsula de Paola en «Reclaim» (≈0.905 H), no pegada al borde
     vd = ('backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);background:rgba(20,26,37,.58);border-radius:20px;'
           if vidrio else '')   # cápsula sobre foto cargada: también lleva soporte de vidrio
     return (f'<div data-rol="pie" style="position:absolute;left:{m}px;right:{m}px;'
@@ -242,7 +249,7 @@ def _resolver_logos(body, fondo):
     import re
     def rep(mt):
         kind, pos, h, xl = mt.group(1), mt.group(2), int(mt.group(3)), (float(mt.group(4)) if mt.group(4) else None)
-        w = round(h * (2.35 if kind == 'principal' else 1.0)); m = M.margen(W, H); y = m
+        w = round(h * (2.35 if kind == 'principal' else 1.0)); m = M.margen(W, H); y = 250 if H > 1500 else m
         x = (W - m - w) if pos == 'tr' else (W - w)//2 if pos in ('tc', 'bc') else (round(W*xl) if xl else m)
         if pos in ('bl', 'bc'): y = round(H*0.74)
         L = _lum_fondo(fondo, (x, y, x + w, y + h))
@@ -283,7 +290,7 @@ MEN = "font-family:'Mencken Std',serif;"
 VEIL_NAVY = "linear-gradient(0deg,rgba(25,34,46,.92) 0%,rgba(25,34,46,.45) 45%,rgba(25,34,46,0) 75%)"
 VEIL_CAFE = "linear-gradient(0deg,rgba(28,19,11,.80) 0%,rgba(28,19,11,.35) 40%,rgba(28,19,11,0) 70%)"  # Schedule (Paola)
 
-def r_poster(acento, bold, reg=None, tagline=None, lista=None, fondo=None, logo=("principal", "blanco", "tl"), Hs=74, veil=None, lado="izq", ajustar=False):
+def r_poster(acento, bold, reg=None, tagline=None, lista=None, fondo=None, logo=("principal", "blanco", "tl"), Hs=74, veil=None, lado="izq", ajustar=False, sube=0, solo_texto=False):
     """R1 'Reclaim': caja-acento + bold + regular + tagline + corchete. Texto abajo-izquierda, alineado al borde
     izquierdo de la cápsula de contacto (W*.075), pedido por la Dra. oct 2026."""
     fe = round(Hs*0.564); sp = lambda px: f'<div style="height:{round(px)}px"></div>'
@@ -302,8 +309,9 @@ def r_poster(acento, bold, reg=None, tagline=None, lista=None, fondo=None, logo=
     if lista:
         its = "".join(f'<div style="{POP}font-style:italic;font-size:{round(Hs*.385)}px;color:#fff;margin:{round(Hs*.1)}px 0;line-height:1.2">{i}</div>' for i in lista)
         blk += sp(Hs*.52) + f'<div class="conx" style="grid-template-columns:46px 1fr;gap:0 28px;margin-left:{round(W*.14)}px;"><div class="ln"></div><div>{its}</div></div>'
+    if solo_texto: return _doc(f'<div style="position:absolute;left:{M.margen(W,H)}px;right:{M.margen(W,H)}px;bottom:{round(H*.155) + sube}px;text-align:{"right" if lado=="der" else "left"}">{blk}</div>', fondo)
     body = (_veil(veil or VEIL_NAVY)
-            + (_logo(*logo) if logo else "") + f'<div style="position:absolute;left:{M.margen(W,H)}px;right:{M.margen(W,H)}px;bottom:{round(H*.155)}px;text-align:{"right" if lado=="der" else "left"}">{blk}</div>' + _pill())
+            + (_logo(*logo) if logo else "") + f'<div style="position:absolute;left:{M.margen(W,H)}px;right:{M.margen(W,H)}px;bottom:{round(H*.155) + sube}px;text-align:{"right" if lado=="der" else "left"}">{blk}</div>' + _pill())
     if ajustar:  # titular bold del MISMO ancho que la caja-acento (pedido de la Dra., oct 2026); mide glifos reales
         body += ('<script>document.fonts.ready.then(()=>{const b=document.getElementById("pbx"),t=document.getElementById("pbd");'
                  'for(let k=0;k<4;k++){const r=document.createRange();r.selectNodeContents(t);const tw=r.getBoundingClientRect().width;'
@@ -327,32 +335,35 @@ def r_centrado(pre, estrella, reg=None, nota=None, fondo=None, logo=("terciario"
     crema + línea serif regular + nota entre paréntesis. Contraste de tamaños extremo."""
     if light: color = NAVY if color == CREAM else color
     c_pre, c_reg, c_not = ("#3a4352", NAVY, "#4f5a68") if light else ("#e9e4da", "#fff", "#d8d2c6")
-    st = H > 1500   # historia: más aire entre bloques (Dra., 10-oct-2026: «los textos demasiado pegados»)
-    g_est, g_reg, g_not, lh_reg, lh_not = (30, 62, 46, 1.16, 1.5) if st else (10, 44, 26, 1.05, 1.3)
-    blk = (f'<div style="{POP}font-weight:300;font-size:40px;color:{c_pre};line-height:1.25;text-wrap:balance">{pre}</div>'
+    st = H > 1500   # HISTORIA (§17, 28-dic-2026): bloque anclado abajo; titular Mencken 78, frase 48, apoyo 31; interlineado 1,06 / 1,2 / 1,24; 38–58 px entre bloques. Posts/carruseles: igual que antes
+    g_est, g_reg, g_not, lh_reg, lh_not = (38, 48, 48, 1.2, 1.24) if st else (10, 44, 26, 1.05, 1.3)
+    fs_pre, fs_est, fs_reg, fs_not, lh_est = (40, 78, 48, 31, 1.06) if st else (40, 132, 56, 34, 1.02)
+    blk = (f'<div style="{POP}font-weight:300;font-size:{fs_pre}px;color:{c_pre};line-height:1.25;text-wrap:balance">{pre}</div>'
            + (f'<div style="margin-top:22px">{M.barra(estrella, 104, M.it_css("acento", 104, "#26313f"), fondo="rgba(202,211,221,.92)", alinear=False)}</div>' if resaltar else
-              f'<div style="{M.it_css("hero_oscuro",132,color)}line-height:1.02;margin-top:{g_est}px">{estrella}</div>'))
-    if reg: blk += f'<div style="{MEN}font-weight:400;font-size:56px;color:{c_reg};line-height:{lh_reg};margin-top:{g_reg}px;text-wrap:balance">{_fl(reg)}</div>'
-    if nota: blk += f'<div style="{POP}font-weight:300;font-size:34px;color:{c_not};line-height:{lh_not};margin-top:{g_not}px;text-wrap:balance">{_fl(nota)}</div>'
+              f'<div style="{M.it_css("hero_oscuro",fs_est,color)}line-height:{lh_est};margin-top:{g_est}px">{estrella}</div>'))
+    if reg: blk += f'<div style="{MEN}font-weight:400;font-size:{fs_reg}px;color:{c_reg};line-height:{lh_reg};margin-top:{g_reg}px;text-wrap:balance">{_fl(reg)}</div>'
+    if nota: blk += f'<div style="{POP}font-weight:300;font-size:{fs_not}px;color:{c_not};line-height:{lh_not};margin-top:{g_not}px;text-wrap:balance">{_fl(nota)}</div>'
     vl = "" if (light or not velo) else _veil("radial-gradient(85% 60% at 50% 45%,rgba(10,12,16,.68) 0%,rgba(10,12,16,.22) 72%),linear-gradient(0deg,rgba(10,12,16,.85) 0%,rgba(10,12,16,0) 30%)")
-    body = (vl + (_logo(*logo) if logo else '') + f'<div data-pila="{"0.95" if st else "0.30"}" style="position:absolute;left:{M.margen(W,H)}px;right:{M.margen(W,H)}px;top:{round(H*y)}px;text-align:center">{blk}</div>' + _pill(light=light))
+    body = (vl + (_logo(*logo) if logo else '') + f'<div data-pila="{"0.95" if st else "0.30"}" style="position:absolute;left:{M.margen(W,H)}px;right:{M.margen(W,H)}px;{("bottom:" + str(H - 1755 + 48)) if st else ("top:" + str(round(H*y)))}px;text-align:center">{blk}</div>' + _pill(light=light))
     return _doc(body, fondo, light=light)
 
-def r_marco(bold, it, reg=None, lista=None, fondo=None, logo=("principal", "blanco", "tl")):
+def r_marco(bold, it, reg=None, lista=None, fondo=None, logo=("principal", "blanco", "tl"), lista_fs=36, solo_texto=False):
     """R3 'Brain': texto DENTRO de un marco de filete fino; bold blanco + it 800 azul acero + regular;
     conectores con nodos que salen del marco."""
-    inner = (f'<div style="{MEN}font-weight:700;font-size:92px;color:#fff;line-height:.98">{bold}</div>'
-             f'<div style="{M.it_css("hero_oscuro",92,STEEL)}line-height:1.0">{it}</div>')
-    if reg: inner += f'<div style="{MEN}font-weight:400;font-size:52px;color:#fff;line-height:1.02;margin-top:18px">{reg}</div>'
+    inner = (f'<div style="{MEN}font-weight:700;font-size:68px;color:#fff;line-height:1.1">{bold}</div>'
+             f'<div style="{M.it_css("hero_oscuro",92,STEEL)}line-height:1.07">{it}</div>')
+    if reg: inner += f'<div style="{MEN}font-weight:400;font-size:52px;color:#fff;line-height:1.07;margin-top:6px">{reg}</div>'
     box = f'<div style="display:inline-block;border:1.5px solid rgba(159,178,198,.75);padding:44px 52px 46px 52px;background:rgba(9,14,24,.35)">{inner}</div>'
     lst = ""
     if lista:   # conector de Paola ('The brain ages too'): una rama por ítem, a la altura de su 1ª línea
-        lst = f'<div style="margin-left:92px">{M.conector(lista, fs=27, color="#fff")}</div>'
+        lst = f'<div style="margin-left:92px">{M.conector(lista, fs=lista_fs, color="#fff", col_em=(19 if lista_fs >= 30 else 11.5))}</div>'   # 25-dic-2026 (la Dra.): viñetas 27→36 px, no se leían'
+    cuerpo = f'<div style="position:absolute;left:{round(W*.10)}px;right:{round(W*.075)}px;top:{round(H*.30)}px">{box}{lst}</div>'
+    if solo_texto: return _doc(cuerpo, fondo)   # rehacer solo el marco+lista sobre una lámina ya con logo/cápsula
     body = (_veil("linear-gradient(0deg,rgba(6,10,20,.85) 0%,rgba(6,10,20,.25) 40%,rgba(6,10,20,.10) 100%)")
-            + (_logo(*logo) if logo else '') + f'<div style="position:absolute;left:{round(W*.10)}px;right:{round(W*.075)}px;top:{round(H*.30)}px">{box}{lst}</div>' + _pill())
+            + (_logo(*logo) if logo else '') + cuerpo + _pill())
     return _doc(body, fondo)
 
-def r_derecha(bold, it, nota=None, bullets=None, fondo=None, logo=("sello", "claro", "tl"), fs=78, top=0.50):
+def r_derecha(bold, it, nota=None, bullets=None, fondo=None, logo=("sello", "claro", "tl"), fs=78, top=None, refs_n=0):
     """R4 'DNA': bloque ALINEADO A LA DERECHA en la mitad inferior; bold blanco + it 800 azul acero;
     filete fino al ancho del bloque; viñetas estrella (SVG, nunca glifo ✦: no existe en Poppins/Mencken) doradas en versales Poppins it."""
     blk = (f'<div data-opt style="{MEN}font-weight:700;font-size:{fs}px;color:#fff;line-height:1.0">{bold}</div>'
@@ -361,7 +372,7 @@ def r_derecha(bold, it, nota=None, bullets=None, fondo=None, logo=("sello", "cla
     if nota: blk += f'<div style="{POP}font-style:italic;font-weight:300;font-size:37px;color:{STEEL};line-height:1.4;text-wrap:balance">{_fl(nota)}</div>'
     if bullets: blk += "".join(f'<div style="{POP}font-style:italic;font-size:28px;letter-spacing:.06em;color:#fff;margin:8px 0 0 34px;text-transform:uppercase"><span style="margin-right:14px"><svg width="16" height="16" viewBox="0 0 16 16" style="vertical-align:-1px"><path d="M8 0 L9.6 6.4 L16 8 L9.6 9.6 L8 16 L6.4 9.6 L0 8 L6.4 6.4 Z" fill="{GOLD}"/></svg></span>{b}</div>' for b in bullets)
     body = (_veil("linear-gradient(0deg,rgba(8,12,22,.9) 0%,rgba(8,12,22,.4) 45%,rgba(8,12,22,0) 70%)")
-            + (_logo(*logo) if logo else '') + f'<div style="position:absolute;left:{round(W*.36)}px;right:{round(W*.09)}px;top:{round(H*top)}px">{blk}</div>' + _pill())
+            + (_logo(*logo) if logo else '') + f'<div id="blk-der" style="position:absolute;left:{round(W*.36)}px;right:{round(W*.09)}px;{('top:' + str(round(H*top))) if top else ('bottom:' + str((round(M.margen(W, H)*1.2) + 58 + 62 + (refs_n*30 + 24 if refs_n else 0)) if H < 1500 else 213))}px">{blk}</div>' + _pill() + (f'<script>document.fonts.ready.then(function(){{var e=document.getElementById("blk-der");if(!e)return;var lim={H-188-50},b=e.getBoundingClientRect().bottom;if(b>lim)e.style.top=(e.offsetTop-(b-lim))+"px";}});</script>' if top else ''))   # 26-dic: con top fijo, si el bloque llega a la cápsula SUBE hasta dejar ≥ 50 px. 25-dic-2026 (la Dra.): el bloque se ancla ARRIBA de la cápsula con ≥ 60 px de aire (antes top fijo → «that is the treatment» pegado a la cápsula)
     return _doc(body, fondo)
 
 def r_titulo_arriba(it1, it2=None, sub=None, fondo=None, logo=("principal", "gold", "bl"), color=CREAM, refs=None):
@@ -370,8 +381,11 @@ def r_titulo_arriba(it1, it2=None, sub=None, fondo=None, logo=("principal", "gol
     blk = f'<div style="{M.it_css("elegante",76,color)}line-height:1.06">{it1}</div>'
     if it2: blk += f'<div style="{M.it_css("elegante",76,color)}line-height:1.06">{it2}</div>'
     if sub: blk += f'<div style="{POP}font-style:italic;font-weight:300;font-size:41px;color:#f3ede2;line-height:1.3;margin-top:18px;text-wrap:balance">{_fl(sub)}</div>'
-    body = (_veil("linear-gradient(180deg,rgba(30,20,12,.70) 0%,rgba(30,20,12,0) 35%,rgba(30,20,12,0) 55%,rgba(30,20,12,.85) 100%)")
-            + f'<div style="position:absolute;left:{round(W*.11)}px;right:{round(W*.11)}px;top:{round(H*.085)}px">{blk}</div>'
+    if refs and logo and logo[2] == "bl": logo = (logo[0], logo[1], "blr")   # con bibliografía el logo sube: ni toca las referencias ni la cápsula
+    _vb = ("linear-gradient(180deg,rgba(30,20,12,.70) 0%,rgba(30,20,12,0) 30%,rgba(30,20,12,0) 42%,rgba(30,20,12,.80) 62%,rgba(30,20,12,.92) 100%)" if refs
+           else "linear-gradient(180deg,rgba(30,20,12,.70) 0%,rgba(30,20,12,0) 35%,rgba(30,20,12,0) 55%,rgba(30,20,12,.85) 100%)")
+    body = (_veil(_vb)
+            + f'<div style="position:absolute;left:{round(W*.11)}px;right:{round(W*.11)}px;top:{round(H*(.20 if (logo and logo[2] in ('tl','tr','tc')) else .085))}px">{blk}</div>'   # 26-dic (la Dra.): titular NUNCA pegado al logo — con logo arriba, el titular baja ≥ 50 px bajo el wordmark
             + (_logo(*logo) if logo else '') + (_refs(refs) if refs else "") + _pill())
     return _doc(body, fondo)
 
@@ -410,9 +424,9 @@ def _refs(txt, light=False, left=None, right=None, bottom=None):
     """Referencias Vancouver al pie, DENTRO de la zona segura (Poppins 20px — nunca menor que la cápsula)."""
     c = "#3a4352" if light else "rgba(241,237,230,.88)"
     m = M.margen(W, H)
-    left = m if left is None else left; right = m if right is None else right; bottom = (m + 14 if H < 1500 else 210) if bottom is None else bottom   # story: encima de la cápsula (que baja a H-190, 11-oct-2026: 1 cm más abajo)
+    left = m if left is None else left; right = m if right is None else right; bottom = (round(m*1.2) + 58 + 30 if H < 1500 else 210) if bottom is None else bottom   # 25-dic-2026: ≥ 24 px de aire sobre la cápsula (antes se montaba)   # story: encima de la cápsula (que baja a H-190, 11-oct-2026: 1 cm más abajo)
     return (f'<div data-rol="ref" style="position:absolute;left:{left}px;right:{right}px;bottom:{bottom}px;'
-            f'{POP}font-weight:300;font-size:22px;line-height:1.35;color:{c}">{txt}</div>')
+            f'{POP}font-weight:300;font-size:26px;line-height:1.32;color:{c}">{txt}</div>')
 
 COLW = 0.58   # ancho de la lámina vertical «tipo ducha»
 def soporte(modo, H_=None):
@@ -443,7 +457,7 @@ def soporte(modo, H_=None):
 VIDRIO_CSS = ("backdrop-filter:blur(22px) saturate(.9);-webkit-backdrop-filter:blur(22px);background:rgba(24,31,44,.68);"
               "border:1.2px solid rgba(202,211,221,.32);border-radius:22px;box-shadow:0 18px 40px rgba(0,0,0,.25);padding:44px 48px;")
 
-def r_natural(bold, it=None, sub=None, fondo=None, logo=("principal", "blanco", "tl"), lado="izq", bottom=0.145, soporte_=None, resaltar=False, col=None, escala=1.0, acc_col=None, luz_sup=False, vinetas=None):
+def r_natural(bold, it=None, sub=None, fondo=None, logo=("principal", "blanco", "tl"), lado="izq", bottom=0.145, soporte_=None, resaltar=False, col=None, escala=1.0, acc_col=None, luz_sup=False, vinetas=None, vin_fs=27, vin_col=12.5):
     """soporte_: None (texto directo) | 'linea' | 'tarjeta' | 'blur' | 'recuadro' | 'vidrio' | 'velo' | 'columna_izq/der' | 'mitad' — ver soporte().
     'mitad' (panel a media pieza) es la EXCEPCIÓN, no el defecto: máx. 1 de cada 4 piezas (auditar_soportes lo bloquea).
     vinetas: lista de textos cortos para 'linea' (conector de nodos de Paola) y 'tarjeta' (tarjeta con viñetas y filete).
@@ -488,13 +502,13 @@ def r_natural(bold, it=None, sub=None, fondo=None, logo=("principal", "blanco", 
                     f'<div data-caja style="display:inline-block;text-align:left;padding:34px 44px 30px 34px;'
                     f'border:1.2px solid rgba(202,211,221,.42);background:rgba(12,20,34,.46)">{blk}</div></div>')
         elif soporte_ == 'mitad':   # panel de vidrio AJUSTADO al texto (no tapa media foto si el texto es corto) — 10-oct-2026
-            ytop_pill = H - round(m*1.2) if H < 1500 else H - 190
+            ytop_pill = H - round(m*1.2) if H < 1500 else 1755
             cont = (f'<div style="position:absolute;left:0;right:0;bottom:0;padding:{round(m*0.62*escala)}px {m}px {H - ytop_pill + round(m*0.45*escala)}px;'
                     f'backdrop-filter:blur(26px) saturate(.85);-webkit-backdrop-filter:blur(26px);'
                     f'background:linear-gradient(180deg,rgba(26,33,46,.62),rgba(20,26,37,.78));border-top:1.2px solid rgba(202,211,221,.35);'
                     f'text-align:{al}">{blk}<!--REFS--></div>')
         elif soporte_ == 'linea':   # Paola «Reclaim the energy»: texto DIRECTO sobre la foto + línea vertical con nodos y viñetas cortas, sin panel
-            vin = M.conector(vinetas or [], fs=27, color="#f1ede6", linea="rgba(175,202,228,.85)", arriba_em=1.6, col_em=12.5) if vinetas else ''
+            vin = M.conector(vinetas or [], fs=vin_fs, color="#f1ede6", linea="rgba(175,202,228,.85)", arriba_em=1.6, col_em=vin_col) if vinetas else ''
             cont = (f'<div style="position:absolute;left:{m}px;right:{m}px;bottom:{round(H*bottom)}px;text-align:{al}">{blk}'
                     f'<div style="margin-top:34px;text-align:left;display:inline-block">{vin}</div></div>')
         elif soporte_ == 'tarjeta':   # Paola «Somos expertos»: tarjeta redondeada de vidrio con filo, titular + filete + viñetas
@@ -570,29 +584,30 @@ def r_paso(num, titulo, cuerpo=None, fondo=None, logo=("principal", "blanco", "t
             + f'<div style="position:absolute;left:{round(W*.11)}px;right:{round(W*.11)}px;bottom:{round(H*.15)}px;text-align:{al}">{blk}</div>' + _pill(light=light))
     return _doc(body, fondo, light=light)
 
-def r_articulo(journal, meta, titulo, autores, filas, clave, doi, fondo=None, logo=("sello", "claro", "tl"), acento="The study"):
+def r_articulo(journal, meta, titulo, autores, filas, clave, doi, fondo=None, logo=("sello", "claro", "tl"), acento="The study", pill=True, ytop=.20):
     """R11 'Artículo' — la "foto del artículo" para carruseles de evidencia: ficha tipo primera página
     de paper (papel blanco, sombra) sobre foto oscura difuminada. NO reproduce figuras del artículo
     (derechos): solo cita + diseño + n + hallazgo clave + DOI. filas = [(etiqueta, valor), ...]."""
-    rows = "".join(f'<div style="display:flex;gap:18px;padding:12px 0;border-top:1px solid #e3e6ea">'
+    rows = "".join(f'<div style="display:flex;gap:18px;padding:9px 0;border-top:1px solid #e3e6ea">'
                    f'<div style="{POP}font-size:20px;letter-spacing:.14em;text-transform:uppercase;color:#4f5a68;width:205px;flex:none;padding-top:5px">{a}</div>'
                    f'<div style="{POP}font-size:28px;color:#2a3649;line-height:1.3">{b}</div></div>' for a, b in filas)
-    card = (f'<div data-jerarquia="ficha" style="background:#fbfaf7;border-radius:6px;box-shadow:0 30px 70px rgba(0,0,0,.55),0 4px 14px rgba(0,0,0,.35);padding:50px 52px 44px">'
+    card = (f'<div data-jerarquia="ficha" style="background:#fbfaf7;border-radius:6px;box-shadow:0 30px 70px rgba(0,0,0,.55),0 4px 14px rgba(0,0,0,.35);padding:38px 50px 32px">'
             f'<div style="display:flex;justify-content:space-between;align-items:baseline;border-bottom:2px solid #2a3649;padding-bottom:12px">'
             f'<div style="{POP}font-weight:600;font-size:24px;letter-spacing:.16em;text-transform:uppercase;color:#2a3649">{journal}</div>'
             f'<div style="{POP}font-size:22px;color:#4f5a68">{meta}</div></div>'
-            f'<div style="{MEN}font-weight:700;font-size:48px;line-height:1.1;color:#1f2836;margin:26px 0 16px">{titulo}</div>'
-            f'<div style="{POP}font-style:italic;font-weight:300;font-size:25px;color:#5d6b7a;margin-bottom:22px">{autores}</div>'
+            f'<div style="{MEN}font-weight:700;font-size:46px;line-height:1.1;color:#1f2836;margin:20px 0 12px">{titulo}</div>'
+            f'<div style="{POP}font-style:italic;font-weight:300;font-size:25px;color:#5d6b7a;margin-bottom:16px">{autores}</div>'
             f'{rows}'
-            f'<div style="margin-top:20px;width:fit-content;background:#eef2f6;border-left:3px solid {STEEL};padding:16px 24px 24px;{MEN}font-size:33px;line-height:1.28;color:#1f2836">{clave}</div>'
-            f'<div style="{POP}font-size:21px;color:#4f5a68;margin-top:18px">doi:{doi}</div></div>')
-    eb = (f'<div style="margin-bottom:22px"><span style="display:inline-block;border:1.6px solid {STEEL};border-radius:3px;padding:6px 20px;line-height:1">'
+            f'<div style="margin-top:16px;width:fit-content;background:#eef2f6;border-left:3px solid {STEEL};padding:14px 24px 20px;{MEN}font-size:32px;line-height:1.28;color:#1f2836">{clave}</div>'
+            f'<div style="{POP}font-size:21px;color:#4f5a68;margin-top:14px">doi:{doi}</div></div>')
+    eb = (f'<div style="margin-bottom:18px"><span style="display:inline-block;border:1.6px solid {STEEL};border-radius:3px;padding:6px 20px;line-height:1">'
           f'<span style="{M.it_css("acento",40,STEEL)}line-height:1;position:relative;top:{"-.17em" if any(ch in acento for ch in "gjpqy") else "-.08em"}">{acento}</span></span></div>')
     body = (_veil("rgba(9,12,18,.62)") + (_logo(*logo) if logo else '')
-            + f'<div style="position:absolute;left:{round(W*.075)}px;right:{round(W*.075)}px;top:{round(H*.20)}px">{eb}{card}</div>' + _pill())
+            + f'<div id="ficha-art" style="position:absolute;left:{round(W*.075)}px;right:{round(W*.075)}px;top:{round(H*ytop)}px">{eb}{card}</div>' + (_pill() if pill else '')
+            + f'<script>document.fonts.ready.then(function(){{var e=document.getElementById("ficha-art");if(!e)return;var lim={H-188-40},b=e.getBoundingClientRect().bottom-e.offsetParent.getBoundingClientRect().top;if(b>lim)e.style.top=Math.max(236,e.offsetTop-(b-lim))+"px";}});</script>')   # 26-dic-2026 (la Dra.): la ficha NUNCA pisa la cápsula — ≥ 40 px de aire
     return _doc(body, fondo)
 
-def con_refs(html, txt, light=False):
+def con_refs(html, txt, light=False, bottom=None):
     """Añade referencias Vancouver al pie de cualquier receta (sobre la cápsula)."""
     if '<!--REFS-->' in html:   # panel de vidrio a todo el ancho: las referencias van DENTRO del panel, bajo el texto
         c = "#3a4352" if light else "rgba(241,237,230,.88)"
@@ -604,15 +619,17 @@ def con_refs(html, txt, light=False):
         kw['bottom'] = (round(m*1.2) + 22) if H < 1500 else 210
         mc = re.search(r'<!--COL:(\d+):(\d+)-->', html)
         if mc: kw['left'] = int(mc.group(1)); kw['right'] = W - int(mc.group(1)) - int(mc.group(2))   # dentro de la lámina
+    if bottom is not None: kw['bottom'] = bottom
     return html[:i] + _refs(txt, light, **kw) + html[i:]
 
-def r_dato(numero, texto, fondo=None, logo=("sello", "claro", "tl"), x=0.56, y=0.55, refs=None, light=False):
+def r_dato(numero, texto, fondo=None, logo=("sello", "claro", "tl"), x=0.56, y=0.55, refs=None, light=False, solo_texto=False):
     """R12 'Dato en movimiento' — cifra grande Poppins Light (no Mencken) + 3 líneas cortas Poppins Light, sobre foto
     con efecto `movimiento()`. Cifra SIEMPRE con fuente verificada [n] y referencia al pie (con_refs)."""
     blk = (f'<div style="{POP}font-weight:300;font-size:260px;letter-spacing:-.04em;line-height:.9;color:{NAVY if light else "#fff"}">{numero}</div>'
            f'<div style="{POP}font-weight:300;font-size:42px;line-height:1.24;color:{"#2f3a4b" if light else "#fff"};margin-top:62px;text-wrap:balance">{_fl(texto)}</div>')
     body = ((_veil("linear-gradient(0deg,rgba(236,241,246,.97) 0%,rgba(236,241,246,.92) 38%,rgba(236,241,246,.55) 58%,rgba(236,241,246,0) 82%)") if light else _veil("linear-gradient(0deg,rgba(10,8,8,.55) 0%,rgba(10,8,8,0) 30%)")) + (_logo(*logo) if logo else '')
             + f'<div style="position:absolute;left:{round(W*x)}px;right:{round(W*.06)}px;top:{round(H*y)}px">{blk}</div>' + _pill(light=light))
+    if solo_texto: body = f'<div style="position:absolute;left:{round(W*x)}px;right:{round(W*.06)}px;top:{round(H*y)}px">{blk}</div>'
     html = _doc(body, fondo, light=light)
     return con_refs(html, refs, light=light) if refs else html
 
@@ -635,6 +652,11 @@ def r_palabra(termino, tipo, etiquetas, definicion, nota=None, fondo=None, logo=
             + f'<div style="position:absolute;left:{round(W*.11)}px;right:{round(W*.11)}px;top:{round(H*.24)}px">{blk}</div>' + _pill(light=light))
     return _doc(body, fondo or bokeh(), light=light)
 
+def _acento_barra(txt, fs, light=False):
+    """REGLA (la Dra., 25-dic-2026): la línea itálica de acento (azul acero / claro) se PIERDE sobre fondos azul medio o claro
+    («of the 4Ps.», «not assumed.»). En esos casos va en el RESALTADO de la marca, con letra azul oscura (navy)."""
+    return M.barra(txt, fs, M.it_css("elegante", fs, NAVY), fondo=("rgba(93,118,140,.40)" if light else "rgba(202,211,221,.95)"))
+
 def r_orbitas(titulo, it, pasos, fondo=None, logo=("sello", "claro", "tl"), light=False):
     """R14 'Journey en órbitas' — arcos/círculos finos concéntricos con nodos y rótulos (ref. 'Your longevity journey').
     pasos = [(etiqueta, texto corto), ...] (3–4). Fondo `gradiente()`."""
@@ -653,32 +675,35 @@ def r_orbitas(titulo, it, pasos, fondo=None, logo=("sello", "claro", "tl"), ligh
                  f'<div style="{POP}font-weight:600;font-size:34px;color:{c}">{et}</div>'
                  f'<div style="{POP}font-weight:300;font-size:26px;line-height:1.32;color:{c};opacity:.92;margin-top:4px">{tx}</div></div>')
     head = (f'<div style="{MEN}font-weight:400;font-size:64px;line-height:1;color:{c}">{titulo}</div>'
-            f'<div style="{M.it_css("hero_oscuro" if not light else "hero_claro",64,STEEL if not light else "#5d768c")}line-height:1.05">{it}</div>')
+            f'<div style="line-height:1.05;margin-top:10px">' + _acento_barra(it, 64, light) + '</div>')
     body = (_svg(g) + (_logo(*logo) if logo else '') + f'<div style="position:absolute;left:{round(W*.11)}px;right:{round(W*.11)}px;top:{round(H*.16)}px;text-align:right">{head}</div>'
             + labs + _pill(light=light))
     return _doc(body, fondo or gradiente('noche'), light=light)
 
-def r_red(titulo, it, nodos, centro="You", fondo=None, logo=("principal", "blanco", "tl")):
+def r_red(titulo, it, nodos, centro="You", fondo=None, logo=("principal", "blanco", "tl"), radio=300, cyf=0.60, ytop=0.17):
     """R15 'Red de nodos' — diagrama de líneas finas: nodo central + satélites con rótulos (ref. iconografía lineal del
     feed de referencia). nodos = lista de 4–7 rótulos cortos. Fondo `gradiente()`."""
     import math
-    cx, cy, R = W * 0.5, H * 0.60, 300
+    cx, cy, R = W * 0.5, H * cyf, radio
     g = f'<circle cx="{cx}" cy="{cy}" r="{R}" fill="none" stroke="rgba(255,255,255,.28)" stroke-width="1.2"/>'
-    g += f'<circle cx="{cx}" cy="{cy}" r="78" fill="none" stroke="{GOLD}" stroke-width="1.6"/>'
-    labs = f'<div style="position:absolute;left:{cx-78:.0f}px;top:{cy-18:.0f}px;width:156px;text-align:center;{MEN}font-style:italic;font-size:38px;color:#fff">{centro}</div>'
+    ri, fc = (78, 38) if len(centro) <= 5 else (104, 30)   # 25-dic-2026: palabra del centro CENTRADA en el círculo (flex), y el círculo crece si es larga («Inflammation»)
+    g += f'<circle cx="{cx}" cy="{cy}" r="{ri}" fill="none" stroke="{GOLD}" stroke-width="1.6"/>'
+    labs = (f'<div style="position:absolute;left:{cx-ri:.0f}px;top:{cy-ri:.0f}px;width:{2*ri}px;height:{2*ri}px;display:flex;align-items:center;justify-content:center;'
+            f'{MEN}font-style:italic;font-size:{fc}px;line-height:1;white-space:nowrap;color:#fff"><span style="position:relative;top:.06em">{centro}</span></div>')
     n = len(nodos)
     for i, t in enumerate(nodos):
         a = -math.pi / 2 + i * 2 * math.pi / n; x, y = cx + R * math.cos(a), cy + R * math.sin(a)
-        g += f'<line x1="{cx+78*math.cos(a):.0f}" y1="{cy+78*math.sin(a):.0f}" x2="{x:.0f}" y2="{y:.0f}" stroke="rgba(255,255,255,.45)" stroke-width="1.2"/>'
+        g += f'<line x1="{cx+ri*math.cos(a):.0f}" y1="{cy+ri*math.sin(a):.0f}" x2="{x:.0f}" y2="{y:.0f}" stroke="rgba(255,255,255,.45)" stroke-width="1.2"/>'
         g += f'<circle cx="{x:.0f}" cy="{y:.0f}" r="8" fill="#fff"/><circle cx="{x:.0f}" cy="{y:.0f}" r="16" fill="none" stroke="rgba(255,255,255,.5)"/>'
         al = "left" if math.cos(a) > 0.2 else ("right" if math.cos(a) < -0.2 else "center")
-        lx = x + 28 if al == "left" else (x - 268 if al == "right" else x - 170)
-        ly = y - 14 if al != "center" else (y - 30 if math.sin(a) < 0 else y + 26)
-        tf = "transform:translateY(-100%);" if (al == "center" and math.sin(a) < 0) else ""   # rótulo superior: crece hacia arriba, nunca pisa el nodo
-        labs += f'<div style="position:absolute;left:{lx:.0f}px;top:{ly:.0f}px;width:{340 if al == "center" else 240}px;{tf}text-align:{al};{POP}font-weight:300;font-size:26px;color:#fff">{t}</div>'
+        SW = 190   # 25-dic-2026: ancho fijo de rótulo lateral; «Body composition» se parte en 2 líneas y NUNCA llega al nodo
+        lx = x + 42 if al == "left" else (x - 42 - SW if al == "right" else x - 170)
+        ly = y if al != "center" else (y - 30 if math.sin(a) < 0 else y + 26)
+        tf = "transform:translateY(-100%);" if (al == "center" and math.sin(a) < 0) else ("transform:translateY(-50%);" if al != "center" else "")   # superior: crece hacia arriba; laterales: centrados en el nodo
+        labs += f'<div style="position:absolute;left:{lx:.0f}px;top:{ly:.0f}px;width:{340 if al == "center" else SW}px;{tf}{POP}font-weight:300;font-size:26px;color:#fff;text-align:{al}">{t}</div>'
     head = (f'<div style="{MEN}font-weight:700;font-size:70px;line-height:1;color:#fff">{titulo}</div>'
-            f'<div style="{M.it_css("hero_oscuro",70,STEEL)}line-height:1.05">{it}</div>')
-    body = (_svg(g) + (_logo(*logo) if logo else '') + f'<div style="position:absolute;left:{round(W*.11)}px;right:{round(W*.11)}px;top:{round(H*.17)}px">{head}</div>' + labs + _pill())
+            f'<div style="line-height:1.05;margin-top:10px">' + _acento_barra(it, 70, False) + '</div>')
+    body = (_svg(g) + (_logo(*logo) if logo else '') + f'<div style="position:absolute;left:{round(W*.11)}px;right:{round(W*.11)}px;top:{round(H*ytop)}px">{head}</div>' + labs + _pill())
     return _doc(body, fondo or gradiente('acero'))
 
 def r_icono(icono_svg, titulo, it, sub=None, fondo=None, logo=("principal", "blanco", "tl")):
@@ -737,14 +762,24 @@ def r_cifras(intro, cifras, rotulo=None, fondo=None, logo=None, refs=None):
     html = _doc(body, fondo)
     return con_refs(html, refs) if refs else html
 
-def r_circulos(titulo_html, a_tit, a_txt, b_tit, b_txt, paso=None, seccion=None, fondo=None, logo=("principal", "navy", "tl")):
+def _tit_circ(t):
+    """Titular de R20 según la regla 15 del repo (Dra., 25-dic-2026: «así no es como se maneja la jerarquización»):
+    Mencken bold navy (línea 1) + acento Mencken itálica acero (línea 2), mismo tamaño, lh 1.0, cero margen — vía titulos_lci.hd."""
+    import titulos_lci as T, re as _re
+    T.M = M
+    a, b = (_re.sub(r'</?b>', '', x).strip() for x in (t.split('<br>', 1) if '<br>' in t else (t, '')))
+    return T.hd(a, b, True, 68, v='plain')
+
+def r_circulos(titulo_html, a_tit, a_txt, b_tit, b_txt, paso=None, seccion=None, fondo=None, logo=("principal", "navy", "tl"), compact=False):
     """R20 'Dos círculos' (ref. 'Problems met with solutions', oct 2026): fondo claro limpio (blanco/niebla, nunca beige
     plano), círculo NAVY sólido (A, ej. problema/convencional) que se cruza con círculo BLANCO con degradé suave (B, ej.
     solución/LCI). Titular Poppins Light con palabras clave en Poppins 600. paso=(n, total) dibuja la barra de progreso."""
     import math
     # Geometría revisada (10-oct-2026): círculos más grandes y cada texto en la media luna LIBRE de su círculo
     # (nunca sobre la intersección); cuerpo ≥ 27 px, titular 66 px a todo el ancho útil (jerarquía ≥ 2.4 × cuerpo).
-    cA = (W * .36, H * .575); cB = (W * .64, H * .668); r = W * .29
+    cA = (W * .365, H * .556); cB = (W * .635, H * .640); r = W * .27   # 25-dic-2026: ≥ 60 px de aire bajo el titular (antes el círculo tocaba «answers») y ≥ 70 px sobre la cápsula
+    if compact:   # 25-dic-2026 (la Dra.): con REFERENCIAS al pie los círculos suben y se achican; la bibliografía NUNCA se monta sobre el círculo blanco
+        cA = (W * .365, H * .535); cB = (W * .635, H * .580); r = W * .235   # 25-dic: aire ≥ 30 px entre el círculo blanco y la bibliografía
     svg = (f'<defs><radialGradient id="gB" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#ffffff"/>'
            f'<stop offset=".75" stop-color="#f3f5f8"/><stop offset="1" stop-color="#d9e0e8"/></radialGradient>'
            f'<linearGradient id="sh" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2A3649" stop-opacity=".55"/>'
@@ -752,22 +787,24 @@ def r_circulos(titulo_html, a_tit, a_txt, b_tit, b_txt, paso=None, seccion=None,
            f'<circle cx="{cA[0]:.0f}" cy="{cA[1]:.0f}" r="{r:.0f}" fill="#1f2836"/>'
            f'<circle cx="{cB[0]:.0f}" cy="{cB[1]:.0f}" r="{r:.0f}" fill="url(#gB)"/>'
            f'<circle cx="{cB[0]:.0f}" cy="{cB[1]:.0f}" r="{r:.0f}" fill="url(#sh)"/>')
-    def txt(c, t, x, col, sub, lado):
-        x0 = c[0] - r*.80 if lado == 'A' else c[0] - r*.18
-        y0 = c[1] - r*.58 if lado == 'A' else c[1] - r*.24
+    def txt(c, t, x, col, sub, lado):   # compact → ancho del texto B mayor
+        # 24-dic-2026 (la Dra.): el texto del círculo navy NO puede quedar pegado al borde — ≥ 0.20 r de aire a la curva
+        x0 = c[0] - r*.70 if lado == 'A' else c[0] - r*.18
+        y0 = c[1] - r*.52 if lado == 'A' else c[1] - (r*.46 if compact else r*.24)   # 25-dic-2026: compact → texto B más arriba/centrado (nada al borde del círculo)
         x = x.replace('<br>', ' ')
-        return (f'<div style="position:absolute;left:{x0:.0f}px;top:{y0:.0f}px;width:{r*(.80 if lado == "A" else .85):.0f}px">'
-                f'<div style="{POP}font-weight:600;font-size:36px;line-height:1.1;color:{col}">{t}</div>'
-                f'<div style="{POP}font-weight:300;font-size:29px;line-height:1.3;color:{sub};margin-top:12px">{x}</div></div>')
+        return (f'<div style="position:absolute;left:{x0:.0f}px;top:{y0:.0f}px;width:{r*(.64 if lado == "A" else 1.0):.0f}px">'
+                f'<div style="{POP}font-weight:600;font-size:{33 if compact else 36}px;line-height:1.1;{"white-space:nowrap;" if lado == "A" else ""}color:{col}">{t}</div>'
+                f'<div style="{POP}font-weight:300;font-size:27px;line-height:1.3;color:{sub};margin-top:12px">{x}</div></div>')
+    LADO = 'left' if (logo and logo[2] == 'tr') else 'right'   # 25-dic-2026: logo a la derecha → progreso y sección pasan a la izquierda (nunca se pisan)
     prog = ""
     if paso:
         n, tot = paso
-        prog = (f'<div style="position:absolute;right:{M.margen(W,H)}px;top:{M.margen(W,H)+18}px;display:flex;align-items:center;gap:14px;{POP}font-size:17px;color:#5d6b7a">'
+        prog = (f'<div style="position:absolute;{LADO}:{M.margen(W,H)}px;top:{M.margen(W,H)+18}px;display:flex;align-items:center;gap:14px;{POP}font-size:17px;color:#5d6b7a">'
                 f'<span>{n:02d}</span><span style="width:150px;height:2px;background:#dfe5ec;position:relative"><span style="position:absolute;left:0;top:0;height:2px;width:{150*n/tot:.0f}px;background:{GOLD}"></span></span><span>{tot:02d}</span></div>')
-    sec = (f'<div style="position:absolute;right:{M.margen(W,H)}px;top:{M.margen(W,H)+62}px;{POP}font-size:22px;color:#4f5a68">'
+    sec = (f'<div style="position:absolute;{LADO}:{M.margen(W,H)}px;top:{M.margen(W,H)+62}px;{POP}font-size:22px;color:#4f5a68">'
            f'<svg width="9" height="12" viewBox="0 0 9 12" style="vertical-align:0"><path d="M9 0 L0 6 L9 12 Z" fill="{GOLD}"/></svg>&nbsp; {seccion} &nbsp;<svg width="9" height="12" viewBox="0 0 9 12" style="vertical-align:0"><path d="M0 0 L9 6 L0 12 Z" fill="{GOLD}"/></svg></div>') if seccion else ""
     body = (_svg(svg) + (_logo(*logo) if logo else '') + prog + sec
-            + f'<div style="position:absolute;left:{M.margen(W,H)}px;right:{M.margen(W,H)}px;top:{round(H*.20)}px;{POP}font-weight:300;font-size:70px;line-height:1.06;letter-spacing:-.01em;color:{NAVY};text-wrap:balance">{titulo_html.replace("<br>"," ")}</div>'
+            + f'<div style="position:absolute;left:{M.margen(W,H)}px;right:{M.margen(W,H)}px;top:{round(H*.19)}px">{_tit_circ(titulo_html)}</div>'
             + txt(cA, a_tit, a_txt, "#fff", "rgba(255,255,255,.88)", 'A') + txt(cB, b_tit, b_txt, NAVY, "#3f4a5a", 'B')
             + _pill(light=True))
     return _doc(body, fondo or "linear-gradient(180deg,#fbfcfd 0%,#eef2f6 100%)", light=True)
@@ -943,7 +980,7 @@ def r_panel_claro(bold, acc, cuerpo, fondo, lado="der", logo=("principal", "navy
            f'<div style="margin-top:{round(84*.27)}px">{M.barra(acc, 84, M.it_css("acento", 84, NAVY), fondo="rgba(202,211,221,.95)", alinear=("der" if lado == "der" else True))}</div>'
            f'<div style="width:120px;height:4px;background:#C9A570;margin:34px {"0 26px auto" if lado == "der" else "0 26px 0"}"></div>'
            f'<div style="{POP}font-style:italic;font-weight:300;font-size:36px;line-height:1.3;color:#3a4352;{"" if lado == "der" else "margin-left:-4px"}">{cuerpo}</div></div>')
-    panel = (f'<div style="position:absolute;left:-{X}px;right:-{X}px;top:-{X}px;padding:{(m+150 if H < 1500 else 300)+X}px {m+X}px {round(m*0.62)}px;'   # story: el logo baja a 210 px → el titular arranca debajo
+    panel = (f'<div style="position:absolute;left:-{X}px;right:-{X}px;top:-{X}px;padding:{(m+150 if H < 1500 else 400)+X}px {m+X}px {round(m*0.62)}px;'   # story: el logo baja a 210 px → el titular arranca debajo
              f'backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);'
              f'background:linear-gradient(180deg,rgba(241,236,228,.90),rgba(237,229,218,.84));border-bottom:1.2px solid rgba(210,181,138,.6)">{blk}</div>')
     body = (_veil("linear-gradient(0deg,rgba(14,18,26,.84) 0%,rgba(14,18,26,.45) 12%,rgba(14,18,26,0) 26%)") + panel + (_logo(*logo) if logo else '') + _pill())

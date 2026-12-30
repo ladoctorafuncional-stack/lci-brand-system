@@ -1,5 +1,7 @@
 # INTERLINEADO BLINDADO LCI (regla dura, oct 2026) — piezas, brochures, documentos, presentaciones
 
+> ⛔ REEMPLAZADA (28-dic-2026) por la REGLA ÚNICA DE ESPACIADO de SKILL.md (23 / 42 / 14 px): no aplicar las medidas de este apartado a posts ni carruseles. Sigue vigente para documentos, brochures y presentaciones.
+
 La Dra. lo pidió explícitamente: los textos no pueden quedar "ni muy separados ni muy cerca". Estas son las
 medidas de las piezas APROBADAS (`INTERLINEADO-ejemplos-aprobados.jpg`: Exosomes, What is social jet lag?,
 Word of the day / Inflammaging, Timeline of creatine, Dr. Carolina Rodríguez Morales, Thousand supplements),
@@ -41,3 +43,7 @@ Calcularlas SIEMPRE con `M.ritmo(fs_titular, fs_cuerpo)` (piezas) o `E.ritmo(...
 ## 4. Verificación obligatoria
 Renderizar y MEDIR en píxeles (filas de tinta) las distancias base-a-base y entre bloques; comparar contra esta
 tabla y contra `INTERLINEADO-ejemplos-aprobados.jpg` antes de entregar.
+
+
+## Aire homogéneo en titulares de tamaños mixtos (24-dic-2026)
+El aire de tinta entre TODAS las líneas consecutivas del titular debe ser igual (≈ 20–24 px en 1080×1350, ±3 px): se mide en el render por bandas de tinta y se corrige con márgenes por línea. Ni pegado ni suelto: armonioso. Ejemplo aprobado: NB-recuperación EN («Back to / training, / with a personalized / plan.» a 22 px). Script de referencia: `feed-2026/build/build_derecha_v2.py`.
