@@ -82,5 +82,5 @@ async def render(keys=None, G=None):
         await b.close(); return res
 
 
-G = {'01': (3, 3, 30), '02': (-10, -4), '03': (-16, -3), '04': (-2, 20, 27)}
+G = {'01': (-11, -17, 37), '02': (-27, 34), '03': (-35, 34), '04': (-15, 4, 21)}
 if __name__ == '__main__': asyncio.run(render(sys.argv[1:] or None, G))
